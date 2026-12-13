@@ -1,0 +1,254 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { gsap } from "gsap";
+import { getCopy } from "@/content/site";
+import {
+  contact,
+  oppositeLocale,
+  prototypePath,
+  type HeroVariant,
+  type Locale,
+} from "@/lib/routes";
+import { Arrow, ColumnMotif } from "./icons";
+
+export function Header({
+  locale,
+  variant,
+}: {
+  locale: Locale;
+  variant?: HeroVariant;
+}) {
+  const t = getCopy(locale);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [opened, setOpened] = useState(false);
+  const animation = useRef<gsap.core.Timeline | null>(null);
+  const busy = useRef(false);
+  const previousOverflow = useRef("");
+  const langHref = prototypePath(oppositeLocale(locale), variant);
+  function close(returnFocus = true) {
+    if (!dialog.current?.open || busy.current) return;
+    busy.current = true;
+    const finish = () => {
+      dialog.current?.close();
+      document.documentElement.style.overflow = previousOverflow.current;
+      setOpened(false);
+      busy.current = false;
+      if (returnFocus) trigger.current?.focus();
+    };
+    animation.current?.kill();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    animation.current = gsap
+      .timeline({ onComplete: finish })
+      .to(dialog.current, {
+        clipPath: "inset(0 0 100% 0)",
+        duration: 0.35,
+        ease: "power3.inOut",
+      });
+  }
+  function trapFocus(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+    const items = Array.from(
+      dialog.current?.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      ) ?? [],
+    );
+    const first = items[0],
+      last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
+  function open() {
+    if (!dialog.current || dialog.current.open) return;
+    previousOverflow.current = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    dialog.current.showModal();
+    setOpened(true);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      animation.current?.kill();
+      animation.current = gsap
+        .timeline()
+        .fromTo(
+          dialog.current,
+          { clipPath: "polygon(0 0,100% 0,100% 0,72% 0,72% 0,0 0)" },
+          {
+            clipPath: "polygon(0 0,100% 0,100% 100%,72% 100%,72% 100%,0 100%)",
+            duration: 0.65,
+            ease: "power3.inOut",
+          },
+        )
+        .fromTo(
+          dialog.current.querySelectorAll("[data-menu-item]"),
+          { y: 48 },
+          { y: 0, duration: 0.65, stagger: 0.07, ease: "power3.out" },
+          0.12,
+        );
+    } else {
+      dialog.current.style.clipPath = "none";
+    }
+  }
+  useEffect(() => {
+    const menuElement = dialog.current;
+    return () => {
+      animation.current?.kill();
+      if (menuElement?.open)
+        document.documentElement.style.overflow = previousOverflow.current;
+    };
+  }, []);
+  const links = [
+    ["about", t.nav.about],
+    ["services", t.nav.services],
+    ["contact", t.nav.contact],
+  ];
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        {t.skip}
+      </a>
+      <header className="site-header">
+        <Link
+          href={prototypePath(locale, variant)}
+          className="brand"
+          aria-label={`${t.brand} — ${t.brandDescription}`}
+        >
+          <Image
+            src="/brand/ruba-monogram.png"
+            width={58}
+            height={58}
+            alt=""
+            priority
+            unoptimized
+          />
+          <span className="brand-copy">
+            <span className="brand-name">{t.brand}</span>
+            <span className="brand-description">{t.brandDescription}</span>
+          </span>
+        </Link>
+        <nav className="desktop-nav" aria-label={t.menuLabel}>
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <Link
+            className="language-switch"
+            href={langHref}
+            hrefLang={oppositeLocale(locale)}
+            lang={oppositeLocale(locale)}
+            aria-label={t.switchLanguage}
+          >
+            {locale === "ar" ? "EN" : "عربي"}
+          </Link>
+          <a
+            className="mobile-contact"
+            href={`tel:${contact.phone}`}
+            aria-label={t.call}
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c-1 3-3 5-6 4C9 19 5 15 3 9 2 6 4 4 7 3Z"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+          <a className="header-contact" href="#contact">
+            {t.consultation}
+            <Arrow diagonal />
+          </a>
+          <button
+            ref={trigger}
+            className="menu-trigger"
+            onClick={open}
+            aria-label={t.menu}
+            aria-haspopup="dialog"
+            aria-expanded={opened}
+            aria-controls="main-menu"
+          >
+            <span>{t.menu}</span>
+            <span className="menu-icon" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+          </button>
+        </div>
+      </header>
+      <noscript>
+        <nav className="fallback-nav" aria-label={t.menuLabel}>
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      </noscript>
+      <dialog
+        ref={dialog}
+        id="main-menu"
+        className="menu-dialog"
+        aria-label={t.menuLabel}
+        onKeyDown={trapFocus}
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
+      >
+        <div className="menu-top">
+          <span className="menu-brand">
+            {t.brand}
+            <span>{t.brandDescription}</span>
+          </span>
+          <button className="menu-close" onClick={() => close()} autoFocus>
+            {t.close}
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div className="menu-content">
+          <nav aria-label={t.menuLabel}>
+            {links.map(([id, label], i) => (
+              <a
+                data-menu-item
+                key={id}
+                href={`#${id}`}
+                onClick={() => close(false)}
+              >
+                <span className="menu-number">0{i + 1}</span>
+                <span>{label}</span>
+                <Arrow diagonal />
+              </a>
+            ))}
+          </nav>
+          <div className="menu-architecture" aria-hidden="true">
+            <ColumnMotif />
+          </div>
+        </div>
+        <div className="menu-bottom">
+          <span>{t.location}</span>
+          <a href={`tel:${contact.phone}`} dir="ltr">
+            {contact.displayPhone}
+          </a>
+          <Link
+            href={langHref}
+            aria-label={t.switchLanguage}
+            lang={oppositeLocale(locale)}
+          >
+            {locale === "ar" ? "English" : "العربية"}
+          </Link>
+        </div>
+      </dialog>
+    </>
+  );
+}
