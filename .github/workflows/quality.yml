@@ -23,6 +23,6 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: npx playwright install --with-deps chrome
-      - run: mkdir -p ../ruba-law-phase-01-visual-review/evidence
+      - run: mkdir -p ../ruba-law-phase-01b-visual-review/evidence
       - run: npm run test:e2e
       - run: npm audit --audit-level=moderate

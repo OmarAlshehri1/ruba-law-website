@@ -1,0 +1,80 @@
+{
+  "sourceFilename": "IMG_6865.PNG",
+  "sourceSha256": "0aa691707b2db714fa891f62e140ba9003151169a1dd3e06d17b654107017ab9",
+  "sourceWidth": 7288,
+  "sourceHeight": 4088,
+  "provenance": "Exact client-provided IMG_6865.PNG. Authenticity and real-office provenance unverified. Original untouched.",
+  "processing": "Proportional resize and encoding only; no cropping, image generation, overlays or color filters.",
+  "variants": [
+    {
+      "file": "ruba-library-640.avif",
+      "width": 640,
+      "height": 359,
+      "bytes": 20262,
+      "format": "avif"
+    },
+    {
+      "file": "ruba-library-640.webp",
+      "width": 640,
+      "height": 359,
+      "bytes": 34544,
+      "format": "webp"
+    },
+    {
+      "file": "ruba-library-960.avif",
+      "width": 960,
+      "height": 538,
+      "bytes": 32490,
+      "format": "avif"
+    },
+    {
+      "file": "ruba-library-960.webp",
+      "width": 960,
+      "height": 538,
+      "bytes": 59920,
+      "format": "webp"
+    },
+    {
+      "file": "ruba-library-1440.avif",
+      "width": 1440,
+      "height": 808,
+      "bytes": 51392,
+      "format": "avif"
+    },
+    {
+      "file": "ruba-library-1440.webp",
+      "width": 1440,
+      "height": 808,
+      "bytes": 96664,
+      "format": "webp"
+    },
+    {
+      "file": "ruba-library-1920.avif",
+      "width": 1920,
+      "height": 1077,
+      "bytes": 70749,
+      "format": "avif"
+    },
+    {
+      "file": "ruba-library-1920.webp",
+      "width": 1920,
+      "height": 1077,
+      "bytes": 140316,
+      "format": "webp"
+    },
+    {
+      "file": "ruba-library-2560.avif",
+      "width": 2560,
+      "height": 1436,
+      "bytes": 96778,
+      "format": "avif"
+    },
+    {
+      "file": "ruba-library-2560.webp",
+      "width": 2560,
+      "height": 1436,
+      "bytes": 204836,
+      "format": "webp"
+    }
+  ]
+}

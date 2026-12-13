@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "review:capture": "node scripts/capture-review.mjs"
+    "review:capture": "node scripts/capture-hero-b-review.mjs",
+    "review:package": "python3 scripts/package-hero-b-review.py",
+    "review:capture:phase01": "node scripts/capture-review.mjs"
   },
   "engines": {
     "node": ">=24.15.0 <25 || >=26"

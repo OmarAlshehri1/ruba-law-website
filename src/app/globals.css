@@ -654,8 +654,8 @@
   }
   .cinematic-image img {
     object-fit: cover;
-    object-position: 52% 50%;
-    filter: saturate(0.65);
+    object-position: 50% 50%;
+    filter: none;
   }
   .cinematic-frame figcaption {
     position: absolute;
@@ -1634,7 +1634,7 @@
       );
     }
     .cinematic-image img {
-      object-position: 55% 50%;
+      object-position: 50% 50%;
     }
     .cinematic-frame figcaption {
       font-size: 9px;
@@ -2126,5 +2126,73 @@
   }
   .hero-a h1 > span {
     background: var(--ivory);
+  }
+  /* Phase 01B: the selected landscape asset keeps its full field of view. */
+  .cinematic-frame {
+    aspect-ratio: 7288 / 4088;
+    min-height: 0;
+    width: 100%;
+    align-self: start;
+  }
+  .cinematic-image picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 767px) {
+    .hero-b-stage {
+      min-height: 0;
+      grid-template-rows: 150px auto auto;
+      padding-bottom: 16px;
+    }
+    .cinematic-frame {
+      min-height: 0;
+      margin-bottom: 30px;
+    }
+    .cinematic-frame figcaption {
+      bottom: -28px;
+      left: 0;
+      max-width: 100%;
+      padding: 4px 0;
+      background: none;
+      font-size: 10px;
+    }
+  }
+
+  /* Keep the image's monogram and open book clear of editorial mattes. */
+  .cinematic-frame {
+    margin-bottom: 30px;
+  }
+  .cinematic-frame figcaption {
+    bottom: -28px;
+    background: none;
+    padding: 4px 0;
+  }
+  @media (min-width: 1280px) and (max-width: 1599px) {
+    .hero-b-stage {
+      min-height: 760px;
+    }
+    .cinematic-frame {
+      margin-top: 22px;
+    }
+  }
+  @media (min-width: 1600px) {
+    .hero-b-stage {
+      min-height: 860px;
+    }
+    .cinematic-frame {
+      margin-top: 22px;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .cinematic-frame {
+      margin-top: 12px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-b .hero-b-monogram {
+      bottom: 325px;
+    }
   }
 }

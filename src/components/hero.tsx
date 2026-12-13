@@ -68,13 +68,36 @@ export function Hero({
         <div className="hero-b-stage">
           <figure className="cinematic-frame" data-pointer-stage>
             <div className="cinematic-image" data-cinematic-image>
-              <Image
-                src="/concepts/architectural-visualization.webp"
-                alt=""
-                fill
-                sizes="(max-width: 767px) 100vw, 76vw"
-                priority
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={[640, 960, 1440, 1920, 2560]
+                    .map(
+                      (width) =>
+                        `/concepts/cinematic-library/ruba-library-${width}.avif ${width}w`,
+                    )
+                    .join(", ")}
+                  sizes="(max-width: 767px) calc(100vw - 48px), 70vw"
+                />
+                <source
+                  type="image/webp"
+                  srcSet={[640, 960, 1440, 1920, 2560]
+                    .map(
+                      (width) =>
+                        `/concepts/cinematic-library/ruba-library-${width}.webp ${width}w`,
+                    )
+                    .join(", ")}
+                  sizes="(max-width: 767px) calc(100vw - 48px), 70vw"
+                />
+                <Image
+                  src="/concepts/cinematic-library/ruba-library-1440.webp"
+                  alt=""
+                  fill
+                  unoptimized
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </picture>
             </div>
             <span className="image-bracket bracket-one" aria-hidden="true" />
             <span className="image-bracket bracket-two" aria-hidden="true" />

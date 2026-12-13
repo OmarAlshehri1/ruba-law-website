@@ -18,7 +18,7 @@ function Lines({ text }: { text: string }) {
 }
 export function Prototype({
   locale,
-  variant = "a",
+  variant = "b",
   explicitVariant,
 }: {
   locale: Locale;

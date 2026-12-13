@@ -290,3 +290,63 @@ test("initial rendering stays within the proposed layout-shift budget", async ({
     ).toBeLessThanOrEqual(0.1);
   }
 });
+
+test("owner-selected Hero B is the bilingual default with responsive client imagery", async ({
+  page,
+}) => {
+  for (const [route, locale] of [
+    ["/", "ar"],
+    ["/en", "en"],
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("[data-hero]")).toHaveAttribute(
+      "data-variant",
+      "b",
+    );
+    await expect(page.locator("html")).toHaveAttribute(
+      "dir",
+      locale === "ar" ? "rtl" : "ltr",
+    );
+    const image = page.locator(".cinematic-image img");
+    await expect(image).toBeVisible();
+    expect(
+      await image.evaluate(
+        (element) => (element as HTMLImageElement).currentSrc,
+      ),
+    ).toContain("/concepts/cinematic-library/ruba-library-");
+    expect(
+      await image.evaluate((element) => getComputedStyle(element).filter),
+    ).toBe("none");
+    expect(
+      await page.locator(".cinematic-frame").evaluate((element) => {
+        const r = element.getBoundingClientRect();
+        return r.width / r.height;
+      }),
+    ).toBeCloseTo(7288 / 4088, 2);
+    await expect(page.locator(".cinematic-frame figcaption")).toBeVisible();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".motion-scene")).toHaveAttribute(
+      "data-motion",
+      "reduced",
+    );
+    expect(
+      await page
+        .locator("[data-cinematic-image]")
+        .evaluate((element) => getComputedStyle(element).transform),
+    ).toBe("none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.locator(".language-switch").click();
+    await expect(page).toHaveURL(
+      locale === "ar" ? "/en" : "http://127.0.0.1:3000/",
+    );
+    await expect(page.locator("[data-hero]")).toHaveAttribute(
+      "data-variant",
+      "b",
+    );
+  }
+  await page.goto("/preview/a");
+  await expect(page.locator("[data-hero]")).toHaveAttribute(
+    "data-variant",
+    "a",
+  );
+});
