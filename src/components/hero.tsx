@@ -66,7 +66,7 @@ export function Hero({
         </>
       ) : (
         <div className="hero-b-stage">
-          <figure className="cinematic-frame" data-pointer-stage>
+          <figure className="cinematic-frame">
             <div className="cinematic-image" data-cinematic-image>
               <picture>
                 <source
@@ -77,7 +77,7 @@ export function Hero({
                         `/concepts/cinematic-library/ruba-library-${width}.avif ${width}w`,
                     )
                     .join(", ")}
-                  sizes="(max-width: 767px) calc(100vw - 48px), 70vw"
+                  sizes="(max-width: 767px) 1160px, (max-width: 1100px) 1320px, (max-width: 1675px) 1675px, 100vw"
                 />
                 <source
                   type="image/webp"
@@ -87,7 +87,7 @@ export function Hero({
                         `/concepts/cinematic-library/ruba-library-${width}.webp ${width}w`,
                     )
                     .join(", ")}
-                  sizes="(max-width: 767px) calc(100vw - 48px), 70vw"
+                  sizes="(max-width: 767px) 1160px, (max-width: 1100px) 1320px, (max-width: 1675px) 1675px, 100vw"
                 />
                 <Image
                   src="/concepts/cinematic-library/ruba-library-1440.webp"
@@ -99,21 +99,16 @@ export function Hero({
                 />
               </picture>
             </div>
-            <span className="image-bracket bracket-one" aria-hidden="true" />
-            <span className="image-bracket bracket-two" aria-hidden="true" />
             <figcaption>{t.caption}</figcaption>
           </figure>
           <h1 id="hero-title">
             <span>{t.heroLine1}</span>
             <span className="hero-line-second">{t.heroLine2}</span>
           </h1>
-          <div className="hero-b-monogram" aria-hidden="true">
-            <ColumnMotif />
-          </div>
           <div className="hero-intro">
             <p>{t.heroIntro}</p>
-            <a className="text-link" href="#services">
-              {t.discover}
+            <a className="text-link" href="#contact">
+              {t.consultation}
               <Arrow diagonal />
             </a>
           </div>
@@ -129,6 +124,7 @@ export function Hero({
           R / 01
         </span>
       </div>
+      {variant === "b" && <div className="hero-bridge" aria-hidden="true"><i data-bridge-plane/><i data-bridge-plane/><i data-bridge-plane/></div>}
     </section>
   );
 }

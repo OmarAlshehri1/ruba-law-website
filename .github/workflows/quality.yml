@@ -1,4 +1,4 @@
-name: Prototype quality
+name: Homepage quality
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
       - run: npm run test:unit
       - run: npm run build
       - run: npm run typecheck
-      - run: npx playwright install --with-deps chrome
-      - run: mkdir -p ../ruba-law-phase-01b-visual-review/evidence
+      - run: npx playwright install --with-deps chrome firefox webkit
+      - run: mkdir -p ../ruba-law-phase-02-homepage-review/evidence
       - run: npm run test:e2e
       - run: npm audit --audit-level=moderate

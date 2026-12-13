@@ -146,7 +146,8 @@ test("no JavaScript: headings and every essential summary remain readable", asyn
 test("viewport matrix has no horizontal overflow or clipped text", async ({
   page,
 }) => {
-  for (const width of [1440, 1280, 768, 390, 360])
+  test.setTimeout(90000); // 32 full document navigations across both comparison routes.
+  for (const width of [1920, 1440, 1280, 1024, 768, 430, 390, 360])
     for (const path of [
       "/preview/a",
       "/preview/b",
@@ -266,8 +267,9 @@ test("geometric motion responds to scroll and service activation without moving 
   expect(contentAfter?.y).toBe(contentBefore?.y);
 });
 test("initial rendering stays within the proposed layout-shift budget", async ({
-  page,
+  page, browserName,
 }) => {
+  test.skip(browserName !== "chromium", "Layout Instability API is not exposed by Firefox/WebKit; equivalent stable geometry checked separately.");
   await page.addInitScript(() => {
     window.rubaLayoutShift = 0;
     new PerformanceObserver((list) => {
@@ -317,12 +319,27 @@ test("owner-selected Hero B is the bilingual default with responsive client imag
     expect(
       await image.evaluate((element) => getComputedStyle(element).filter),
     ).toBe("none");
-    expect(
-      await page.locator(".cinematic-frame").evaluate((element) => {
-        const r = element.getBoundingClientRect();
-        return r.width / r.height;
-      }),
-    ).toBeCloseTo(7288 / 4088, 2);
+    const coverage = await page.locator(".cinematic-frame").evaluate((element) => {
+      const frame = element.getBoundingClientRect();
+      const hero = element.closest("[data-hero]")!.getBoundingClientRect();
+      const img = element.querySelector("img")!;
+      return { width: Math.abs(frame.width - hero.width), height: Math.abs(frame.height - hero.height), x: Math.abs(frame.x - hero.x), y: Math.abs(frame.y - hero.y), ratio: img.naturalWidth / img.naturalHeight, fit: getComputedStyle(img).objectFit };
+    });
+    expect(coverage.width).toBeLessThanOrEqual(1);
+    expect(coverage.height).toBeLessThanOrEqual(1);
+    expect(coverage.x).toBeLessThanOrEqual(1);
+    expect(coverage.y).toBeLessThanOrEqual(1);
+    const encoded = await image.evaluate(async (element) => {
+      // A standalone decode avoids density-corrected natural dimension rounding.
+      const source = new Image(); source.src = (element as HTMLImageElement).currentSrc;
+      await source.decode(); return { ratio: source.naturalWidth / source.naturalHeight, width: source.naturalWidth };
+    });
+    expect(encoded.ratio).toBeCloseTo(7288 / 4088, 2);
+    const coverWidth = await page.locator("[data-hero]").evaluate((element) => {
+      const box = element.getBoundingClientRect(); return Math.max(box.width, box.height * 7288 / 4088);
+    });
+    expect(encoded.width).toBeGreaterThanOrEqual(Math.min(2560, coverWidth));
+    expect(coverage.fit).toBe("cover");
     await expect(page.locator(".cinematic-frame figcaption")).toBeVisible();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator(".motion-scene")).toHaveAttribute(
@@ -349,4 +366,62 @@ test("owner-selected Hero B is the bilingual default with responsive client imag
     "data-variant",
     "a",
   );
+});
+
+
+test("complete homepage: people, approach, footer and future firm route", async ({ page }) => {
+  for (const locale of ["ar", "en"]) {
+    await page.goto(locale === "ar" ? "/" : "/en");
+    await expect(page.locator(".person")).toHaveCount(3);
+    await expect(page.locator(".principles li")).toHaveCount(3);
+    for (const section of ["#about", "#services", "#approach", "#people", "#contact", ".site-footer"]) {
+      await page.locator(section).scrollIntoViewIfNeeded();
+      await expect(page.locator(section)).toBeVisible();
+    }
+    await expect(page.locator(".site-footer")).toContainText("2026");
+    await page.locator('a[href="#privacy"]').click();
+    await page.locator("#privacy summary").click();
+    await expect(page.locator("#privacy p")).toBeVisible();
+    await expect(page.locator("form")).toHaveCount(0);
+    await page.locator(".intro-copy a").click();
+    await expect(page).toHaveURL(/#approach$/);
+  }
+});
+
+test("cinematic header, reverse scrolling and resize preserve readable geometry", async ({ page }) => {
+  await page.goto("/en");
+  const header = page.locator(".site-header");
+  await expect(header).toHaveAttribute("data-scrolled", "false");
+  await page.locator("#people").scrollIntoViewIfNeeded();
+  await expect(header).toHaveAttribute("data-scrolled", "true");
+  await page.evaluate(() => window.scrollTo({top:0,behavior:"instant"}));
+  await expect(header).toHaveAttribute("data-scrolled", "false");
+  await page.waitForTimeout(1200);
+  for (const width of [360,1024,390,1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator("h1")).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const boxes = await page.evaluate(() => ({ h:document.querySelector("h1")!.getBoundingClientRect().toJSON(), nav:document.querySelector("header")!.getBoundingClientRect().toJSON() }));
+    expect(boxes.h.y).toBeGreaterThan(boxes.nav.bottom);
+  }
+});
+
+
+test("new menu destinations fit short screens and close after navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  for (const locale of ["ar", "en"]) {
+    await page.goto(locale === "ar" ? "/" : "/en");
+    await page.locator(".menu-trigger").click();
+    await expect(page.locator(".menu-content nav > a")).toHaveCount(5);
+    await page.waitForTimeout(750);
+    for (const link of await page.locator(".menu-content nav > a").all()) {
+      const bounds = await link.boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640);
+    }
+    await page.locator('.menu-content a[href="#people"]').click();
+    await expect(page.locator("dialog")).not.toBeVisible();
+    await expect(page).toHaveURL(/#people$/);
+    expect(await page.evaluate(()=>document.documentElement.style.overflow)).not.toBe("hidden");
+  }
 });

@@ -4,7 +4,7 @@ Owner/developer: Omar Alshehri, VelonWeb. This is a real client migration from h
 
 ## Current phase
 
-Phase 01B: the owner selected Hero B — Cinematic Brand. Preserve its approved composition, typography and motion. Use the exact supplied `IMG_6865.PNG` for B, with proportionate responsive derivatives and provenance labeling. B is the default for `/` and `/en`; A remains an internal comparison. This authorizes local image integration, responsive/bilingual review, validation, a focused review ZIP and local Git commits only. No push, deployment, WordPress/DNS changes or remaining-page implementation. All prototype routes remain noindex. Prior Phase 01 recommendations favoring A are historical and superseded by the owner's B selection.
+Phase 02: complete the bilingual homepage within the approved Cinematic Brand identity. The owner now requires full-bleed Hero B using the exact supplied IMG_6865.PNG, replacing the prior framed composition. Preserve internal Hero A. Authorizes homepage sections, responsive motion, local validation, review artifacts in `../ruba-law-phase-02-homepage-review`, and local commits. No push, deployment, WordPress/DNS changes, or full internal pages. All routes remain noindex. Phase 01B composition restrictions are superseded by this explicit full-bleed request.
 
 ## Facts and assets
 

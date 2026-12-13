@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
+import { homepage } from "@/content/homepage";
 import { getCopy } from "@/content/site";
 import {
   contact,
@@ -16,9 +17,11 @@ import { Arrow, ColumnMotif } from "./icons";
 export function Header({
   locale,
   variant,
+  cinematic = false,
 }: {
   locale: Locale;
   variant?: HeroVariant;
+  cinematic?: boolean;
 }) {
   const t = getCopy(locale);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -105,18 +108,28 @@ export function Header({
         document.documentElement.style.overflow = previousOverflow.current;
     };
   }, []);
+  useEffect(() => {
+    if (!cinematic) return;
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const update = () => header?.setAttribute("data-scrolled", String(window.scrollY > 64));
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [cinematic]);
   const links = [
     ["about", t.nav.about],
     ["services", t.nav.services],
     ["contact", t.nav.contact],
   ];
+  const menuLinks = [links[0], links[1], ["approach", homepage[locale].whyLabel], ["people", homepage[locale].peopleLabel], links[2]];
   return (
     <>
       <a className="skip-link" href="#main">
         {t.skip}
       </a>
-      <header className="site-header">
+      <header className={`site-header${cinematic ? " cinematic-header" : ""}`} data-scrolled="false">
         <Link
+          prefetch={false}
           href={prototypePath(locale, variant)}
           className="brand"
           aria-label={`${t.brand} — ${t.brandDescription}`}
@@ -142,7 +155,7 @@ export function Header({
           ))}
         </nav>
         <div className="header-actions">
-          <Link
+          <a
             className="language-switch"
             href={langHref}
             hrefLang={oppositeLocale(locale)}
@@ -150,7 +163,7 @@ export function Header({
             aria-label={t.switchLanguage}
           >
             {locale === "ar" ? "EN" : "عربي"}
-          </Link>
+          </a>
           <a
             className="mobile-contact"
             href={`tel:${contact.phone}`}
@@ -187,6 +200,7 @@ export function Header({
         </div>
       </header>
       <noscript>
+        <style>{`.cinematic-header { background: #F4F0E7; color: #171715; }.cinematic-header .header-contact {background: #171715; color: #F4F0E7;}`}</style>
         <nav className="fallback-nav" aria-label={t.menuLabel}>
           {links.map(([id, label]) => (
             <a key={id} href={`#${id}`}>
@@ -218,7 +232,7 @@ export function Header({
         </div>
         <div className="menu-content">
           <nav aria-label={t.menuLabel}>
-            {links.map(([id, label], i) => (
+            {menuLinks.map(([id, label], i) => (
               <a
                 data-menu-item
                 key={id}
@@ -240,13 +254,13 @@ export function Header({
           <a href={`tel:${contact.phone}`} dir="ltr">
             {contact.displayPhone}
           </a>
-          <Link
+          <a
             href={langHref}
             aria-label={t.switchLanguage}
             lang={oppositeLocale(locale)}
           >
             {locale === "ar" ? "English" : "العربية"}
-          </Link>
+          </a>
         </div>
       </dialog>
     </>

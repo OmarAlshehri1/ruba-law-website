@@ -56,8 +56,8 @@ export function MotionScene({ children }: { children: ReactNode }) {
               });
             if (element.querySelector("[data-cinematic-image]"))
               gsap.to("[data-cinematic-image]", {
-                scale: 1.13,
-                yPercent: 7,
+                scale: 1.055,
+                yPercent: 2,
                 ease: "none",
                 scrollTrigger: {
                   trigger: hero,
@@ -97,6 +97,17 @@ export function MotionScene({ children }: { children: ReactNode }) {
               });
             }
           }
+          if (element.querySelector(".hero-b")) gsap.from(".hero-b h1, .hero-b .hero-intro", {
+            x: 18, duration: 1.15, stagger: 0.1, ease: "power3.out", clearProps: "transform",
+          });
+          gsap.utils.toArray<HTMLElement>("[data-editorial-rule]", element).forEach((rule) => {
+            gsap.from(rule, { scaleX: 0.25, transformOrigin: "center", ease: "none",
+              scrollTrigger: { trigger: rule, start: "top 95%", end: "top 55%", scrub: 0.6 } });
+          });
+          if (element.querySelector("[data-bridge-plane]")) gsap.from("[data-bridge-plane]", {
+            scaleX: 0.6, transformOrigin: "center", stagger: 0.05, ease: "none",
+            scrollTrigger: { trigger: "#about", start: "top bottom", end: "top 65%", scrub: 0.6 },
+          });
           gsap.from("[data-foundation-line]", {
             scaleX: 0.28,
             transformOrigin: "center",
@@ -129,18 +140,6 @@ export function MotionScene({ children }: { children: ReactNode }) {
                 },
               });
             });
-          gsap.from("[data-boundary-plane]", {
-            scaleX: 0.3,
-            transformOrigin: "left",
-            stagger: 0.06,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".next-chapter",
-              start: "top bottom",
-              end: "top 30%",
-              scrub: 0.5,
-            },
-          });
           const refresh = () => ScrollTrigger.refresh();
           let alive = true;
           document.fonts.ready.then(() => {

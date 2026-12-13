@@ -8,3 +8,7 @@ The source directory `/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com` re
 - `fonts/`: unmodified Google Fonts WOFF2 subsets, IBM Plex Sans Arabic and Source Serif 4, licensed under the accompanying SIL OFL files. Exact original URLs, weights and subsets in `fonts/sources.json`. Only the necessary Latin/Arabic scripts are served, with unicode ranges. No font calls to Google at runtime.
 
 No reference website image, logo, font or proprietary code is included. The column motif is an original line composition inspired by the supplied monogram; it is decorative and never replaces the official mark. Copy and English translations remain unapproved; details are in `docs/08-phase-01-engineering-design-report.md`.
+
+## Phase 02 presentation
+
+The same approved IMG_6865.PNG derivatives now fill the entire Hero B using `object-fit: cover`, cover-aware responsive `sizes` and deliberate desktop/tablet/mobile object positioning. A neutral 35% black CSS overlay supports text contrast. No image pixels were retouched, recoloured or generated. Viewport cropping necessarily excludes some peripheral details on narrow screens; the mobile crop prioritises the supplied R/column mark, scales and chair. Caption and approval register retain the unverified-authenticity distinction.

@@ -1,5 +1,7 @@
 import { getCopy, serviceIds } from "@/content/site";
 import { contact, type Locale, type HeroVariant } from "@/lib/routes";
+import { homepage } from "@/content/homepage";
+import { EditorialSections, SiteFooter } from "./homepage-sections";
 import { Header } from "./header";
 import { Hero } from "./hero";
 import { MotionScene } from "./motion-scene";
@@ -28,7 +30,7 @@ export function Prototype({
   const t = getCopy(locale);
   return (
     <>
-      <Header locale={locale} variant={explicitVariant} />
+      <Header locale={locale} variant={explicitVariant} cinematic={variant === "b"} />
       <MotionScene key={`${locale}-${variant}`}>
         <main id="main" tabIndex={-1}>
           <Hero locale={locale} variant={variant} />
@@ -51,8 +53,8 @@ export function Prototype({
               </h2>
               <div className="intro-copy">
                 <p>{t.introText}</p>
-                <a href="#contact" className="text-link">
-                  {t.consultation}
+                <a href={locale === "ar" ? "/the-firm" : "/en/the-firm"} className="text-link">
+                  {homepage[locale].aboutLink}
                   <Arrow diagonal />
                 </a>
               </div>
@@ -138,39 +140,8 @@ export function Prototype({
               })}
             </div>
           </section>
+          <EditorialSections locale={locale} />
           <section
-            className="next-chapter section-pad"
-            aria-labelledby="next-title"
-          >
-            <div className="chapter-boundary" aria-hidden="true">
-              <i data-boundary-plane />
-              <i data-boundary-plane />
-              <i data-boundary-plane />
-            </div>
-            <div className="section-label">
-              <span className="tiny-square" aria-hidden="true" />
-              {t.nextLabel}
-              <span className="section-index" aria-hidden="true">
-                03 /
-              </span>
-            </div>
-            <div className="next-layout">
-              <h2 id="next-title">
-                <Lines text={t.nextTitle} />
-              </h2>
-              <div>
-                <p>{t.nextText}</p>
-                <a
-                  className="circle-link"
-                  href="#contact"
-                  aria-label={t.consultation}
-                >
-                  <Arrow diagonal />
-                </a>
-              </div>
-            </div>
-          </section>
-          <footer
             id="contact"
             className="contact section-pad"
             aria-labelledby="contact-title"
@@ -214,19 +185,10 @@ export function Prototype({
                 <ColumnMotif />
               </div>
             </div>
-            <div className="footer-bottom">
-              <span>{t.footerNote}</span>
-              <span className="footer-wordmark" lang="en">
-                RUBA LAW
-              </span>
-              <a href="#main">
-                {t.backTop}
-                <Arrow />
-              </a>
-            </div>
-          </footer>
+          </section>
         </main>
       </MotionScene>
+      <SiteFooter locale={locale} variant={explicitVariant} />
     </>
   );
 }

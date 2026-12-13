@@ -10,7 +10,7 @@ export default defineConfig({
       {
         outputFile:
           process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ||
-          "../ruba-law-phase-01b-visual-review/evidence/playwright-results.json",
+          "../ruba-law-phase-02-homepage-review/evidence/playwright-results.json",
       },
     ],
     ["html", { open: "never" }],
@@ -37,6 +37,8 @@ export default defineConfig({
         viewport: { width: 390, height: 844 },
       },
     },
+    { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 1000 } } },
+    { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 1000 } } },
   ],
   webServer: {
     command: "npm run start",

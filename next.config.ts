@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
+  async redirects() {
+    return [
+      { source: "/the-firm", destination: "/#approach", permanent: false },
+      { source: "/en/the-firm", destination: "/en#approach", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
