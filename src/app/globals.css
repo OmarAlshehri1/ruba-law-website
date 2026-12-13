@@ -2111,4 +2111,20 @@
       font-size: 10px;
     }
   }
+  /* Keep both text planes readable while a scrubbed timeline catches up. */
+  .hero-a h1 > span:first-child {
+    display: table;
+    background: var(--ivory);
+  }
+  .hero-b :focus-visible {
+    outline-color: var(--gold);
+  }
+  @media (min-width: 768px) {
+    .hero-a h1 > span:first-child {
+      padding-inline: 14px 22px;
+    }
+  }
+  .hero-a h1 > span {
+    background: var(--ivory);
+  }
 }

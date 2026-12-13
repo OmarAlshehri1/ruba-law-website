@@ -238,6 +238,14 @@ test("geometric motion responds to scroll and service activation without moving 
   expect(await plane.evaluate((e) => getComputedStyle(e).transform)).not.toBe(
     initial,
   );
+  // A rapid return can leave scrubbed geometry between positions. Both headline
+  // surfaces must remain opaque while the timeline catches up.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  for (const line of await page.locator(".hero-a h1 > span").all()) {
+    expect(
+      await line.evaluate((e) => getComputedStyle(e).backgroundColor),
+    ).not.toBe("rgba(0, 0, 0, 0)");
+  }
   const panel = page.locator("[data-service-panel]").first();
   await panel.scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
