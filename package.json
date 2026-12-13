@@ -10,9 +10,14 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "review:capture": "node scripts/capture-hero-b-review.mjs",
-    "review:package": "python3 scripts/package-hero-b-review.py",
-    "review:capture:phase01": "node scripts/capture-review.mjs"
+    "review:capture": "node scripts/capture-homepage-review.mjs",
+    "review:package": "python3 scripts/package-homepage-review.py",
+    "review:capture:phase01": "node scripts/capture-review.mjs",
+    "review:capture:phase01b": "node scripts/capture-hero-b-review.mjs",
+    "review:package:phase01b": "python3 scripts/package-hero-b-review.py",
+    "review:record": "node scripts/record-homepage-review.mjs",
+    "review:measure": "node scripts/measure-homepage.mjs",
+    "review:capture:browsers": "node scripts/capture-browser-review.mjs"
   },
   "engines": {
     "node": ">=24.15.0 <25 || >=26"

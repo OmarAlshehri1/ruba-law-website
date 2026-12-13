@@ -1,51 +1,60 @@
-# Ruba Law — Phase 01B
+# Ruba Law — Phase 02
 
-Local bilingual design prototype by Omar Alshehri / VelonWeb. Owner-selected Hero B — Cinematic Brand, within Direction A+. **Image integration awaiting final visual approval.**
+Complete bilingual homepage by Omar Alshehri / VelonWeb. The approved Cinematic Brand direction now uses the exact client image as a full-bleed hero. **Awaiting owner visual and content approval. Local only.**
 
 ## Run
 
-Use Node 24.24.0 (`.nvmrc`) and npm. No global tools need changing.
+Use Node 24.24.0 (`.nvmrc`) and npm; no global tool changes are required.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Arabic default: http://127.0.0.1:3000/ · English: http://127.0.0.1:3000/en
+Arabic: http://127.0.0.1:3000/ · English: http://127.0.0.1:3000/en
 
-| Variant | Arabic | English |
-| --- | --- | --- |
-| A — Architectural Editorial | `/preview/a` | `/en/preview/a` |
-| B — Cinematic Brand Composition | `/preview/b` | `/en/preview/b` |
+Internal comparison: `/preview/a` and `/en/preview/a`. Explicit B comparison: `/preview/b` and `/en/preview/b`. These routes are not linked in public navigation. All routes retain noindex metadata, X-Robots-Tag and robots exclusion; these are not access controls.
 
-Every route has noindex metadata and X-Robots-Tag. Robots disallows crawling. Experimental routes are not linked in the site navigation. This is not access control: keep the prototype local. No deployment or production migration is configured.
+## Architecture and scope
 
-## Scope and architecture
+Server-rendered cinematic hero, editorial introduction, seven asymmetric service panels, approach, three published team profiles, contact and compact footer. Only the header and scoped GSAP motion scene are client components. Separate root layouts provide Arabic RTL and English LTR; language links perform full document navigation and preserve comparison variants. Brand navigation disables speculative prefetch. The reserved `/the-firm` and `/en/the-firm` URLs temporarily redirect to the equivalent homepage approach section. No full internal page is built.
 
-Server-rendered hero/introduction/seven service summaries/representative transition/contact composition. Separate Arabic/English root layouts set document direction without client detection. Equivalent-page switching retains the hero variant; locale changes use full document navigation. Header and scoped GSAP scene are the only interactive boundaries. Custom CSS layers provide tokens, typography, component rules and responsive overrides. See `docs/08-phase-01-engineering-design-report.md` for decisions, provenance, tests and limitations.
+The hero uses proportionate AVIF/WebP derivatives of the exact client `IMG_6865.PNG`, CSS cover cropping, a neutral 35% black overlay and cover-aware image selection. No generated replacement, recolouring or retouching. Authenticity remains unverified. The supplied monogram is retained. Self-hosted IBM Plex Sans Arabic and Source Serif 4 subsets include OFL notices in `public/fonts/`.
 
-Typography is self-hosted IBM Plex Sans Arabic and Source Serif 4 WOFF2 subsets; OFL notices and exact sources are in `public/fonts/`. No fonts or tracking are requested from third parties at runtime. The monogram is a resized official supplied raster. Hero B uses responsive AVIF/WebP derivatives of the exact supplied `IMG_6865.PNG`, with a neutral authenticity-unverified caption. B is the default at `/` and `/en`; A remains at its internal comparison routes. English naming, translations and editorial copy remain unapproved. No team portraits, client identities, achievement statistics or testimonials have been invented.
+All essential service content remains visible at rest, without JavaScript, hover or clicks. Controls animate geometry only. Reduced motion restores static geometry, disables transitions and retains functional menus and buttons. No forms, databases, authentication, external tracking or added dependencies. Unverified clients, testimonials, social accounts, statistics and portraits are omitted.
 
-## Validation and review
+See [content approval register](docs/10-phase-02-content-approval.md), [review report](docs/11-phase-02-homepage-review.md) and [image provenance](public/ASSET-PROVENANCE.md). Earlier reports remain historical; the owner's Phase 02 full-bleed request supersedes the former framed composition.
+
+## Validate
 
 ```sh
 npm run lint
 npm run test:unit
 npm run build
 npm run typecheck
-npx playwright install chrome
+npx playwright install chromium firefox webkit
 npm run test:e2e
 npm audit
 ```
 
-Build precedes typecheck because Next generates route types. Do not run both concurrently against the same `.next` directory. Playwright uses the installed Chrome channel, desktop and emulated touch mobile. If recording support is missing: `npx playwright install ffmpeg`.
+Tests use installed Google Chrome for desktop/touch mobile, plus Playwright Firefox and WebKit. Install Chrome with `npx playwright install chrome` if absent. Build before typecheck because Next generates route types. Do not run builds/typechecks concurrently against the same `.next` directory. Layout Instability API measurements run in Chromium; other engines still receive geometry, routing, interaction and accessibility checks.
 
-Historical Phase 01 tooling: to regenerate the earlier broad review screenshots/video, run a production server (`npm run build && npm run start`), then `npm run review:capture:phase01`. Artifacts write to the sibling `../ruba-law-phase-01-visual-review`, outside tracked source. Set `REVIEW_ORIGIN` only when intentionally using a different local port. Capture scripts never contact WordPress or send form data. After capture, run `python3 scripts/package-review.py` to transcode recordings (requires the available ffmpeg/ffprobe tools), build the offline HTML index and create/verify the sibling ZIP.
+## Local review artifacts
 
-No push, deploy, internal-page expansion, DNS change or WordPress modification is authorized by this phase. The next step is visual approval and a content/asset confirmation pass.
+Run a production build and local server, then:
 
-## Phase 01B focused review
+```sh
+npm run review:capture
+npm run review:capture:browsers
+npm run review:record
+npm run review:measure
+npm run review:package
+```
 
-Use `node scripts/capture-hero-b-review.mjs` against the running production server to capture the current default B in both locales at five widths, plus reduced-motion views and a short real browsing recording. Use `python3 scripts/package-hero-b-review.py` for the focused offline index and ZIP. Artifacts remain in `../ruba-law-phase-01b-visual-review`.
+Run measurements alone, without other browser/test workloads. Three cold lab runs per locale/width use 4× CPU slowdown, 1.6 Mbps download and 150 ms configured latency. These are lab measurements, not field Core Web Vitals or Lighthouse scores.
 
-`node scripts/prepare-hero-b-image.mjs` reproducibly encodes the explicitly selected original using the existing Sharp dependency. It preserves image proportions and colors, never edits the original, and records its checksum. See `docs/09-phase-01b-hero-b-refinement.md` for framing, validation and remaining limitations.
+Artifacts and the offline HTML index live at `../ruba-law-phase-02-homepage-review/`; the ZIP is the sibling `ruba-law-phase-02-homepage-review.zip`. Packaging requires ffmpeg and Python 3, verifies the 16-case capture matrix and passing browser results, and hashes archived files. Originals, duplicate raw videos and large review artifacts stay outside Git. Capture scripts only browse the local preview and never submit forms or contact WordPress.
+
+Historical capture tools remain under explicitly named Phase 01/01B scripts. Do not regenerate those historical packages against the Phase 02 implementation.
+
+No push, deployment, WordPress/DNS changes or full internal-page implementation. Stop for owner approval.
