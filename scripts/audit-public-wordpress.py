@@ -3,7 +3,7 @@ from pathlib import Path
 import concurrent.futures,json,re,urllib.request,urllib.error
 from html.parser import HTMLParser
 out=Path(__file__).resolve().parents[1].parent/'ruba-law-phase-05-production-readiness/research';out.mkdir(parents=True,exist_ok=True)
-paths=['/','/about/','/practice-area/','/contact/','/robots.txt','/sitemap.xml','/sitemap.rss','/sitemap_index.xml','/wp-sitemap.xml','/wp-json/wp/v2/pages?per_page=100&_fields=link,slug,status']
+paths=['/','/about/','/practice-area/','/contact/','/privacy-policy/','/terms-and-conditions/','/elementor-hf/footer/','/robots.txt','/sitemap.xml','/sitemap.rss','/sitemap_index.xml','/wp-sitemap.xml','/wp-json/wp/v2/pages?per_page=100&_fields=link,slug,status']
 class Head(HTMLParser):
  def __init__(self):super().__init__();self.meta=[];self.links=[]
  def handle_starttag(self,tag,attrs):
