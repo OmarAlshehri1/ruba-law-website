@@ -18,3 +18,11 @@ The same approved IMG_6865.PNG derivatives now fill the entire Hero B using `obj
 The firm page uses the same client-supplied scene as a lazy-loaded responsive AVIF/WebP editorial image with the existing unverified-authenticity caption. No additional office or employee image is invented. The official logo artwork is unchanged.
 
 Arabic typography is now self-hosted Noto Sans Arabic 400/500/600, licensed under OFL 1.1. Its full notice, source URLs and derivative hashes are in `public/fonts/noto-sans-arabic/`. Aramco and SABIC proprietary font files are not copied into production assets or the review package. Existing Source Serif 4 English typography is retained.
+
+## Phase 04: final type and standalone original R
+
+Arabic now uses the owner-selected Almarai family, obtained from official Google Fonts sources and self-hosted as WOFF2. Available weights 300/400/700/800 and their full OFL 1.1 notice/source hashes are in `public/fonts/almarai/`; body uses 400 and headings primarily 700. Noto/Plex are no longer registered or requested by the site's Arabic stylesheet. English typography is unchanged.
+
+`ruba-symbol.webp` is a lossless, scaled crop of the exact transparent client monogram `شركة ربى الازوري للمحاماة.PNG`; no typed R, recolouring or geometry redesign. Headers and the full-screen menu use this symbol independently, retaining accessible brand naming. The favicon uses the same supplied mark. See `public/brand/symbol-provenance.json` for source hash and derivative processing.
+
+The introduction's eight component paths are traced from that original's alpha silhouette, including the internal counter. A half-pixel pixel-centre correction and 0.35px contour simplification reproduce the 700×636 thresholded source mask with IoU 1.0 and zero differing pixels at threshold 127 in the recorded validation. This is a source-derived animation trace, not a claim that the client supplied a vector master. Thin outline construction resolves to the original artwork's gold finish through the lossless image derivative. Existing photographic authenticity limitations remain unchanged.

@@ -135,17 +135,13 @@ export function Header({
           aria-label={`${t.brand} — ${t.brandDescription}`}
         >
           <Image
-            src="/brand/ruba-monogram.png"
-            width={58}
-            height={58}
+            src="/brand/ruba-symbol.webp"
+            width={60}
+            height={55}
             alt=""
             priority
             unoptimized
           />
-          <span className="brand-copy">
-            <span className="brand-name">{t.brand}</span>
-            <span className="brand-description">{t.brandDescription}</span>
-          </span>
         </Link>
         <nav className="desktop-nav" aria-label={t.menuLabel}>
           {links.map(([id, label]) => (
@@ -221,10 +217,7 @@ export function Header({
         }}
       >
         <div className="menu-top">
-          <span className="menu-brand">
-            {t.brand}
-            <span>{t.brandDescription}</span>
-          </span>
+          <a className="menu-brand-symbol" href={prototypePath(locale,variant)} aria-label={`${t.brand} — ${t.brandDescription}`}><Image src="/brand/ruba-symbol.webp" width={86} height={78} alt="" unoptimized/></a>
           <button className="menu-close" onClick={() => close()} autoFocus>
             {t.close}
             <span aria-hidden="true">×</span>

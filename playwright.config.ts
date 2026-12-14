@@ -10,7 +10,7 @@ export default defineConfig({
       {
         outputFile:
           process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ||
-          "../ruba-law-phase-03-complete-website-review/evidence/playwright-results.json",
+          "../ruba-law-phase-04-final-visual-review/evidence/playwright-results.json",
       },
     ],
     ["html", { open: "never" }],

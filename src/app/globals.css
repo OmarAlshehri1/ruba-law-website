@@ -2502,3 +2502,72 @@
   :is(.page-contracts,.page-enforcement) .preparation .section-index {color:var(--gold);}
   .practice-entry,.legal-section {scroll-margin-top:20px;}
 }
+
+/* Phase 04: owner-selected Almarai, exact standalone symbol, first-entry brand drawing. */
+@layer responsive {
+  :root {--arabic:"Almarai",Tahoma,sans-serif;}
+  html[lang="ar"] body {font-size:18px;line-height:1.85;}
+  html[lang="ar"] :is(.hero,.internal-page,.introduction,.services,.approach,.people,.contact) :is(h1,h2,h3) {font-weight:700;}
+  html[lang="ar"] .hero-b h1 {font:700 clamp(42px,3.9vw,58px)/1.55 var(--arabic);}
+  html[lang="ar"] .hero-b .hero-intro p {font-size:18px;line-height:1.85;}
+  html[lang="ar"] :is(.introduction,.services,.approach,.people,.contact) h2 {font-size:clamp(32px,2.9vw,43px);line-height:1.6;}
+  html[lang="ar"] .internal-title-layout h1 {font:700 clamp(34px,3.3vw,50px)/1.55 var(--arabic);}
+  html[lang="ar"] .internal-page h2 {font-weight:700;line-height:1.6;}
+  html[lang="ar"] :is(.principles h3,.person h3) {font-weight:700;line-height:1.65;}
+  html[lang="ar"] :is(.desktop-nav,.header-contact,.menu-trigger,.text-link,.service-contact,.section-label) {font-weight:400;}
+  html[lang="ar"] .menu-content nav>a {font-family:var(--arabic);font-weight:700;line-height:1.55;}
+  html[lang="ar"] .service-content p {font-size:17px;line-height:1.85;}
+  html[lang="ar"] :is(.person p,.principles p,.profile-bio p,.preparation p,.contact-guidance p) {font-size:17px;}
+  .site-header .brand {width:60px;min-width:60px;height:60px;display:flex;align-items:center;justify-content:center;}
+  .site-header .brand>img {width:60px;height:auto;object-fit:contain;scale:none;clip-path:none;}
+  .menu-brand-symbol {display:block;width:86px;flex-shrink:0;}
+  .menu-brand-symbol img {width:86px;height:auto;}
+  .brand-intro {position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ivory);overflow:hidden;isolation:isolate;}
+  .brand-intro:not([open]) {display:none;}
+  .brand-intro[open] {display:grid;place-items:center;}
+  .brand-intro::backdrop {background:transparent;}
+  .intro-curtain {position:absolute;inset:0;display:flex;z-index:-1;}
+  .intro-curtain i {width:33.334%;height:100%;background:var(--ink);}
+  .intro-art {width:190px;max-width:45vw;color:var(--gold);transform:translateY(-10px);}
+  .intro-symbol {width:100%;height:auto;overflow:visible;}
+  .intro-outlines path {stroke-dasharray:1;stroke-dashoffset:1;}
+  .intro-original {opacity:0;}
+  .intro-skip {position:absolute;inset-inline-end:var(--gutter);bottom:34px;display:flex;align-items:center;gap:24px;padding:12px 0;border:0;border-bottom:1px solid #8e8168;background:none;color:var(--ivory);font:400 13px/1.6 var(--sans);cursor:pointer;min-height:44px;}
+  html[lang="ar"] .intro-skip {font-family:var(--arabic);font-size:14px;}
+  .intro-skip:focus-visible {outline:2px solid var(--gold);outline-offset:8px;}
+  .brand-intro[data-playing="true"] .intro-outlines path {animation:brand-draw var(--draw-duration) cubic-bezier(.25,.1,.25,1) var(--draw-delay) both;}
+  .brand-intro[data-playing="true"][data-art-ready="true"] .intro-outlines {animation:brand-outline-resolve .28s ease 1.45s both;}
+  .brand-intro[data-playing="true"] .intro-original {animation:brand-original-resolve .32s ease 1.33s both;}
+  .brand-intro[data-playing="true"] .intro-art {animation:brand-mark-exit .38s ease 1.98s both;}
+  .brand-intro[data-playing="true"] .intro-skip {animation:brand-control-exit .18s ease 1.98s both;}
+  .brand-intro[data-playing="true"] .intro-curtain i {animation:brand-curtain-exit .54s cubic-bezier(.76,0,.24,1) 2s both;}
+  .brand-intro[data-playing="true"] .intro-curtain i:nth-child(2) {animation-delay:2.03s;}
+  .brand-intro[data-playing="true"] .intro-curtain i:nth-child(3) {animation-delay:2.06s;}
+  @keyframes brand-draw {to{stroke-dashoffset:0;}}
+  @keyframes brand-original-resolve {to{opacity:1;}}
+  @keyframes brand-outline-resolve {to{opacity:0;}}
+  @keyframes brand-mark-exit {to{opacity:0;transform:translateY(-20px);}}
+  @keyframes brand-control-exit {to{opacity:0;}}
+  @keyframes brand-curtain-exit {to{transform:translateY(-100%);}}
+  @media(max-width:767px){
+    html[lang="ar"] body {font-size:17px;}
+    html[lang="ar"] .hero-b h1 {font-size:clamp(29px,8vw,37px);line-height:1.6;}
+    html[lang="ar"] .hero-b-stage {padding-block:36px 44px;gap:22px;}
+    html[lang="ar"] .hero-b .hero-intro p {font-size:17px;line-height:1.85;}
+    html[lang="ar"] :is(.introduction,.services,.approach,.people,.contact) h2 {font-size:30px;line-height:1.6;}
+    html[lang="ar"] .internal-title-layout h1 {font-size:32px;line-height:1.55;}
+    html[lang="ar"] .internal-title-layout p {font-size:17px;}
+    html[lang="ar"] .legal-section p {font-size:17px;line-height:1.9;}
+    .site-header .brand {width:48px;min-width:48px;height:48px;}.site-header .brand>img {width:48px;}
+    .menu-brand-symbol,.menu-brand-symbol img {width:66px;}
+    .intro-art {width:150px;}.intro-skip{bottom:24px;}
+  }
+  @media(prefers-reduced-motion:reduce){.brand-intro *{animation:none!important;}}
+}
+@layer responsive {
+  /* Keep the first-entry reveal anchored without a scrollbar-induced layout jump. */
+  html {scrollbar-gutter:stable;}
+  html[data-brand-intro="active"] {overflow:hidden;}
+  .brand-intro {width:100vw;overscroll-behavior:none;}
+  html[dir="rtl"] .intro-skip>span {transform:scaleX(-1);}
+}

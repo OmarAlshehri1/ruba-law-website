@@ -5,6 +5,11 @@ declare global {
     rubaLayoutShift: number;
   }
 }
+// Content checks exercise the returning-session website; fresh-entry behaviour
+// is covered independently by intro.spec.ts without this session marker.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("ruba:intro:seen", "1"));
+});
 for (const locale of ["ar", "en"] as const)
   for (const variant of ["a", "b"] as const) {
     const path = `${locale === "en" ? "/en" : ""}/preview/${variant}`;
@@ -421,7 +426,7 @@ test("new menu destinations fit short screens and close after navigation", async
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640);
     }
     await page.locator(`.menu-content a[href="${locale === 'ar' ? '/about' : '/en/about'}"]`).click();
-    await expect(page.locator("dialog")).not.toBeVisible();
+    await expect(page.locator("#main-menu")).not.toBeVisible();
     await expect(page).toHaveURL(/\/about$/);
     expect(await page.evaluate(()=>document.documentElement.style.overflow)).not.toBe("hidden");
   }

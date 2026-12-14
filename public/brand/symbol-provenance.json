@@ -1,0 +1,132 @@
+{
+  "source": "شركة ربى الازوري للمحاماة.PNG",
+  "source_sha256": "a8d8e064f80de6a6330f43782fab26d385e66949ea91e68966c5c2ef0361c7fe",
+  "crop": [
+    498,
+    422,
+    1198,
+    1058
+  ],
+  "width": 700,
+  "height": 636,
+  "threshold": 127,
+  "simplification_tolerance_pixels": 0.35,
+  "components": [
+    {
+      "area": 5919,
+      "bounds": [
+        [
+          598,
+          621
+        ],
+        [
+          30,
+          295
+        ]
+      ]
+    },
+    {
+      "area": 3777,
+      "bounds": [
+        [
+          572,
+          591
+        ],
+        [
+          57,
+          269
+        ]
+      ]
+    },
+    {
+      "area": 2501,
+      "bounds": [
+        [
+          550,
+          566
+        ],
+        [
+          78,
+          248
+        ]
+      ]
+    },
+    {
+      "area": 2195,
+      "bounds": [
+        [
+          406,
+          540
+        ],
+        [
+          216,
+          234
+        ]
+      ]
+    },
+    {
+      "area": 4392,
+      "bounds": [
+        [
+          361,
+          540
+        ],
+        [
+          170,
+          197
+        ]
+      ]
+    },
+    {
+      "area": 5502,
+      "bounds": [
+        [
+          319,
+          540
+        ],
+        [
+          128,
+          155
+        ]
+      ]
+    },
+    {
+      "area": 4077,
+      "bounds": [
+        [
+          284,
+          540
+        ],
+        [
+          94,
+          111
+        ]
+      ]
+    },
+    {
+      "area": 141015,
+      "bounds": [
+        [
+          11,
+          622
+        ],
+        [
+          15,
+          689
+        ]
+      ]
+    }
+  ],
+  "sourceCropSha256": "f9396cabbdcd658681553fc7b8409a545bc02d2cfc1a288523af636cb2a0d864",
+  "validation": {
+    "sourceMaskThreshold": 127,
+    "simplificationTolerancePx": 0.35,
+    "intersectionOverUnion": 1,
+    "differentPixels": 0,
+    "unionPixels": 169378,
+    "traceMatchesGeometry": true
+  },
+  "runtimeAsset": "ruba-symbol.webp",
+  "runtimeSha256": "f42487bcea3bbd54ba1ac29436a100bffec2cc485124df42acb7936ef1b55f2b",
+  "processing": "Transparent original artwork cropped and scaled to 384px; lossless WebP, no recolouring. Contours traced at source crop resolution."
+}

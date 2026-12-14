@@ -1,0 +1,46 @@
+{
+  "family": "Almarai",
+  "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/OFL.txt",
+  "files": [
+    {
+      "file": "almarai-300.woff2",
+      "weight": 300,
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-Light.ttf",
+      "source_sha256": "a57bca270340202a28899f7488ee76ed9b93115b89d7a81db92d68e29993da5a",
+      "sha256": "3ebe2a931d6dd89bc0defd7bcbe76a59771697e2096df8e0c93dda9f30fa524f",
+      "bytes": 45372,
+      "processing": "FontTools 4.51.0 WOFF2 conversion and Unicode subset; Arabic shaping retained",
+      "license": "OFL 1.1"
+    },
+    {
+      "file": "almarai-400.woff2",
+      "weight": 400,
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-Regular.ttf",
+      "source_sha256": "5b5cad33c8e5922083728d271cdcda91f96ba291f1307eccc4f4ef732dc19622",
+      "sha256": "4a23d8aecad15eee8d7689fae4f9f6b63befdb7d21852320d2fdd85e5afad8fb",
+      "bytes": 46484,
+      "processing": "FontTools 4.51.0 WOFF2 conversion and Unicode subset; Arabic shaping retained",
+      "license": "OFL 1.1"
+    },
+    {
+      "file": "almarai-700.woff2",
+      "weight": 700,
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-Bold.ttf",
+      "source_sha256": "06401391b5b39fbcf2bc0c6a6e03faf992435e7b011183a1861737e913af8613",
+      "sha256": "4f47a834c1b3155f7fe46938f3f80c734b5bf79bd40f1eca60a96263d2672a79",
+      "bytes": 47776,
+      "processing": "FontTools 4.51.0 WOFF2 conversion and Unicode subset; Arabic shaping retained",
+      "license": "OFL 1.1"
+    },
+    {
+      "file": "almarai-800.woff2",
+      "weight": 800,
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-ExtraBold.ttf",
+      "source_sha256": "9f8f72f1cb06db787a5b32e314a109267e53c505c9f9ab0dad5aa8ff8b219a07",
+      "sha256": "d123d74d325dd258f01cbccded238d4d12af1c7d9e2d75b878ce6f06f17c7687",
+      "bytes": 49984,
+      "processing": "FontTools 4.51.0 WOFF2 conversion and Unicode subset; Arabic shaping retained",
+      "license": "OFL 1.1"
+    }
+  ]
+}

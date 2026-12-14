@@ -97,9 +97,18 @@ export function MotionScene({ children }: { children: ReactNode }) {
               });
             }
           }
-          if (element.querySelector(".hero-b")) gsap.from(".hero-b h1, .hero-b .hero-intro", {
-            x: 18, duration: 1.15, stagger: 0.1, ease: "power3.out", clearProps: "transform",
-          });
+          if (element.querySelector(".hero-b")) {
+            let entrance: gsap.core.Tween | undefined;
+            const revealHero = () => {
+              if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+              entrance?.revert();
+              entrance = gsap.fromTo(element.querySelectorAll(".hero-b h1, .hero-b .hero-intro"),
+                { x: 18 }, { x: 0, duration: .75, stagger: .08, ease: "power3.out", clearProps: "transform" });
+            };
+            if (document.documentElement.dataset.brandIntro === "active") window.addEventListener("ruba:intro:reveal", revealHero, { once: true });
+            else revealHero();
+            mediaCleanups.push(() => { window.removeEventListener("ruba:intro:reveal", revealHero); entrance?.revert(); });
+          }
           gsap.utils.toArray<HTMLElement>("[data-editorial-rule]", element).forEach((rule) => {
             gsap.from(rule, { scaleX: 0.25, transformOrigin: "center", ease: "none",
               scrollTrigger: { trigger: rule, start: "top 95%", end: "top 55%", scrub: 0.6 } });

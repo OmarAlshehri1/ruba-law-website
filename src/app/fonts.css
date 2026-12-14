@@ -35,7 +35,8 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
-/* Noto Sans Arabic: OFL 1.1, locally subset with Arabic shaping retained. */
-@font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/noto-sans-arabic/noto-sans-arabic-400.woff2) format("woff2"); }
-@font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/noto-sans-arabic/noto-sans-arabic-500.woff2) format("woff2"); }
-@font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/noto-sans-arabic/noto-sans-arabic-600.woff2) format("woff2"); }
+/* Almarai: official Google Fonts source, OFL 1.1. */
+@font-face { font-family: "Almarai"; font-style: normal; font-weight: 300; font-display: swap; src: url(/fonts/almarai/almarai-300.woff2) format("woff2"); }
+@font-face { font-family: "Almarai"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/almarai/almarai-400.woff2) format("woff2"); }
+@font-face { font-family: "Almarai"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/almarai/almarai-700.woff2) format("woff2"); }
+@font-face { font-family: "Almarai"; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/almarai/almarai-800.woff2) format("woff2"); }

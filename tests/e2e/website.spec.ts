@@ -1,6 +1,11 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { internalPageIds, pagePath } from "../../src/lib/pages";
+// Content checks exercise the returning-session website; fresh-entry behaviour
+// is covered independently by intro.spec.ts without this session marker.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("ruba:intro:seen", "1"));
+});
 for(const locale of ["ar","en"] as const) for(const id of internalPageIds){
   test(`${locale} ${id}: page, metadata, accessible content and equivalent language`,async({page})=>{
     const errors:string[]=[];page.on("pageerror",error=>errors.push(error.message));
@@ -16,8 +21,8 @@ for(const locale of ["ar","en"] as const) for(const id of internalPageIds){
     await expect(page.locator(".language-switch")).toHaveAttribute("href",pagePath(other,id));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     if(locale==="ar"){
-      expect(await page.locator("h1").evaluate(e=>getComputedStyle(e).fontFamily)).toContain("Noto Sans Arabic");
-      expect(await page.evaluate(()=>Array.from(document.fonts).filter(f=>f.family.includes("Noto Sans Arabic")&&f.status==="loaded").length)).toBeGreaterThan(0);
+      expect(await page.locator("h1").evaluate(e=>getComputedStyle(e).fontFamily)).toContain("Almarai");
+      expect(await page.evaluate(()=>Array.from(document.fonts).filter(f=>f.family.includes("Almarai")&&f.status==="loaded").length)).toBeGreaterThan(0);
     }
     for(const heading of await page.locator("h1,h2,h3").all())expect(await heading.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
     const axe=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();expect(axe.violations,JSON.stringify(axe.violations)).toEqual([]);

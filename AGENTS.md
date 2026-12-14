@@ -4,7 +4,7 @@ Owner/developer: Omar Alshehri, VelonWeb. This is a real client migration from h
 
 ## Current phase
 
-Phase 03: replace Arabic typography after actual Aramco/SABIC computed-style audit and licensed browser comparisons, then complete bilingual internal pages using the documented sitemap and verified inventory. Preserve approved full-bleed Hero B and supplied logo. All internal page work, navigation, local redirects, validation, review artifacts in `../ruba-law-phase-03-complete-website-review` and local commits are authorized. All routes remain noindex. No push, deployment, WordPress/DNS or production changes. Earlier phase restrictions on internal pages are superseded.
+Phase 04: the owner explicitly selects Almarai for all Arabic typography, symbol-only original R headers/menus, and a skippable 2–3 second first-entry architectural logo-drawing introduction. Preserve all approved layouts, imagery, palette and interactions. Authorizes accurate vector reconstruction from original artwork with geometry validation, licensed self-hosted fonts, local implementation/testing, artifacts in `../ruba-law-phase-04-final-visual-review`, and local commits. No alternative font proposal, whole-site redesign, SEO migration, push, deployment, WordPress/DNS or production changes. All routes remain noindex.
 
 ## Facts and assets
 

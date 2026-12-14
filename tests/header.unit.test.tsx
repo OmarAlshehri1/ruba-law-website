@@ -32,4 +32,14 @@ describe("localized menu component", () => {
     unmount();
     expect(document.documentElement.style.overflow).toBe("");
   });
+  for (const locale of ["ar", "en"] as const) it(`${locale} keeps accessible home navigation with the original symbol only`, () => {
+    const {container}=render(<Header locale={locale}/>);
+    const brand=container.querySelector<HTMLAnchorElement>(".site-header .brand")!;
+    expect(brand.getAttribute("aria-label")).toBeTruthy();
+    expect(brand.getAttribute("href")).toBe(locale==="ar"?"/":"/en");
+    expect(brand.textContent?.trim()).toBe("");
+    expect(brand.querySelector("img")?.getAttribute("src")).toBe("/brand/ruba-symbol.webp");
+    expect(container.querySelector(".menu-brand-symbol img")?.getAttribute("src")).toBe("/brand/ruba-symbol.webp");
+  });
+
 });
