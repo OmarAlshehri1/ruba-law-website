@@ -13,8 +13,8 @@
 - Privacy: http://127.0.0.1:3000/privacy · http://127.0.0.1:3000/en/privacy
 - Terms: http://127.0.0.1:3000/terms · http://127.0.0.1:3000/en/terms
 - Seven service detail pairs are listed in docs/13, with direct links from the practice index and homepage.
-- Offline review index: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-03-complete-website-review/index.html`
-- ZIP: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-03-complete-website-review.zip`
+- Offline review index: `../ruba-law-phase-03-complete-website-review/index.html`
+- ZIP: `../ruba-law-phase-03-complete-website-review.zip`
 
 Implementation milestone: `fe51f2e` — Refine corporate Arabic typography and complete bilingual internal pages. A separate local review-tooling/report commit follows; final exact commits and clean status are captured in the package's Git evidence.
 

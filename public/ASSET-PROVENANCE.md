@@ -1,6 +1,6 @@
 # Prototype asset provenance
 
-The source directory `/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com` remains untouched.
+The source directory `${RUBA_ASSET_ROOT}` remains untouched.
 
 - `brand/ruba-monogram.png`: supplied `شركة ربى الازوري للمحاماة.PNG`, downscaled to 512×512. Official mark preserved; CSS crops its surrounding transparent space without altering its geometry. Original vector artwork still required for final production.
 - `concepts/cinematic-library/ruba-library-{width}.{avif,webp}`: exact user-selected `IMG_6865.PNG` (7288×4088). Derived with proportional resizing and encoding only, at widths 640, 960, 1440, 1920 and 2560; no crop, recoloring, generated content, overlays or gradients are baked into these files. AVIF quality 76 / 4:4:4 chroma and WebP quality 94. Source SHA-256 and exact output dimensions/sizes are in `concepts/cinematic-library/sources.json`. This is client-provided imagery; authenticity and real-office provenance remain unverified. Hero B keeps a neutral, visible provenance caption. The original PNG remains untouched outside Git.

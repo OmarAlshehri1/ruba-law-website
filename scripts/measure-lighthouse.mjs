@@ -1,11 +1,13 @@
 /** Isolated audit tool, not an application dependency. Install externally; see docs/20. */
 import {createRequire} from 'node:module';import path from 'node:path';import {pathToFileURL} from 'node:url';import{mkdir,writeFile}from'node:fs/promises';
-const toolRoot=process.env.RUBA_LIGHTHOUSE_TOOLS||'/tmp/ruba-phase05-tools/node_modules';
+const toolRoot=process.env.RUBA_LIGHTHOUSE_TOOLS;
+const chromePath=process.env.RUBA_CHROME_PATH;
+if(!toolRoot||!chromePath)throw new Error('Set RUBA_LIGHTHOUSE_TOOLS to the external audit node_modules directory and RUBA_CHROME_PATH to a Chrome executable. Neither is needed for the application build.');
 const {default:lighthouse}=await import(pathToFileURL(path.join(toolRoot,'lighthouse/core/index.js')));
 const {default:puppeteer}=await import(pathToFileURL(createRequire(import.meta.url).resolve('puppeteer-core',{paths:[path.dirname(toolRoot)]})));
 const out='../ruba-law-phase-05-production-readiness/evidence/lighthouse';await mkdir(out,{recursive:true});const rows=[];
 for(const locale of ['ar','en'])for(const device of ['mobile','desktop'])for(const playback of ['first-entry','returning']){
- const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--no-first-run','--disable-extensions']}),page=await browser.newPage();
+ const browser=await puppeteer.launch({executablePath:chromePath,headless:true,args:['--no-first-run','--disable-extensions']}),page=await browser.newPage();
  if(playback==='returning')await page.evaluateOnNewDocument(()=>sessionStorage.setItem('ruba:intro:seen','1'));
  const url='http://127.0.0.1:3000'+(locale==='en'?'/en':'/'),name=`${locale}-${device}-${playback}`;
  const {lhr,report}=await lighthouse(url,{output:['json','html'],logLevel:'error'}, {extends:'lighthouse:default',settings:{onlyCategories:['performance','accessibility','best-practices','seo'],disableStorageReset:true,...(device==='desktop'?{formFactor:'desktop',screenEmulation:{mobile:false,width:1350,height:940,deviceScaleFactor:1,disabled:false},throttling:{rttMs:40,throughputKbps:10240,cpuSlowdownMultiplier:1,requestLatencyMs:0,downloadThroughputKbps:0,uploadThroughputKbps:0}}:{})}},page);

@@ -74,9 +74,9 @@ Mail-specific blocker: current public MX uses mail.ruba-law.com; SPF includes `a
 
 ## Review package and preview
 
-ZIP: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-05-production-readiness.zip`
+ZIP: `../ruba-law-phase-05-production-readiness.zip`
 
-Offline HTML: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-05-production-readiness/index.html`
+Offline HTML: `../ruba-law-phase-05-production-readiness/index.html`
 
 Arabic http://127.0.0.1:3000/ · English http://127.0.0.1:3000/en
 

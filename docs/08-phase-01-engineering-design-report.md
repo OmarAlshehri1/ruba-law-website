@@ -48,7 +48,7 @@ Exact pinned direct dependencies:
 | `typescript-eslint` | 8.75.0 | Compatible TS parser/rules |
 | `eslint-plugin-react-hooks` | 7.1.1 | Hooks and React lifecycle rules |
 
-The project uses Node **24.24.0 LTS** in `.nvmrc`. A temporary runtime at `/tmp/ruba-phase01-runtime/node_modules/node/bin/node` was used locally; the existing global Node 25/npm configuration was unchanged. The lockfile records the actual install. Official docs and registry peers were checked before installation; `evidence/dependency-check.json` preserves the initial check.
+The project uses Node **24.24.0 LTS** in `.nvmrc`. A temporary runtime at `the isolated Node 24.24.0 executable` was used locally; the existing global Node 25/npm configuration was unchanged. The lockfile records the actual install. Official docs and registry peers were checked before installation; `evidence/dependency-check.json` preserves the initial check.
 
 TypeScript latest 7.0.2 is outside the selected `typescript-eslint` parser's declared `<6.1.0` range; **6.0.3** is the compatible stable candidate installed and validated. The initial Next bundled ESLint configuration brought import/a11y plugins with peers that excluded ESLint 10. Rather than forcing peers or retaining deprecated ESLint 9, the final flat configuration uses ESLint 10 with compatible Next, TypeScript and React Hooks plugins directly. No `--force` or `--legacy-peer-deps` is required by the final installation. Accessibility is exercised with axe and explicit browser tests. Development dependencies are not shipped as application runtime code.
 
@@ -119,8 +119,8 @@ This phase validates Chrome desktop and emulated mobile touch, not physical iOS/
 
 ## Review package and milestones
 
-Review directory: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-01-visual-review`.
-ZIP: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-01-visual-review.zip`.
+Review directory: `../ruba-law-phase-01-visual-review`.
+ZIP: `../ruba-law-phase-01-visual-review.zip`.
 Open `index.html` for comparison views, typography/palette specimens, recordings and raw test evidence. Large artifacts remain outside tracked production source.
 
 Local implementation milestone: `ea4300c` (`feat: build bilingual A+ architectural design prototype`). Reading-surface regression fix: `f575370`. Phase 00 baseline: `56abf3e`. Final review-documentation commit is recorded in the package Git evidence and final response. No commits were pushed.

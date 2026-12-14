@@ -1,0 +1,17 @@
+# Upload hygiene for deployments that honor .vercelignore (including CLI uploads).
+# Next's runtime tracing also keeps unimported documentation/tools out of functions.
+.git/
+.github/
+node_modules/
+.next/
+coverage/
+playwright-report/
+test-results/
+docs/
+scripts/
+tests/
+*.zip
+*.webm
+*.mp4
+.env*
+!.env.example

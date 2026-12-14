@@ -50,6 +50,8 @@ If the owner later requests analytics, obtain the authorized GA4 measurement ID 
 
 ## Local reproduction
 
-Use `/tmp/ruba-phase01-runtime/node_modules/node/bin` on PATH in this workspace, or the supported `.nvmrc` runtime. Main quality commands are in README. Lighthouse 13.8.0 is an isolated audit tool under `/tmp/ruba-phase05-tools`, installed with `npm install --prefix /tmp/ruba-phase05-tools --no-audit --no-fund --save-exact lighthouse@13.8.0`; it is not shipped. Review scripts perform local/read-only operations; never run old phase packaging tools against this phase's source.
+Use the supported `.nvmrc` Node runtime on PATH. Main quality commands are in README. Lighthouse 13.8.0 is an isolated audit tool under `../ruba-audit-tools`, installed with `npm install --prefix ../ruba-audit-tools --no-audit --no-fund --save-exact lighthouse@13.8.0`; it is not shipped. Review scripts perform local/read-only operations; never run old phase packaging tools against this phase's source.
 
 Primary references: [Vercel Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions), [Vercel domain setup](https://vercel.com/docs/domains/working-with-domains/add-a-domain), [WordPress export](https://wordpress.org/documentation/article/tools-export-screen/), [Google hosting migration](https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes), [URL-change migration](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), [Search Console indexing report](https://support.google.com/webmasters/answer/7440203). Use the current authorized account interface; account-specific settings have not been inspected.
+
+Portable audit invocation requires `RUBA_LIGHTHOUSE_TOOLS` pointing to the external installation's `node_modules` and `RUBA_CHROME_PATH` pointing to an installed Chrome executable. Neither is a Vercel requirement.

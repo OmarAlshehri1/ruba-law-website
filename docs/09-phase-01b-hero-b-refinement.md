@@ -8,7 +8,7 @@ The owner selected Hero B — Cinematic Brand. This supersedes Phase 01's recomm
 
 ## Exact source and processing
 
-Original: `/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com/IMG_6865.PNG`.
+Original: `${RUBA_ASSET_ROOT}/IMG_6865.PNG`.
 
 The 7288×4088 PNG was visually inspected using a proportional 1600px preview generated directly from the original. The full original exceeded the image-view tool's transport limit; no visual conclusions were based on its filename alone. The preview showed the scales, gold R/column monogram, leather chair, library, books and open desk. The original remains untouched outside the repository.
 
@@ -48,7 +48,7 @@ Chrome desktop and emulated touch were used; this is not physical-device or comp
 
 Use Node 24.24.0. Run `npm run build` then `npm run start`. `npm run review:capture` captures the focused Phase 01B matrix and real browser videos. `npm run review:package` builds the offline HTML index and verifies the ZIP using Python's standard library and existing ffmpeg/ffprobe tools. Historical Phase 01 capture remains available through `npm run review:capture:phase01`.
 
-Review folder: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-01b-visual-review`.
-ZIP: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-01b-visual-review.zip`.
+Review folder: `../ruba-law-phase-01b-visual-review`.
+ZIP: `../ruba-law-phase-01b-visual-review.zip`.
 
 Stop at final visual approval of this updated Hero B. No push, deployment, WordPress/DNS changes or additional pages.

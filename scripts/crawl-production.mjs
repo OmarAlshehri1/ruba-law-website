@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
-const out='../ruba-law-phase-05-production-readiness/evidence';await mkdir(out,{recursive:true});
+const out=process.env.RUBA_REVIEW_OUTPUT||'../ruba-law-phase-05-production-readiness/evidence';await mkdir(out,{recursive:true});
 const slugs=['','the-firm','about','practice-area','practice-area/corporate','practice-area/legal-advice','practice-area/contracts','practice-area/litigation','practice-area/documentation-registration','practice-area/enforcement','practice-area/committees','contact','privacy','terms'];
 const paths=['ar','en'].flatMap(l=>slugs.map(s=>(l==='en'?'/en':'')+(s?'/'+s:'')||'/'));
 const browser=await chromium.launch({channel:'chrome'}),page=await browser.newPage({viewport:{width:1440,height:1000}});await page.addInitScript(()=>sessionStorage.setItem('ruba:intro:seen','1'));

@@ -4,9 +4,11 @@ import numpy as np
 np.int=int;np.float=float;np.bool=np.bool_
 from scipy.ndimage import label,find_objects
 from skimage.measure import find_contours,approximate_polygon
-import json,hashlib
+import json,hashlib,os,sys
 root=Path(__file__).resolve().parents[1];out=root.parent/'ruba-law-phase-04-final-visual-review/logo';out.mkdir(parents=True,exist_ok=True)
-source=Path('/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com/شركة ربى الازوري للمحاماة.PNG')
+source_arg=sys.argv[1] if len(sys.argv)>1 else (str(Path(os.environ['RUBA_ASSET_ROOT'])/'شركة ربى الازوري للمحاماة.PNG') if os.environ.get('RUBA_ASSET_ROOT') else None)
+if not source_arg:raise SystemExit('Pass the original symbol path or set RUBA_ASSET_ROOT. Originals are read only.')
+source=Path(source_arg)
 im=Image.open(source).convert('RGBA');box=im.getbbox();pad=8;crop=(box[0]-pad,box[1]-pad,box[2]+pad,box[3]+pad);im=im.crop(crop);im.save(out/'original-crop.png',optimize=True)
 a=np.array(im)[:,:,3];binary=a>127;labs,n=label(binary);objects=find_objects(labs);components=[]
 for i,ob in enumerate(objects):

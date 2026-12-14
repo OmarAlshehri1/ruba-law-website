@@ -1,6 +1,8 @@
-# Ruba Law — Phase 05
+# Ruba Law — deployment handoff
 
 Bilingual production-readiness candidate by Omar Alshehri / VelonWeb. The approved Phase 04 appearance is preserved. Technical SEO, nonce CSP and fail-closed launch controls are implemented. **Local only; migration/content approvals remain launch blockers. Nothing deployed.**
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the exact Vercel import settings, safe indexing controls, Bluehost/email checklist and remaining launch gates. GitHub push is authorized in Phase 06; deployment/DNS/indexing changes remain owner actions.
 
 ## Run
 
@@ -77,11 +79,11 @@ Historical Phase 01/01B/02/03/04 scripts remain explicitly named; do not regener
 
 See [completion report](docs/21-phase-05-production-readiness-report.md) for exact results, limitations and approval gates. Official naming, copy/translations, team information, photo rights and final legal policies require owner/counsel approval. Full migration inventory, public SEO/schema/sitemap, production hosting/data flows and any future form delivery remain pre-release work.
 
-No push, deployment, WordPress/DNS change or production cutover is authorized. Stop for final visual approval.
+Phase 06 authorizes the GitHub push. Deployment, WordPress/DNS changes and production cutover remain owner-controlled actions subject to the launch gates.
 
 
 ## Launch controls and owner runbook
 
 Copy `.env.example` only for local configuration; defaults remain disabled. Indexing requires production runtime, Vercel production and explicit launch/content approval flags. Legal drafts have a separate gate. Rebuild with approved settings only during a separately authorized launch; do not enable indexing now. No analytics or credentials are needed.
 
-[SEO and migration audit](docs/17-phase-05-seo-and-migration-audit.md), [keyword/client register](docs/18-phase-05-keywords-and-client-approval.md), [security/accessibility decisions](docs/19-phase-05-security-accessibility-and-architecture.md) and [launch/email/rollback runbook](docs/20-phase-05-launch-and-rollback-runbook.md) document the remaining owner actions. Full legacy exports, identity/address/content/legal/image approvals and email DNS review are required before cutover. Do not deploy, push, alter WordPress/DNS/Google properties or cancel hosting without separate authorization.
+[SEO and migration audit](docs/17-phase-05-seo-and-migration-audit.md), [keyword/client register](docs/18-phase-05-keywords-and-client-approval.md), [security/accessibility decisions](docs/19-phase-05-security-accessibility-and-architecture.md) and [launch/email/rollback runbook](docs/20-phase-05-launch-and-rollback-runbook.md) document the remaining owner actions. Full legacy exports, identity/address/content/legal/image approvals and email DNS review are required before cutover. Do not deploy, alter WordPress/DNS/Google properties or cancel hosting without separate authorization.

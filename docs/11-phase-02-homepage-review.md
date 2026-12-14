@@ -7,8 +7,8 @@
 - Arabic: http://127.0.0.1:3000/
 - English: http://127.0.0.1:3000/en
 - Internal Hero A: http://127.0.0.1:3000/preview/a and http://127.0.0.1:3000/en/preview/a
-- Review index: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-02-homepage-review/index.html`
-- ZIP: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-02-homepage-review.zip`
+- Review index: `../ruba-law-phase-02-homepage-review/index.html`
+- ZIP: `../ruba-law-phase-02-homepage-review.zip`
 - Implementation milestone: `43b197b` — Build complete bilingual homepage with full-bleed cinematic Hero B.
 - A separate review-tooling/report commit follows this milestone; exact final commits and clean status are captured in the package's `evidence/git-log.txt` and `git-state.txt`.
 

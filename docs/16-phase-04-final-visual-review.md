@@ -40,9 +40,9 @@ Hero requests started approximately 437–458ms before the intro bootstrap mark,
 
 ## Review and local preview
 
-ZIP: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-04-final-visual-review.zip`
+ZIP: `../ruba-law-phase-04-final-visual-review.zip`
 
-Offline index: `/Users/omaralshehri/All/Visual projects/ruba-law-phase-04-final-visual-review/index.html`
+Offline index: `../ruba-law-phase-04-final-visual-review/index.html`
 
 Arabic: http://127.0.0.1:3000/ · English: http://127.0.0.1:3000/en
 

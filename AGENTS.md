@@ -4,11 +4,11 @@ Owner/developer: Omar Alshehri, VelonWeb. This is a real client migration from h
 
 ## Current phase
 
-Phase 05: final visual design approved. Authorizes local technical SEO, verified migration mapping, performance/security/accessibility hardening, production-readiness documentation, tests and local commits. Review artifacts: `../ruba-law-phase-05-production-readiness`. Preserve approved appearance. No push, Vercel deployment/connection, WordPress, DNS, Google property/profile changes or production indexing activation. Unverified identity/content/rights and incomplete legacy inventory remain launch blockers.
+Phase 06: final preparation, validation, meaningful commits and a normal push of approved local history to origin/main are explicitly authorized. Preserve the approved design and indexing protection. Owner imports into Vercel and configures Bluehost personally. Do not deploy, connect domains, modify WordPress/DNS/email/Google properties, enable production indexing or cancel hosting. Content/migration launch gates remain visible and do not block the authorized push.
 
 ## Facts and assets
 
-Original assets: `/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com`. Read only. Never modify originals or commit confidential documents, raw photography, reference source code, reference fonts, or screenshots. Large local review artifacts belong outside this repository at `../ruba-law-phase-00-review` and `../ruba-law-phase-01-visual-review` / `../ruba-law-phase-01b-visual-review`. Phase 01 authorizes the optimized official monogram and one visibly captioned provisional client concept image in `public/`; original source assets remain outside Git.
+Original assets: `${RUBA_ASSET_ROOT}`. Read only. Never modify originals or commit confidential documents, raw photography, reference source code, reference fonts, or screenshots. Large local review artifacts belong outside this repository at `../ruba-law-phase-00-review` and `../ruba-law-phase-01-visual-review` / `../ruba-law-phase-01b-visual-review`. Phase 01 authorizes the optimized official monogram and one visibly captioned provisional client concept image in `public/`; original source assets remain outside Git.
 
 Separate public website claims, visually observed evidence, proposals, and client-confirmed facts. Never invent team credentials, statistics, clients, testimonials, legal business names, or imagery. Existing images may be generated/rendered; authenticity needs confirmation. Obtain vector logo, approved bilingual naming, photo permissions, and font licenses before production use.
 

@@ -1,6 +1,6 @@
 # 02 — Original brand asset inventory
 
-Original root: `/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com`. Recursively inspected read only, 13 December 2026. Twelve files; no nested folders found. Every raster was resized into an external preview and inspected in a contact sheet; the PDF was rendered through Quick Look and checked with pdfinfo/pdftotext. Originals are untouched. File metadata is preserved in the external `evidence/assets.json`.
+Original root: `${RUBA_ASSET_ROOT}`. Recursively inspected read only, 13 December 2026. Twelve files; no nested folders found. Every raster was resized into an external preview and inspected in a contact sheet; the PDF was rendered through Quick Look and checked with pdfinfo/pdftotext. Originals are untouched. File metadata is preserved in the external `evidence/assets.json`.
 
 ## File inventory
 

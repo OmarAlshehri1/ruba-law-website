@@ -5,7 +5,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 const source =
   process.argv[2] ||
-  "/Users/omaralshehri/All/Velonweb Websites/Ruba-law.com/IMG_6865.PNG";
+  (process.env.RUBA_ASSET_ROOT ? path.join(process.env.RUBA_ASSET_ROOT, "IMG_6865.PNG") : undefined);
+if (!source) throw new Error("Pass the original image path as the first argument or set RUBA_ASSET_ROOT. Originals are read only.");
 const output = path.resolve("public/concepts/cinematic-library");
 await fs.mkdir(output, { recursive: true });
 const input = await fs.readFile(source);
