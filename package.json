@@ -10,14 +10,20 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "review:capture": "node scripts/capture-homepage-review.mjs",
-    "review:package": "python3 scripts/package-homepage-review.py",
+    "review:capture": "node scripts/capture-website-review.mjs",
+    "review:package": "python3 scripts/package-website-review.py",
     "review:capture:phase01": "node scripts/capture-review.mjs",
     "review:capture:phase01b": "node scripts/capture-hero-b-review.mjs",
     "review:package:phase01b": "python3 scripts/package-hero-b-review.py",
-    "review:record": "node scripts/record-homepage-review.mjs",
-    "review:measure": "node scripts/measure-homepage.mjs",
-    "review:capture:browsers": "node scripts/capture-browser-review.mjs"
+    "review:record": "node scripts/record-website-review.mjs",
+    "review:measure": "node scripts/measure-website.mjs",
+    "review:capture:browsers": "node scripts/capture-website-browsers.mjs",
+    "review:capture:phase02": "node scripts/capture-homepage-review.mjs",
+    "review:record:phase02": "node scripts/record-homepage-review.mjs",
+    "review:measure:phase02": "node scripts/measure-homepage.mjs",
+    "review:package:phase02": "python3 scripts/package-homepage-review.py",
+    "review:capture:browsers:phase02": "node scripts/capture-browser-review.mjs",
+    "review:check": "node scripts/check-website-review.mjs"
   },
   "engines": {
     "node": ">=24.15.0 <25 || >=26"
