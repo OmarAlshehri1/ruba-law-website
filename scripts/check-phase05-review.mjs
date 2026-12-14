@@ -1,0 +1,8 @@
+import {chromium} from '@playwright/test';import {access,writeFile} from 'node:fs/promises';import path from 'node:path';import {pathToFileURL} from 'node:url';
+const root=path.resolve('../ruba-law-phase-05-production-readiness'),browser=await chromium.launch({channel:'chrome'}),page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.url()+': '+r.failure()?.errorText)});
+await page.goto(pathToFileURL(root+'/index.html').href);let cases=0;
+for(const width of [390,768,1440])for(let i=0;i<28;i++){await page.selectOption('#width',String(width));await page.selectOption('#screenPage',String(i));await page.locator('#screen').evaluate(async img=>{await img.decode()});cases++;}
+await page.fill('#filter','contracts');const filtered=await page.locator('#pageRows tr').count();if(filtered<2)errors.push('Metadata filter missed localized contract pages');await page.fill('#filter','');
+const links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')).filter(h=>h&&!h.startsWith('#')&&!/^[a-z]+:/i.test(h)));for(const link of links)await access(path.resolve(root,link));
+await page.screenshot({path:root+'/evidence/review-index-desktop.png'});await page.setViewportSize({width:390,height:844});await page.screenshot({path:root+'/evidence/review-index-mobile.png'});await browser.close();await writeFile(root+'/evidence/review-index-check.json',JSON.stringify({cases,filteredRows:filtered,localLinks:links.length,errors},null,2));console.log({cases,links:links.length,errors});if(cases!==84||errors.length)process.exitCode=1;
