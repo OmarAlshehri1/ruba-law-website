@@ -4,7 +4,7 @@ Owner/developer: Omar Alshehri, VelonWeb. This is a real client migration from h
 
 ## Current phase
 
-Phase 04: the owner explicitly selects Almarai for all Arabic typography, symbol-only original R headers/menus, and a skippable 2–3 second first-entry architectural logo-drawing introduction. Preserve all approved layouts, imagery, palette and interactions. Authorizes accurate vector reconstruction from original artwork with geometry validation, licensed self-hosted fonts, local implementation/testing, artifacts in `../ruba-law-phase-04-final-visual-review`, and local commits. No alternative font proposal, whole-site redesign, SEO migration, push, deployment, WordPress/DNS or production changes. All routes remain noindex.
+Phase 05: final visual design approved. Authorizes local technical SEO, verified migration mapping, performance/security/accessibility hardening, production-readiness documentation, tests and local commits. Review artifacts: `../ruba-law-phase-05-production-readiness`. Preserve approved appearance. No push, Vercel deployment/connection, WordPress, DNS, Google property/profile changes or production indexing activation. Unverified identity/content/rights and incomplete legacy inventory remain launch blockers.
 
 ## Facts and assets
 

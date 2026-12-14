@@ -10,7 +10,7 @@ export default defineConfig({
       {
         outputFile:
           process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ||
-          "../ruba-law-phase-04-final-visual-review/evidence/playwright-results.json",
+          "../ruba-law-phase-05-production-readiness/evidence/playwright-results.json",
       },
     ],
     ["html", { open: "never" }],
@@ -42,6 +42,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start",
+    env: {RUBA_INTERNAL_PREVIEWS:"true"},
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 60000,

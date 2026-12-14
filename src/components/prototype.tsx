@@ -1,3 +1,4 @@
+import { StructuredData } from "./structured-data";
 import { getCopy, serviceIds } from "@/content/site";
 import { contact, type Locale, type HeroVariant } from "@/lib/routes";
 import { pagePath } from "@/lib/pages";
@@ -31,6 +32,7 @@ export function Prototype({
   const t = getCopy(locale);
   return (
     <>
+      {!explicitVariant && <StructuredData locale={locale} id="home"/>}
       <Header locale={locale} variant={explicitVariant} cinematic={variant === "b"} />
       <MotionScene key={`${locale}-${variant}`}>
         <main id="main" tabIndex={-1}>

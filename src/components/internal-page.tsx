@@ -1,3 +1,4 @@
+import { StructuredData } from "./structured-data";
 import Image from "next/image";
 import { getCopy, serviceIds, type ServiceId } from "@/content/site";
 import { homepage } from "@/content/homepage";
@@ -13,7 +14,7 @@ import { Arrow, ColumnMotif } from "./icons";
 function Photo({ locale }: { locale: Locale }) {
   return <figure className="firm-photo">
     <picture><source type="image/avif" srcSet={[640,960,1440,1920].map(w=>`/concepts/cinematic-library/ruba-library-${w}.avif ${w}w`).join(", ")} sizes="(max-width:767px) 600px, 960px"/>
-      <Image src="/concepts/cinematic-library/ruba-library-960.webp" alt="" width={960} height={538} loading="lazy" unoptimized />
+      <Image src="/concepts/cinematic-library/ruba-library-960.webp" alt={locale === "ar" ? "مشهد لمكتبة ومكتب يتضمن رمز ربى، صورة مقدمة من العميل" : "Client-supplied scene of a library and desk featuring the Ruba symbol"} width={960} height={538} loading="lazy" unoptimized />
     </picture>
     <figcaption>{getCopy(locale).caption}</figcaption>
   </figure>;
@@ -86,7 +87,7 @@ function LegalPage({ locale, id }: { locale: Locale; id: "privacy"|"terms" }) {
   </>;
 }
 export function InternalPage({ locale, id }: { locale: Locale; id: Exclude<PageId,"home"> }) {
-  return <><Header locale={locale} pageId={id}/><MotionScene key={`${locale}-${id}`}><main id="main" className={`internal-page page-${id}`} tabIndex={-1}>
+  return <><StructuredData locale={locale} id={id}/><Header locale={locale} pageId={id}/><MotionScene key={`${locale}-${id}`}><main id="main" className={`internal-page page-${id}`} tabIndex={-1}>
     {id==="firm"?<Firm locale={locale}/>:id==="team"?<Team locale={locale}/>:id==="services"?<Services locale={locale}/>:id==="contact"?<Contact locale={locale}/>:id==="privacy"||id==="terms"?<LegalPage locale={locale} id={id}/>:<Service locale={locale} id={id}/>}
   </main></MotionScene><SiteFooter locale={locale} pageId={id}/></>;
 }

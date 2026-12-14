@@ -26,3 +26,7 @@ Arabic now uses the owner-selected Almarai family, obtained from official Google
 `ruba-symbol.webp` is a lossless, scaled crop of the exact transparent client monogram `شركة ربى الازوري للمحاماة.PNG`; no typed R, recolouring or geometry redesign. Headers and the full-screen menu use this symbol independently, retaining accessible brand naming. The favicon uses the same supplied mark. See `public/brand/symbol-provenance.json` for source hash and derivative processing.
 
 The introduction's eight component paths are traced from that original's alpha silhouette, including the internal counter. A half-pixel pixel-centre correction and 0.35px contour simplification reproduce the 700×636 thresholded source mask with IoU 1.0 and zero differing pixels at threshold 127 in the recorded validation. This is a source-derived animation trace, not a claim that the client supplied a vector master. Thin outline construction resolves to the original artwork's gold finish through the lossless image derivative. Existing photographic authenticity limitations remain unchanged.
+
+## Phase 05 production cleanup
+
+Unregistered historical Plex/Noto files and the unused architectural concept derivative were removed from public assets; Git history retains their original notices. Active Almarai/Source Serif assets and the approved cinematic derivatives are unchanged. `public/social/ruba-law.png` is a 1200×630 sharing card containing only the original supplied R symbol on the existing ink background; it makes no photography/location claim.
