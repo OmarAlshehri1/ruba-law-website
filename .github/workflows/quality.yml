@@ -1,4 +1,4 @@
-name: Homepage quality
+name: Website quality
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -23,6 +23,6 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: npx playwright install --with-deps chrome firefox webkit
-      - run: mkdir -p ../ruba-law-phase-02-homepage-review/evidence
+      - run: mkdir -p ../ruba-law-phase-03-complete-website-review/evidence
       - run: npm run test:e2e
       - run: npm audit --audit-level=moderate

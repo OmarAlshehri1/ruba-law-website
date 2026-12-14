@@ -1,0 +1,37 @@
+{
+  "family": "Noto Sans Arabic",
+  "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/OFL.txt",
+  "metadata_source": "https://github.com/google/fonts/tree/main/ofl/notosansarabic",
+  "files": [
+    {
+      "file": "noto-sans-arabic-400.woff2",
+      "weight": 400,
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCfyGyvuw.ttf",
+      "source_sha256": "146b2193f4aee343a8da5e2295255b04db547d74339a12be51763b3a0081868d",
+      "sha256": "c27274cca5291a730b0229e2825ee584516375af514b407e83aa68c5aab25fcc",
+      "bytes": 53276,
+      "processing": "WOFF2 conversion and Unicode subsetting with FontTools 4.51.0; Arabic GSUB/GPOS retained",
+      "license": "OFL 1.1"
+    },
+    {
+      "file": "noto-sans-arabic-500.woff2",
+      "weight": 500,
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCf-myvuw.ttf",
+      "source_sha256": "d7a418213a9c26385114c96a836da1483005baa3f508e94053ff0e060027232f",
+      "sha256": "a1bbb98724c3f9f92bbc08af16eaffb400c07df0533820b4528218932c949e83",
+      "bytes": 57564,
+      "processing": "WOFF2 conversion and Unicode subsetting with FontTools 4.51.0; Arabic GSUB/GPOS retained",
+      "license": "OFL 1.1"
+    },
+    {
+      "file": "noto-sans-arabic-600.woff2",
+      "weight": 600,
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCfFmuvuw.ttf",
+      "source_sha256": "f74ac4557632e30aece5cd6a2398f8f4738bf23eae46eab2328e8e390339010c",
+      "sha256": "f1a84bbcc899b7a3a97d004c56463f3d5700494c3d43e07eeff649e9d5ca4003",
+      "bytes": 57900,
+      "processing": "WOFF2 conversion and Unicode subsetting with FontTools 4.51.0; Arabic GSUB/GPOS retained",
+      "license": "OFL 1.1"
+    }
+  ]
+}

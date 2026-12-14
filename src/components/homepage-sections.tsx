@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pagePath, type PageId } from "@/lib/pages";
 import { homepage } from "@/content/homepage";
 import { getCopy } from "@/content/site";
 import { contact, oppositeLocale, prototypePath, type Locale, type HeroVariant } from "@/lib/routes";
@@ -15,18 +16,18 @@ export function EditorialSections({ locale }: { locale: Locale }) {
     <section id="people" className="people section-pad" aria-labelledby="people-title" tabIndex={-1}>
       <div className="section-label"><span className="tiny-square" aria-hidden="true" />{t.peopleLabel}<span className="section-index">04 /</span></div>
       <div className="people-heading"><h2 id="people-title">{t.peopleTitle.split("\n").map(line => <span className="heading-line" key={line}>{line}</span>)}</h2><p>{t.peopleIntro}</p></div>
-      <div className="people-list">{t.people.map(([name, role, scope], i) => <article className="person" key={name}><i data-editorial-rule aria-hidden="true"/><span className="person-index">0{i+1}</span><h3>{name}</h3><div><span className="person-role">{role}</span><p>{scope}</p></div><a href="#contact" aria-label={`${t.peopleContact} — ${name}`}><Arrow diagonal /></a></article>)}</div>
+      <div className="people-list">{t.people.map(([name, role, scope], i) => <article className="person" key={name}><i data-editorial-rule aria-hidden="true"/><span className="person-index">0{i+1}</span><h3>{name}</h3><div><span className="person-role">{role}</span><p>{scope}</p></div><a href={pagePath(locale,"contact")} aria-label={`${t.peopleContact} — ${name}`}><Arrow diagonal /></a></article>)}</div>
     </section>
   </>;
 }
-export function SiteFooter({ locale, variant }: { locale: Locale; variant?: HeroVariant }) {
+export function SiteFooter({ locale, variant, pageId = "home" }: { locale: Locale; variant?: HeroVariant; pageId?: PageId }) {
   const t = homepage[locale], c = getCopy(locale);
   return <footer className="site-footer section-pad">
     <div className="footer-grid"><a className="footer-identity" href="#main"><Image src="/brand/ruba-monogram.png" alt="" width={52} height={52} unoptimized/><span>{t.footerIdentity}</span></a>
-      <nav aria-label={locale === "ar" ? "روابط التذييل" : "Footer navigation"}><a href="#about">{c.nav.about}</a><a href="#services">{c.nav.services}</a><a href="#people">{t.peopleLabel}</a><a href="#contact">{c.nav.contact}</a></nav>
-      <div className="footer-direct"><a href={`tel:${contact.phone}`} dir="ltr">{contact.displayPhone}</a><a href={prototypePath(oppositeLocale(locale), variant)} lang={oppositeLocale(locale)}>{locale === "ar" ? "English" : "العربية"}</a></div>
+      <nav aria-label={locale === "ar" ? "روابط التذييل" : "Footer navigation"}><a href={pagePath(locale,"firm")}>{c.nav.about}</a><a href={pagePath(locale,"services")}>{c.nav.services}</a><a href={pagePath(locale,"team")}>{t.peopleLabel}</a><a href={pagePath(locale,"contact")}>{c.nav.contact}</a></nav>
+      <div className="footer-direct"><a href={`tel:${contact.phone}`} dir="ltr">{contact.displayPhone}</a><a href={pageId === "home" ? prototypePath(oppositeLocale(locale), variant) : pagePath(oppositeLocale(locale),pageId)} lang={oppositeLocale(locale)}>{locale === "ar" ? "English" : "العربية"}</a></div>
     </div>
-    <div className="footer-meta"><small>{t.copyright}</small><nav aria-label={t.legal}><a href="#privacy">{t.privacy}</a><a href="#website-use">{t.terms}</a><a href="#main">{c.backTop} ↑</a></nav></div>
-    <div className="legal-notes"><details id="privacy"><summary>{t.privacy}</summary><p>{t.privacyText}</p></details><details id="website-use"><summary>{t.terms}</summary><p>{t.termsText}</p></details></div>
+    <div className="footer-meta"><small>{t.copyright}</small><nav aria-label={t.legal}><a href={pagePath(locale,"privacy")}>{t.privacy}</a><a href={pagePath(locale,"terms")}>{t.terms}</a><a href="#main">{c.backTop} ↑</a></nav></div>
+
   </footer>;
 }

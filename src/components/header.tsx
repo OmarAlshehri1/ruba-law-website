@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
-import { homepage } from "@/content/homepage";
+import { pagePath, pageLabels, type PageId } from "@/lib/pages";
 import { getCopy } from "@/content/site";
 import {
   contact,
@@ -18,10 +18,12 @@ export function Header({
   locale,
   variant,
   cinematic = false,
+  pageId = "home",
 }: {
   locale: Locale;
   variant?: HeroVariant;
   cinematic?: boolean;
+  pageId?: PageId;
 }) {
   const t = getCopy(locale);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -30,7 +32,7 @@ export function Header({
   const animation = useRef<gsap.core.Timeline | null>(null);
   const busy = useRef(false);
   const previousOverflow = useRef("");
-  const langHref = prototypePath(oppositeLocale(locale), variant);
+  const langHref = pageId === "home" ? prototypePath(oppositeLocale(locale), variant) : pagePath(oppositeLocale(locale), pageId);
   function close(returnFocus = true) {
     if (!dialog.current?.open || busy.current) return;
     busy.current = true;
@@ -116,12 +118,10 @@ export function Header({
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, [cinematic]);
-  const links = [
-    ["about", t.nav.about],
-    ["services", t.nav.services],
-    ["contact", t.nav.contact],
-  ];
-  const menuLinks = [links[0], links[1], ["approach", homepage[locale].whyLabel], ["people", homepage[locale].peopleLabel], links[2]];
+  const navIds = ["firm", "services", "team", "contact"] as const;
+  const links = navIds.map(id => [id, pageLabels[locale][id]] as const);
+  const menuLinks = [["home", pageLabels[locale].home], ...links] as const;
+  const active = pageId in pageLabels[locale] ? pageId : "services";
   return (
     <>
       <a className="skip-link" href="#main">
@@ -149,7 +149,7 @@ export function Header({
         </Link>
         <nav className="desktop-nav" aria-label={t.menuLabel}>
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
+            <a key={id} href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}>
               {label}
             </a>
           ))}
@@ -178,7 +178,7 @@ export function Header({
               />
             </svg>
           </a>
-          <a className="header-contact" href="#contact">
+          <a className="header-contact" href={pagePath(locale, "contact")}>
             {t.consultation}
             <Arrow diagonal />
           </a>
@@ -203,7 +203,7 @@ export function Header({
         <style>{`.cinematic-header { background: #F4F0E7; color: #171715; }.cinematic-header .header-contact {background: #171715; color: #F4F0E7;}`}</style>
         <nav className="fallback-nav" aria-label={t.menuLabel}>
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
+            <a key={id} href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}>
               {label}
             </a>
           ))}
@@ -236,7 +236,7 @@ export function Header({
               <a
                 data-menu-item
                 key={id}
-                href={`#${id}`}
+                href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}
                 onClick={() => close(false)}
               >
                 <span className="menu-number">0{i + 1}</span>

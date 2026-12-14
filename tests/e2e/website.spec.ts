@@ -1,0 +1,61 @@
+import {test,expect} from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { internalPageIds, pagePath } from "../../src/lib/pages";
+for(const locale of ["ar","en"] as const) for(const id of internalPageIds){
+  test(`${locale} ${id}: page, metadata, accessible content and equivalent language`,async({page})=>{
+    const errors:string[]=[];page.on("pageerror",error=>errors.push(error.message));
+    page.on("console",message=>{if(message.type()==="warning"&&message.text().includes("GSAP"))errors.push(message.text());});
+    const route=pagePath(locale,id),other=locale==="ar"?"en":"ar";
+    const response=await page.goto(route);expect(response?.status()).toBe(200);
+    expect(response?.headers()["x-robots-tag"]).toContain("noindex");
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator("html")).toHaveAttribute("dir",locale==="ar"?"rtl":"ltr");
+    await expect(page.locator("h1")).toHaveCount(1);await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href",`https://ruba-law.com${route}`);
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href",`https://ruba-law.com${pagePath("ar",id)}`);
+    await expect(page.locator(".language-switch")).toHaveAttribute("href",pagePath(other,id));
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    if(locale==="ar"){
+      expect(await page.locator("h1").evaluate(e=>getComputedStyle(e).fontFamily)).toContain("Noto Sans Arabic");
+      expect(await page.evaluate(()=>Array.from(document.fonts).filter(f=>f.family.includes("Noto Sans Arabic")&&f.status==="loaded").length)).toBeGreaterThan(0);
+    }
+    for(const heading of await page.locator("h1,h2,h3").all())expect(await heading.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
+    const axe=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();expect(axe.violations,JSON.stringify(axe.violations)).toEqual([]);
+    await page.locator(".language-switch").click();await expect(page).toHaveURL(pagePath(other,id));
+    await expect(page.locator("html")).toHaveAttribute("lang",other);await expect(page.locator("h1")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
+test("internal page navigation, scope links and active states",async({page})=>{
+  await page.goto("/en/the-firm");await expect(page.locator('.desktop-nav a[aria-current="page"]')).toHaveAttribute("href","/en/the-firm");
+  if(await page.locator('.desktop-nav a[href="/en/practice-area"]').isVisible()) await page.locator('.desktop-nav a[href="/en/practice-area"]').click();
+  else { await page.locator(".menu-trigger").click(); await page.locator('.menu-content a[href="/en/practice-area"]').click(); }await expect(page.locator(".practice-entry")).toHaveCount(7);
+  await page.locator('.practice-entry a[href="/en/practice-area/corporate"]').click();await expect(page.locator(".scope-list li")).toHaveCount(4);
+  await expect(page.locator('.desktop-nav a[aria-current="page"]')).toHaveAttribute("href","/en/practice-area");
+  await page.locator('.footer-meta a[href="/en/privacy"]').click();await expect(page.locator(".draft-note")).toBeVisible();
+  await expect(page.locator(".legal-section")).toHaveCount(5);
+});
+test("localized missing pages return actual 404 status",async({page})=>{
+ for(const locale of ["ar","en"] as const){const response=await page.goto(locale==="ar"?"/missing-ruba-page":"/en/missing-ruba-page");expect(response?.status()).toBe(404);await expect(page.locator("h1")).toHaveText(locale==="ar"?"الصفحة غير موجودة":"Page not found");await expect(page.locator("html")).toHaveAttribute("lang",locale);}
+});
+test("internal pages remain readable with JavaScript disabled",async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
+ for(const route of ["/the-firm","/en/practice-area","/practice-area/contracts","/en/privacy"]){await page.goto('http://127.0.0.1:3000'+route);await expect(page.locator("h1")).toBeVisible();await expect(page.locator("main")).toContainText(/\S/);}
+ await context.close();
+});
+test("internal motion respects live reduced-motion changes and releases between pages",async({page})=>{
+ const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto("/en/practice-area");await page.emulateMedia({reducedMotion:"reduce"});await expect(page.locator(".motion-scene")).toHaveAttribute("data-motion","reduced");
+ for(const plane of await page.locator("[data-internal-plane]").all())expect(await plane.evaluate(e=>getComputedStyle(e).transform)).toBe("none");
+ await page.emulateMedia({reducedMotion:"no-preference"});await expect(page.locator(".motion-scene")).toHaveAttribute("data-motion","ready");
+ await page.goto("/about");await page.goto("/en/contact");expect(errors).toEqual([]);
+});
+test("all internal pages fit a 360px viewport without clipped headings",async({page})=>{
+  test.setTimeout(90000);
+  await page.setViewportSize({width:360,height:844});
+  for(const locale of ["ar","en"] as const) for(const id of internalPageIds){
+    await page.goto(pagePath(locale,id));await page.evaluate(()=>document.fonts.ready);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${locale}/${id}`).toBe(true);
+    for(const heading of await page.locator("h1,h2,h3").all())expect(await heading.evaluate(e=>e.scrollWidth<=e.clientWidth+1),`${locale}/${id}`).toBe(true);
+  }
+});

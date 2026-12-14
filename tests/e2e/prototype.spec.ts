@@ -85,7 +85,7 @@ test("menu keyboard focus is trapped, Escape restores trigger, anchor closes", a
   await trigger.click();
   await dialog.getByRole("link", { name: /Our practice/ }).click();
   await expect(dialog).not.toBeVisible();
-  await expect(page).toHaveURL(/#services$/);
+  await expect(page).toHaveURL("/en/practice-area");
   expect(
     await page.evaluate(() => document.documentElement.style.overflow),
   ).not.toBe("hidden");
@@ -379,12 +379,13 @@ test("complete homepage: people, approach, footer and future firm route", async 
       await expect(page.locator(section)).toBeVisible();
     }
     await expect(page.locator(".site-footer")).toContainText("2026");
-    await page.locator('a[href="#privacy"]').click();
-    await page.locator("#privacy summary").click();
-    await expect(page.locator("#privacy p")).toBeVisible();
+    await page.locator('.footer-meta a[href$="/privacy"]').click();
+    await expect(page.locator(".legal-document")).toBeVisible();
     await expect(page.locator("form")).toHaveCount(0);
+    await page.goto(locale === "ar" ? "/" : "/en");
     await page.locator(".intro-copy a").click();
-    await expect(page).toHaveURL(/#approach$/);
+    await expect(page).toHaveURL(locale === "ar" ? "/the-firm" : "/en/the-firm");
+    await expect(page.locator("#approach")).toBeVisible();
   }
 });
 
@@ -419,9 +420,9 @@ test("new menu destinations fit short screens and close after navigation", async
       expect(bounds!.x).toBeGreaterThanOrEqual(0);
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640);
     }
-    await page.locator('.menu-content a[href="#people"]').click();
+    await page.locator(`.menu-content a[href="${locale === 'ar' ? '/about' : '/en/about'}"]`).click();
     await expect(page.locator("dialog")).not.toBeVisible();
-    await expect(page).toHaveURL(/#people$/);
+    await expect(page).toHaveURL(/\/about$/);
     expect(await page.evaluate(()=>document.documentElement.style.overflow)).not.toBe("hidden");
   }
 });

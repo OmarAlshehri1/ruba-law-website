@@ -4,7 +4,7 @@ Owner/developer: Omar Alshehri, VelonWeb. This is a real client migration from h
 
 ## Current phase
 
-Phase 02: complete the bilingual homepage within the approved Cinematic Brand identity. The owner now requires full-bleed Hero B using the exact supplied IMG_6865.PNG, replacing the prior framed composition. Preserve internal Hero A. Authorizes homepage sections, responsive motion, local validation, review artifacts in `../ruba-law-phase-02-homepage-review`, and local commits. No push, deployment, WordPress/DNS changes, or full internal pages. All routes remain noindex. Phase 01B composition restrictions are superseded by this explicit full-bleed request.
+Phase 03: replace Arabic typography after actual Aramco/SABIC computed-style audit and licensed browser comparisons, then complete bilingual internal pages using the documented sitemap and verified inventory. Preserve approved full-bleed Hero B and supplied logo. All internal page work, navigation, local redirects, validation, review artifacts in `../ruba-law-phase-03-complete-website-review` and local commits are authorized. All routes remain noindex. No push, deployment, WordPress/DNS or production changes. Earlier phase restrictions on internal pages are superseded.
 
 ## Facts and assets
 

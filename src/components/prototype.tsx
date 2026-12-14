@@ -1,5 +1,6 @@
 import { getCopy, serviceIds } from "@/content/site";
 import { contact, type Locale, type HeroVariant } from "@/lib/routes";
+import { pagePath } from "@/lib/pages";
 import { homepage } from "@/content/homepage";
 import { EditorialSections, SiteFooter } from "./homepage-sections";
 import { Header } from "./header";
@@ -130,8 +131,8 @@ export function Prototype({
                     <div className="service-content">
                       <h3 id={`service-${id}`}>{service.title}</h3>
                       <p>{service.summary}</p>
-                      <a href="#contact" className="service-contact">
-                        {t.discuss}
+                      <a href={pagePath(locale,id)} className="service-contact">
+                        {locale === "ar" ? "تفاصيل الخدمة" : "Explore this service"}
                         <Arrow />
                       </a>
                     </div>

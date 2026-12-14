@@ -108,7 +108,7 @@ export function MotionScene({ children }: { children: ReactNode }) {
             scaleX: 0.6, transformOrigin: "center", stagger: 0.05, ease: "none",
             scrollTrigger: { trigger: "#about", start: "top bottom", end: "top 65%", scrub: 0.6 },
           });
-          gsap.from("[data-foundation-line]", {
+          if (element.querySelector("[data-foundation-line]")) gsap.from("[data-foundation-line]", {
             scaleX: 0.28,
             transformOrigin: "center",
             stagger: 0.06,
@@ -140,6 +140,10 @@ export function MotionScene({ children }: { children: ReactNode }) {
                 },
               });
             });
+          gsap.utils.toArray<HTMLElement>("[data-internal-plane]", element).forEach((plane, i) => {
+            gsap.from(plane, { scaleX: 0.65, x: (i % 2 ? -1 : 1) * (desktop ? 32 : 12), transformOrigin: "center", ease: "none",
+              scrollTrigger: { trigger: plane, start: "top 95%", end: "top 45%", scrub: 0.6 } });
+          });
           const refresh = () => ScrollTrigger.refresh();
           let alive = true;
           document.fonts.ready.then(() => {

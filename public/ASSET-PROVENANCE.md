@@ -12,3 +12,9 @@ No reference website image, logo, font or proprietary code is included. The colu
 ## Phase 02 presentation
 
 The same approved IMG_6865.PNG derivatives now fill the entire Hero B using `object-fit: cover`, cover-aware responsive `sizes` and deliberate desktop/tablet/mobile object positioning. A neutral 35% black CSS overlay supports text contrast. No image pixels were retouched, recoloured or generated. Viewport cropping necessarily excludes some peripheral details on narrow screens; the mobile crop prioritises the supplied R/column mark, scales and chair. Caption and approval register retain the unverified-authenticity distinction.
+
+## Phase 03 presentation and typography
+
+The firm page uses the same client-supplied scene as a lazy-loaded responsive AVIF/WebP editorial image with the existing unverified-authenticity caption. No additional office or employee image is invented. The official logo artwork is unchanged.
+
+Arabic typography is now self-hosted Noto Sans Arabic 400/500/600, licensed under OFL 1.1. Its full notice, source URLs and derivative hashes are in `public/fonts/noto-sans-arabic/`. Aramco and SABIC proprietary font files are not copied into production assets or the review package. Existing Source Serif 4 English typography is retained.
