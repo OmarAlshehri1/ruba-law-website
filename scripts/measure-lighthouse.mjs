@@ -1,8 +1,8 @@
 /** Isolated audit tool, not an application dependency. Install externally; see docs/20. */
-import path from 'node:path';import {pathToFileURL} from 'node:url';import{mkdir,writeFile}from'node:fs/promises';
+import {createRequire} from 'node:module';import path from 'node:path';import {pathToFileURL} from 'node:url';import{mkdir,writeFile}from'node:fs/promises';
 const toolRoot=process.env.RUBA_LIGHTHOUSE_TOOLS||'/tmp/ruba-phase05-tools/node_modules';
 const {default:lighthouse}=await import(pathToFileURL(path.join(toolRoot,'lighthouse/core/index.js')));
-const {default:puppeteer}=await import(pathToFileURL(path.join(toolRoot,'puppeteer-core/lib/esm/puppeteer/puppeteer-core.js')));
+const {default:puppeteer}=await import(pathToFileURL(createRequire(import.meta.url).resolve('puppeteer-core',{paths:[path.dirname(toolRoot)]})));
 const out='../ruba-law-phase-05-production-readiness/evidence/lighthouse';await mkdir(out,{recursive:true});const rows=[];
 for(const locale of ['ar','en'])for(const device of ['mobile','desktop'])for(const playback of ['first-entry','returning']){
  const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--no-first-run','--disable-extensions']}),page=await browser.newPage();

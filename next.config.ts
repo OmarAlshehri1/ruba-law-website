@@ -7,7 +7,7 @@ const config: NextConfig = {
   turbopack: { root: process.cwd() },
   async redirects() {
     // Verified domain normalization only. Never trust arbitrary forwarded hosts.
-    return [{source:"/:path+/",has:[{type:"host",value:"www.ruba-law.com"}],destination:"https://ruba-law.com/:path+",permanent:true},{source:"/:path*",has:[{type:"host",value:"www.ruba-law.com"}],destination:"https://ruba-law.com/:path*",permanent:true}];
+    return [{source:"/:path+/",has:[{type:"host",value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com/:path+",permanent:true},{source:"/:path*",has:[{type:"host",value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com/:path*",permanent:true}];
   },
   async headers() {
     return [{source:"/:path*",headers:[
