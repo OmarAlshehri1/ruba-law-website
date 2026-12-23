@@ -2571,3 +2571,107 @@
   .brand-intro {width:100vw;overscroll-behavior:none;}
   html[dir="rtl"] .intro-skip>span {transform:scaleX(-1);}
 }
+
+@layer responsive {
+  /* Compact editorial layouts for the public site. */
+  @media (min-width: 1024px) {
+    .site-header .menu-trigger { display: none; }
+    .site-header .desktop-nav { display: flex; flex: 1; justify-content: center; gap: clamp(20px, 3vw, 48px); }
+    .site-header .header-actions { flex-shrink: 0; }
+    .site-header .desktop-nav a { white-space: nowrap; }
+  }
+  .menu-content nav > a { grid-template-columns: 1fr auto; }
+  .hero-bottom { justify-content: flex-end; }
+  .practice-index { display: block; padding-block: 40px 56px; }
+  .practice-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .practice-directory .practice-entry {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 38px);
+    border-block-start: 2px solid var(--brass);
+    background: var(--stone);
+    color: var(--ink);
+  }
+  .practice-directory .practice-entry:last-child { grid-column: 1 / -1; width: calc((100% - 24px) / 2); justify-self: center; }
+  .practice-directory .practice-entry h2 { margin: 0 0 14px; max-width: none; font-size: clamp(27px, 2.5vw, 36px); }
+  html[lang="ar"] .practice-directory .practice-entry h2 { font-size: clamp(24px, 2.1vw, 30px); }
+  .practice-entry p { font-size: 17px; margin-bottom: 20px; }
+  .practice-entry .text-link { margin-top: auto; align-self: flex-start; min-height: 44px; }
+  .practice-entry-art { opacity: .10; }
+  .internal-heading { padding-block: 24px 44px; }
+  .breadcrumbs { margin-bottom: 30px; }
+  .firm-editorial, .firm-principles, .internal-next, .team-roster, .practice-detail,
+  .preparation, .related-practices, .contact-direct, .office-visit, .contact-guidance,
+  .legal-document, .introduction, .services, .approach, .people, .contact { padding-block: clamp(34px, 4.5vw, 64px); }
+  .firm-photo img { height: auto; aspect-ratio: 1.65; }
+  .firm-statement h2 { margin-top: 0; }
+  .firm-principles > p { margin-top: 12px; }
+  .firm-principle-grid { margin-top: 26px; }
+  .internal-next { grid-template-columns: 1fr; gap: 0; }
+  .internal-next > svg, .profile-number, .practice-detail aside > svg { display: none; }
+  .team-profile, .team-profile.profile-2 { grid-template-columns: 1fr 1fr; margin: 0; padding-block: 30px; }
+  .profile-scope, .profile-bio p { font-size: 17px; }
+  .practice-detail, .detail-1, .detail-2 { display: block; }
+  .practice-detail aside, .detail-1 aside { display: block; padding: 0; background: transparent; color: inherit; margin-bottom: 24px; }
+  .practice-detail aside .text-link { margin: 0; }
+  .scope-list li, .detail-2 .scope-list li { display: block; padding-block: 15px; }
+  .detail-2 .scope-list { display: block; margin-top: 0; }
+  .detail-2 .scope-list h2 { margin-top: 0; }
+  .detail-context { margin-block: 16px 24px; }
+  .intro-layout, .services-heading, .approach-heading, .people-heading { margin-block: 0 30px; }
+  .intro-layout { align-items: start; }
+  .services-heading { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .service-heading-motif { display: none; }
+  .service-composition { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 24px; }
+  .service-composition .service-panel { grid-column: auto; margin: 0; min-height: 0; padding: 24px 30px; }
+  .service-composition .service-panel:last-child { grid-column: 1 / -1; width: calc((100% - 24px) / 2); justify-self: center; }
+  .service-composition .panel-header { justify-content: flex-end; }
+  .service-composition .service-content { display: flex; flex-direction: column; flex: 1; padding-top: 12px; max-width: none; }
+  .service-composition .service-content h3 { font-size: 31px; }
+  html[lang="ar"] .service-composition .service-content h3 { font-size: 26px; }
+  .service-composition .service-content p { font-size: 17px; margin-bottom: 14px; }
+  .service-composition .service-contact { margin-top: auto; align-self: flex-start; min-height: 44px; }
+  .approach-body { display: block; }
+  .approach-column { display: none; }
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .principles li { display: block; padding-block: 18px; }
+  .principles p { margin-top: 10px; font-size: 16px; }
+  .person { grid-template-columns: 1.2fr 1fr 48px; min-height: 0; padding-block: 24px; }
+  .person p { font-size: 16px; }
+  .contact-heading { padding-block: 0 30px; }
+  @media (max-width: 767px) {
+    .practice-directory, .service-composition, .principles, .services-heading { grid-template-columns: 1fr; gap: 16px; }
+    .practice-directory .practice-entry:last-child, .service-composition .service-panel:last-child { width: 100%; }
+    .service-composition .service-panel { padding: 20px 24px; }
+    .service-composition .service-content h3 { font-size: 27px; }
+    html[lang="ar"] .service-composition .service-content h3 { font-size: 23px; }
+    .team-profile, .team-profile.profile-2 { grid-template-columns: 1fr; gap: 16px; }
+    .profile-bio { grid-column: 1; }
+    .person { grid-template-columns: 1fr 48px; gap: 12px; }
+    .person > div { grid-column: 1; }
+    .person > a { grid-column: 2; grid-row: 1 / 3; }
+  }
+}
+@layer responsive {
+  .firm-principle-grid h3 { font: 400 30px/1.3 var(--serif); margin-block: 0 12px; }
+  html[lang="ar"] .firm-principle-grid h3 { font: 500 27px/1.65 var(--arabic); }
+  .practice-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--stone); padding-block: 28px; }
+  .practice-contact h2, html[lang="ar"] .practice-contact h2 { font-size: 25px; }
+  .practice-contact .text-link { margin-top: 0; min-height: 44px; }
+  .menu-content nav > a { justify-content: space-between; }
+  .service-composition .service-panel .panel-header { position: absolute; inset-block-start: 16px; inset-inline-end: 18px; }
+  .service-composition .service-content { padding-top: 0; }
+  .service-composition .service-content h3 { padding-inline-end: 54px; }
+  .service-composition .service-panel .service-trigger { width: 44px; height: 44px; }
+  .firm-principles .firm-principle-grid article { padding-top: 18px; }
+}
+@layer responsive {
+  @media (min-width: 1024px) {
+    .fallback-nav { display: none; }
+  }
+}
+@layer responsive {
+  .office-hours { list-style: none; margin: 0; padding: 0; align-self: center; }
+  .office-hours li { padding-block: 14px; border-bottom: 1px solid #bdb29c; line-height: 1.9; }
+}

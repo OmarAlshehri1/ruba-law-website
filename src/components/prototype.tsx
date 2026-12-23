@@ -43,13 +43,6 @@ export function Prototype({
             aria-labelledby="about-title"
             tabIndex={-1}
           >
-            <div className="section-label">
-              <span className="tiny-square" aria-hidden="true" />
-              {t.introLabel}
-              <span className="section-index" aria-hidden="true">
-                01 /
-              </span>
-            </div>
             <div className="intro-layout">
               <h2 id="about-title">
                 <Lines text={t.introTitle} />
@@ -62,20 +55,6 @@ export function Prototype({
                 </a>
               </div>
             </div>
-            <div className="intro-foundation">
-              <span className="foundation-note">
-                <Lines text={t.introAside} />
-              </span>
-              <div className="foundation-lines" aria-hidden="true">
-                <i data-foundation-line />
-                <i data-foundation-line />
-                <i data-foundation-line />
-                <i data-foundation-line />
-              </div>
-              <span className="folio" aria-hidden="true">
-                R / 02
-              </span>
-            </div>
           </section>
           <section
             id="services"
@@ -83,13 +62,6 @@ export function Prototype({
             aria-labelledby="services-title"
             tabIndex={-1}
           >
-            <div className="section-label">
-              <span className="tiny-square" aria-hidden="true" />
-              {t.servicesLabel}
-              <span className="section-index" aria-hidden="true">
-                02 /
-              </span>
-            </div>
             <div className="services-heading">
               <h2 id="services-title">
                 <Lines text={t.servicesTitle} />
@@ -111,10 +83,6 @@ export function Prototype({
                     aria-labelledby={`service-${id}`}
                   >
                     <div className="panel-header">
-                      <span className="service-number" aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="service-note">{service.note}</span>
                       <button
                         type="button"
                         className="service-trigger"
@@ -150,10 +118,6 @@ export function Prototype({
             aria-labelledby="contact-title"
             tabIndex={-1}
           >
-            <div className="section-label">
-              <span className="tiny-square" aria-hidden="true" />
-              {t.contactLabel}
-            </div>
             <div className="contact-heading">
               <h2 id="contact-title">
                 <Lines text={t.contactTitle} />

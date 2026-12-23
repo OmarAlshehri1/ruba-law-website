@@ -12,7 +12,7 @@ export const serviceIds = [
   "committees",
 ] as const;
 export type ServiceId = (typeof serviceIds)[number];
-type ServiceCopy = { title: string; summary: string; note: string };
+type ServiceCopy = { title: string; summary: string };
 type Copy = {
   brand: string;
   brandDescription: string;
@@ -30,21 +30,14 @@ type Copy = {
   heroIntro: string;
   discover: string;
   scroll: string;
-  caption: string;
-  architecturalNote: string;
-  introLabel: string;
   introTitle: string;
   introText: string;
-  introAside: string;
   servicesLabel: string;
   servicesTitle: string;
   servicesIntro: string;
   panelLabel: string;
   discuss: string;
   serviceCopy: Record<ServiceId, ServiceCopy>;
-  nextLabel: string;
-  nextTitle: string;
-  nextText: string;
   contactLabel: string;
   contactTitle: string;
   call: string;
@@ -53,7 +46,6 @@ type Copy = {
   hours: string[];
   addressLabel: string;
   address: string;
-  footerNote: string;
   backTop: string;
 };
 export const copy: Record<Locale, Copy> = {
@@ -70,7 +62,7 @@ export const copy: Record<Locale, Copy> = {
     menuLabel: "التنقل الرئيسي",
     switchLanguage: "View this page in English",
     skip: "انتقل إلى المحتوى",
-    consultation: "لنتحدث عن احتياجك",
+    consultation: "طلب استشارة",
     location: "الطائف، المملكة العربية السعودية",
     eyebrow: "شركة ربى الأزوري للمحاماة",
     heroLine1: "وضوح في الرؤية،",
@@ -78,16 +70,12 @@ export const copy: Record<Locale, Copy> = {
     heroIntro:
       "استشارات وتمثيل قانوني للشركات والأفراد. نقرأ التفاصيل، ونضع مصلحتك في صميم كل خطوة.",
     discover: "اكتشف مجالاتنا",
-    scroll: "لرؤية أوسع",
-    caption: "صورة مقدمة من العميل · أصالتها غير موثقة",
-    architecturalNote: "رؤية متزنة. أساس راسخ.",
-    introLabel: "عن ربى",
-    introTitle: "من فهم التفاصيل،\nتبدأ الرؤية الواضحة.",
+    scroll: "عن الشركة",
+    introTitle: "عن الشركة",
     introText:
       "تقدم شركة ربى الأزوري للمحاماة خدمات قانونية للشركات والأفراد، تشمل الاستشارات والعقود والتوثيق والتمثيل القضائي. من الطائف، نعمل على فهم احتياجك وتحديد الخطوة القانونية المناسبة.",
-    introAside: "المعرفة أساس القرار.\nوالعناية بالتفاصيل تصنع الفارق.",
     servicesLabel: "مجالات الممارسة",
-    servicesTitle: "رؤية شاملة.\nعناية بكل تفصيل.",
+    servicesTitle: "مجالات الممارسة",
     servicesIntro:
       "من تأسيس الأعمال إلى تسوية النزاعات، تعرف على المجالات التي يمكننا مساعدتك فيها.",
     panelLabel: "تحريك التكوين الهندسي: ",
@@ -97,50 +85,40 @@ export const copy: Record<Locale, Copy> = {
         title: "الشركات والأعمال",
         summary:
           "خدمات قانونية في تأسيس الشركات وتعديل عقودها، ومسائل الإفلاس وحماية الملكية الفكرية.",
-        note: "أساس قانوني لأعمالك",
       },
       advice: {
         title: "الاستشارات القانونية",
         summary:
           "استشارات للشركات والأفراد في المسائل التجارية والعمالية والشخصية، لفهم الخيارات وتحديد الخطوة التالية.",
-        note: "وضوح قبل القرار",
       },
       contracts: {
         title: "العقود والاتفاقيات",
         summary:
           "صياغة ومراجعة العقود والاتفاقيات، مع العناية بالتزامات الأطراف وحماية مصالحهم.",
-        note: "تفاصيل تحفظ المصالح",
       },
       litigation: {
         title: "الترافع والتمثيل القضائي",
         summary:
           "تمثيل العملاء أمام المحاكم بمختلف درجاتها، وإعداد المذكرات واللوائح ومتابعة الإجراءات القضائية.",
-        note: "حضور في كل مرحلة",
       },
       documentation: {
         title: "التوثيق والتسجيل العيني",
         summary:
           "خدمات توثيق العقود والوكالات والإقرارات، وتسجيل الحقوق العينية وفق الأنظمة ذات الصلة.",
-        note: "لحقوق موثقة",
       },
       enforcement: {
         title: "التنفيذ والتحصيل",
         summary:
           "متابعة تنفيذ الأحكام القضائية والتحصيل القانوني للمستحقات المالية والحقوق.",
-        note: "من الحكم إلى التنفيذ",
       },
       committees: {
         title: "التمثيل أمام اللجان والهيئات",
         summary:
           "تمثيل العملاء أمام اللجان والهيئات القضائية وشبه القضائية، ومتابعة النزاعات أمام الجهات المختصة.",
-        note: "مسار قانوني متكامل",
       },
     },
-    nextLabel: "تبدأ الخطوة بالحوار",
-    nextTitle: "وراء كل مسألة،\nتفاصيل تستحق الإصغاء.",
-    nextText: "أخبرنا باحتياجك القانوني، لنتحدث عن الخطوة التالية.",
     contactLabel: "تواصل معنا",
-    contactTitle: "لنضع الأمور\nفي نصابها.",
+    contactTitle: "تواصل معنا",
     call: "اتصل بنا",
     whatsapp: "راسلنا عبر واتساب",
     hoursLabel: "أوقات العمل",
@@ -151,7 +129,6 @@ export const copy: Record<Locale, Copy> = {
     ],
     addressLabel: "موقع الشركة",
     address: "الطائف، شهار، شارع الستين",
-    footerNote: "تصور أولي للتصميم · النصوص والترجمات قيد الاعتماد",
     backTop: "العودة إلى الأعلى",
   },
   en: {
@@ -167,7 +144,7 @@ export const copy: Record<Locale, Copy> = {
     menuLabel: "Main navigation",
     switchLanguage: "عرض الصفحة باللغة العربية",
     skip: "Skip to content",
-    consultation: "Let’s talk",
+    consultation: "Request a consultation",
     location: "Taif, Saudi Arabia",
     eyebrow: "Ruba Al-Azouri Law Firm",
     heroLine1: "Clarity of vision.",
@@ -175,17 +152,12 @@ export const copy: Record<Locale, Copy> = {
     heroIntro:
       "Legal counsel and representation for businesses and individuals. A considered perspective, with your interests at its heart.",
     discover: "Explore our practice",
-    scroll: "A wider perspective",
-    caption: "Client-provided image · authenticity unverified",
-    architecturalNote: "A considered view. A firm foundation.",
-    introLabel: "The firm",
-    introTitle: "A clear perspective\nbegins with the details.",
+    scroll: "About the firm",
+    introTitle: "The firm",
     introText:
       "Ruba Al-Azouri provides legal services for businesses and individuals, including advice, contracts, documentation and court representation. Based in Taif, the firm works to understand your needs and identify the appropriate legal next step.",
-    introAside:
-      "Knowledge informs a decision.\nAttention to detail makes the difference.",
     servicesLabel: "Our practice",
-    servicesTitle: "The wider view.\nThe finer detail.",
+    servicesTitle: "Our practice",
     servicesIntro:
       "From establishing a business to resolving a dispute, explore the areas in which we can assist.",
     panelLabel: "Animate architectural composition: ",
@@ -195,50 +167,40 @@ export const copy: Record<Locale, Copy> = {
         title: "Corporate & business",
         summary:
           "Legal services for company formation and amendments, insolvency matters and the protection of intellectual property.",
-        note: "A foundation for business",
       },
       advice: {
         title: "Legal advisory",
         summary:
           "Advice for businesses and individuals on commercial, employment and personal matters, helping clarify the next step.",
-        note: "Clarity before a decision",
       },
       contracts: {
         title: "Contracts & agreements",
         summary:
           "Drafting and reviewing contracts and agreements, with care for each party’s obligations and interests.",
-        note: "Details that protect interests",
       },
       litigation: {
         title: "Litigation & representation",
         summary:
           "Representation before courts at different levels, preparation of legal submissions and follow-up of proceedings.",
-        note: "A presence at every stage",
       },
       documentation: {
         title: "Documentation & registration",
         summary:
           "Documentation of contracts, powers of attorney and declarations, and registration of property rights under the relevant rules.",
-        note: "Documenting your rights",
       },
       enforcement: {
         title: "Enforcement & recovery",
         summary:
           "Following the enforcement of court judgments and the legal recovery of financial entitlements and rights.",
-        note: "From judgment to enforcement",
       },
       committees: {
         title: "Committees & tribunals",
         summary:
           "Representation before judicial and quasi-judicial committees and bodies, following disputes before the appropriate authority.",
-        note: "A connected legal approach",
       },
     },
-    nextLabel: "A conversation comes first",
-    nextTitle: "Behind every matter,\ndetails worth hearing.",
-    nextText: "Tell us what you need. Let’s consider the next step together.",
     contactLabel: "Get in touch",
-    contactTitle: "Let’s bring things\ninto perspective.",
+    contactTitle: "Get in touch",
     call: "Call the firm",
     whatsapp: "Message on WhatsApp",
     hoursLabel: "Office hours",
@@ -249,7 +211,6 @@ export const copy: Record<Locale, Copy> = {
     ],
     addressLabel: "Find us",
     address: "Al-Sitteen Street, Shahar, Taif",
-    footerNote: "Design exploration · copy and translations pending approval",
     backTop: "Back to top",
   },
 };

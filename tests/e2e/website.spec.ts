@@ -37,8 +37,8 @@ test("internal page navigation, scope links and active states",async({page})=>{
   else { await page.locator(".menu-trigger").click(); await page.locator('.menu-content a[href="/en/practice-area"]').click(); }await expect(page.locator(".practice-entry")).toHaveCount(7);
   await page.locator('.practice-entry a[href="/en/practice-area/corporate"]').click();await expect(page.locator(".scope-list li")).toHaveCount(4);
   await expect(page.locator('.desktop-nav a[aria-current="page"]')).toHaveAttribute("href","/en/practice-area");
-  await page.locator('.footer-meta a[href="/en/privacy"]').click();await expect(page.locator(".draft-note")).toBeVisible();
-  await expect(page.locator(".legal-section")).toHaveCount(5);
+  await page.locator('.footer-meta a[href="/en/privacy"]').click();await expect(page.locator(".draft-note")).toHaveCount(0);
+  await expect(page.locator(".legal-section")).toHaveCount(4);
 });
 test("localized missing pages return actual 404 status",async({page})=>{
  for(const locale of ["ar","en"] as const){const response=await page.goto(locale==="ar"?"/missing-ruba-page":"/en/missing-ruba-page");expect(response?.status()).toBe(404);await expect(page.locator("h1")).toHaveText(locale==="ar"?"الصفحة غير موجودة":"Page not found");await expect(page.locator("html")).toHaveAttribute("lang",locale);}
@@ -62,5 +62,29 @@ test("all internal pages fit a 360px viewport without clipped headings",async({p
     await page.goto(pagePath(locale,id));await page.evaluate(()=>document.fonts.ready);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${locale}/${id}`).toBe(true);
     for(const heading of await page.locator("h1,h2,h3").all())expect(await heading.evaluate(e=>e.scrollWidth<=e.clientWidth+1),`${locale}/${id}`).toBe(true);
+  }
+});
+
+test("desktop navigation fits laptop widths and the mobile menu releases on resize", async ({ page }) => {
+  for (const locale of ["ar", "en"] as const) {
+    await page.goto(pagePath(locale, "services"));
+    for (const width of [1024, 1280, 1366, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(page.locator(".desktop-nav")).toBeVisible();
+      await expect(page.locator(".menu-trigger")).toBeHidden();
+      await expect(page.locator(".header-contact")).toBeVisible();
+      const ordered = await page.locator(".practice-entry").evaluateAll(cards =>
+        cards.map(card => Math.round(card.getBoundingClientRect().width)));
+      expect(new Set(ordered).size).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator(".desktop-nav")).toBeHidden();
+    await page.locator(".menu-trigger").click();
+    await expect(page.locator("#main-menu")).toBeVisible();
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await expect(page.locator("#main-menu")).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).not.toBe("hidden");
+    await expect(page.locator(".practice-jump")).toHaveCount(0);
   }
 });

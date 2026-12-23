@@ -71,6 +71,7 @@ test("equivalent-page language switch preserves B and returns to Arabic", async 
 test("menu keyboard focus is trapped, Escape restores trigger, anchor closes", async ({
   page,
 }) => {
+  await page.setViewportSize({width:390,height:844});
   await page.goto("/en");
   const trigger = page.getByRole("button", { name: "Menu", exact: true });
   await trigger.click();
@@ -345,7 +346,7 @@ test("owner-selected Hero B is the bilingual default with responsive client imag
     });
     expect(encoded.width).toBeGreaterThanOrEqual(Math.min(2560, coverWidth));
     expect(coverage.fit).toBe("cover");
-    await expect(page.locator(".cinematic-frame figcaption")).toBeVisible();
+    await expect(page.locator(".cinematic-frame figcaption")).toHaveCount(0);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator(".motion-scene")).toHaveAttribute(
       "data-motion",

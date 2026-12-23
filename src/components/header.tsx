@@ -111,6 +111,20 @@ export function Header({
     };
   }, []);
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const reset = () => {
+      if (!desktop.matches || !dialog.current?.open) return;
+      animation.current?.kill();
+      dialog.current.close();
+      document.documentElement.style.overflow = previousOverflow.current;
+      busy.current = false;
+      setOpened(false);
+      document.querySelector<HTMLElement>(".desktop-nav a")?.focus();
+    };
+    desktop.addEventListener("change", reset);
+    return () => desktop.removeEventListener("change", reset);
+  }, []);
+  useEffect(() => {
     if (!cinematic) return;
     const header = document.querySelector<HTMLElement>(".site-header");
     const update = () => header?.setAttribute("data-scrolled", String(window.scrollY > 64));
@@ -225,14 +239,14 @@ export function Header({
         </div>
         <div className="menu-content">
           <nav aria-label={t.menuLabel}>
-            {menuLinks.map(([id, label], i) => (
+            {menuLinks.map(([id, label]) => (
               <a
                 data-menu-item
                 key={id}
                 href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}
                 onClick={() => close(false)}
               >
-                <span className="menu-number">0{i + 1}</span>
+
                 <span>{label}</span>
                 <Arrow diagonal />
               </a>

@@ -29,6 +29,7 @@ test("one playback across internal navigation, equivalent language and refresh",
  await page.reload();await expect(page.locator(intro)).not.toBeVisible();expect(await page.evaluate(()=>performance.getEntriesByName("ruba-intro-start").length)).toBe(0);
 });
 test("skip immediately reveals the page and releases native modality",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
  await firstEntry(page);await page.locator(".intro-skip").click();await expect(page.locator(intro)).not.toBeVisible();await expect(page.locator(intro)).toHaveAttribute("data-reason","skip");
  await page.locator(".menu-trigger").click();await expect(page.locator("#main-menu")).toBeVisible();await page.keyboard.press("Escape");await expect(page.locator("#main-menu")).not.toBeVisible();
 });
@@ -47,6 +48,7 @@ test("reduced motion at entry bypasses animation without a later replay",async({
  await page.emulateMedia({reducedMotion:"no-preference"});await page.reload();await expect(page.locator(intro)).not.toBeVisible();
 });
 test("a live reduced-motion change interrupts and cleans up the introduction",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
  await firstEntry(page);
  const untilReveal=await page.evaluate(()=>Math.max(0,2100-(performance.now()-performance.getEntriesByName("ruba-intro-start")[0].startTime)));await page.waitForTimeout(untilReveal);
  await page.emulateMedia({reducedMotion:"reduce"});await expect(page.locator(intro)).not.toBeVisible();await expect(page.locator(intro)).toHaveAttribute("data-reason","reduced");
@@ -61,6 +63,7 @@ test("no JavaScript leaves the native introduction closed and content usable",as
  const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();await page.goto("http://127.0.0.1:3000/");await expect(page.locator(intro)).not.toBeVisible();await expect(page.locator("h1")).toBeVisible();await expect(page.locator(".service-content p")).toHaveCount(7);await context.close();
 });
 test("refresh during the drawing does not replay or strand a modal",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
  await firstEntry(page);await page.reload();await expect(page.locator(intro)).not.toBeVisible();await page.locator(".menu-trigger").click();await expect(page.locator("#main-menu")).toBeVisible();
 });
 test("navigation during playback recovers with no replay on the destination",async({page})=>{

@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 for(const locale of ['ar','en'] as const)test(`${locale}: CSP allows legitimate interactions and blocks injected scripts`,async({page})=>{
+ await page.setViewportSize({width:390,height:844});
  const violations:string[]=[];await page.addInitScript(()=>{sessionStorage.setItem('ruba:intro:seen','1');window.addEventListener('securitypolicyviolation',e=>{(window as unknown as {cspViolations:string[]}).cspViolations??=[];(window as unknown as {cspViolations:string[]}).cspViolations.push(e.violatedDirective);});});
  page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|Refused to/.test(m.text()))violations.push(m.text());});
  const r=await page.goto(locale==='ar'?'/':'/en');const csp=r!.headers()['content-security-policy'];expect(csp).toContain("'strict-dynamic'");expect(csp).not.toContain('unsafe-eval');expect(r!.headers()['x-frame-options']).toBe('DENY');expect(r!.headers()['permissions-policy']).toContain('camera=()');

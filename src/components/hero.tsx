@@ -48,7 +48,7 @@ export function Hero({
               <span className="portal-step step-one" />
               <span className="portal-step step-two" />
               <div className="architectural-caption" lang="en">
-                RUBA LAW <span>A CONSIDERED VIEW</span>
+                RUBA LAW
               </div>
             </div>
             <h1 id="hero-title">
@@ -99,7 +99,7 @@ export function Hero({
                 />
               </picture>
             </div>
-            <figcaption>{t.caption}</figcaption>
+
           </figure>
           <h1 id="hero-title">
             <span>{t.heroLine1}</span>
@@ -115,14 +115,12 @@ export function Hero({
         </div>
       )}
       <div className="hero-bottom">
-        <span>{t.architecturalNote}</span>
+
         <a href="#about">
           {t.scroll}
           <span className="scroll-line" aria-hidden="true" />
         </a>
-        <span className="folio" aria-hidden="true">
-          R / 01
-        </span>
+
       </div>
       {variant === "b" && <div className="hero-bridge" aria-hidden="true"><i data-bridge-plane/><i data-bridge-plane/><i data-bridge-plane/></div>}
     </section>
