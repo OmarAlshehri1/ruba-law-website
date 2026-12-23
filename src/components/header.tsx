@@ -140,21 +140,6 @@ export function Header({
         {t.skip}
       </a>
       <header className={`site-header${cinematic ? " cinematic-header" : ""}`} data-scrolled="false">
-        <Link
-          prefetch={false}
-          href={prototypePath(locale, variant)}
-          className="brand"
-          aria-label={`${t.brand} — ${t.brandDescription}`}
-        >
-          <Image
-            src="/brand/ruba-symbol.webp"
-            width={64}
-            height={59}
-            alt=""
-            priority
-            unoptimized
-          />
-        </Link>
         <nav className="desktop-nav" aria-label={t.menuLabel}>
           {links.map(([id, label]) => (
             <a key={id} href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}>
@@ -162,49 +147,66 @@ export function Header({
             </a>
           ))}
         </nav>
-        <div className="header-actions">
-          <a
-            className="language-switch"
-            href={langHref}
-            hrefLang={oppositeLocale(locale)}
-            lang={oppositeLocale(locale)}
-            aria-label={t.switchLanguage}
+        <div className="header-identity-block">
+          <div className="header-actions">
+            <a
+              className="language-switch"
+              href={langHref}
+              hrefLang={oppositeLocale(locale)}
+              lang={oppositeLocale(locale)}
+              aria-label={t.switchLanguage}
+            >
+              {locale === "ar" ? "English" : "العربية"}
+            </a>
+            <a
+              className="mobile-contact"
+              href={`tel:${contact.phone}`}
+              aria-label={t.call}
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c-1 3-3 5-6 4C9 19 5 15 3 9 2 6 4 4 7 3Z"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+            <a className="header-contact" href={pagePath(locale, "contact")}>
+              {t.consultation}
+              <Arrow diagonal />
+            </a>
+            <button
+              ref={trigger}
+              className="menu-trigger"
+              onClick={open}
+              aria-label={t.menu}
+              aria-haspopup="dialog"
+              aria-expanded={opened}
+              aria-controls="main-menu"
+            >
+              <span>{t.menu}</span>
+              <span className="menu-icon" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+            </button>
+          </div>
+          <Link
+            prefetch={false}
+            href={prototypePath(locale, variant)}
+            className="brand"
+            aria-label={`${t.brand} — ${t.brandDescription}`}
           >
-            {locale === "ar" ? "English" : "العربية"}
-          </a>
-          <a
-            className="mobile-contact"
-            href={`tel:${contact.phone}`}
-            aria-label={t.call}
-          >
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c-1 3-3 5-6 4C9 19 5 15 3 9 2 6 4 4 7 3Z"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
-          <a className="header-contact" href={pagePath(locale, "contact")}>
-            {t.consultation}
-            <Arrow diagonal />
-          </a>
-          <button
-            ref={trigger}
-            className="menu-trigger"
-            onClick={open}
-            aria-label={t.menu}
-            aria-haspopup="dialog"
-            aria-expanded={opened}
-            aria-controls="main-menu"
-          >
-            <span>{t.menu}</span>
-            <span className="menu-icon" aria-hidden="true">
-              <i />
-              <i />
-            </span>
-          </button>
+            <Image
+              src="/brand/ruba-symbol.webp"
+              width={64}
+              height={59}
+              alt=""
+              priority
+              unoptimized
+            />
+          </Link>
         </div>
       </header>
       <noscript>

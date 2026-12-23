@@ -25,11 +25,13 @@ export function SiteFooter({ locale, variant, pageId = "home" }: { locale: Local
     : pagePath(oppositeLocale(locale), pageId);
   return (
     <footer className="site-footer section-pad">
-      <div className="footer-main">
+      <div className="footer-identity-panel">
         <a className="footer-identity" href={pagePath(locale, "home")}>
           <Image src="/brand/ruba-symbol.webp" alt="" width={78} height={72} unoptimized />
           <span>{t.footerIdentity}</span>
         </a>
+      </div>
+      <div className="footer-content-panel">
         <div className="footer-contact">
           <a className="footer-phone" href={`tel:${contact.phone}`} dir="ltr">{contact.displayPhone}</a>
           <p>{c.address}</p>
@@ -37,24 +39,24 @@ export function SiteFooter({ locale, variant, pageId = "home" }: { locale: Local
             {c.whatsapp}<Arrow diagonal />
           </a>
         </div>
-      </div>
-      <nav className="footer-primary" aria-label={locale === "ar" ? "روابط التذييل" : "Footer navigation"}>
-        {primaryNavIds.map(id => (
-          <a key={id} href={pagePath(locale, id)} aria-current={pageId === id ? "page" : undefined}>
-            {primaryNavLabels[locale][id]}
-          </a>
-        ))}
-      </nav>
-      <div className="footer-meta">
-        <small>{t.copyright}</small>
-        <nav aria-label={t.legal}>
-          <a href={pagePath(locale, "privacy")}>{pageLabels[locale].privacy}</a>
-          <a href={pagePath(locale, "terms")}>{pageLabels[locale].terms}</a>
-          <a href={languagePath} hrefLang={oppositeLocale(locale)} lang={oppositeLocale(locale)} aria-label={c.switchLanguage}>
-            {locale === "ar" ? "English" : "العربية"}
-          </a>
-          <a href="#main">{c.backTop} ↑</a>
+        <nav className="footer-primary" aria-label={locale === "ar" ? "روابط التذييل" : "Footer navigation"}>
+          {primaryNavIds.map(id => (
+            <a key={id} href={pagePath(locale, id)} aria-current={pageId === id ? "page" : undefined}>
+              {primaryNavLabels[locale][id]}
+            </a>
+          ))}
         </nav>
+        <div className="footer-meta">
+          <small>{t.copyright}</small>
+          <nav aria-label={t.legal}>
+            <a href={pagePath(locale, "privacy")}>{pageLabels[locale].privacy}</a>
+            <a href={pagePath(locale, "terms")}>{pageLabels[locale].terms}</a>
+            <a href={languagePath} hrefLang={oppositeLocale(locale)} lang={oppositeLocale(locale)} aria-label={c.switchLanguage}>
+              {locale === "ar" ? "English" : "العربية"}
+            </a>
+            <a href="#main">{c.backTop} ↑</a>
+          </nav>
+        </div>
       </div>
     </footer>
   );
