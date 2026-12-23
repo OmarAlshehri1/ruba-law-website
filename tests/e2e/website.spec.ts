@@ -1,6 +1,7 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { internalPageIds, pagePath } from "../../src/lib/pages";
+import { serviceIds } from "../../src/content/site";
+import { internalPageIds, pagePath, primaryNavIds, primaryNavLabels } from "../../src/lib/pages";
 // Content checks exercise the returning-session website; fresh-entry behaviour
 // is covered independently by intro.spec.ts without this session marker.
 test.beforeEach(async ({ page }) => {
@@ -86,5 +87,52 @@ test("desktop navigation fits laptop widths and the mobile menu releases on resi
     await expect(page.locator("#main-menu")).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.style.overflow)).not.toBe("hidden");
     await expect(page.locator(".practice-jump")).toHaveCount(0);
+  }
+});
+
+test("practice listing renders the same visible scope items as each detail page", async ({ page }) => {
+  for (const locale of ["ar", "en"] as const) {
+    await page.goto(pagePath(locale, "services"));
+    const allScopes = new Map<string, string[]>();
+    for (const id of serviceIds) {
+      const card = page.locator(`#practice-${id}`);
+      const items = card.locator(".practice-card-scopes li");
+      const scopes = await items.allTextContents();
+      expect(scopes.length).toBeGreaterThanOrEqual(3);
+      expect(scopes.length).toBeLessThanOrEqual(6);
+      for (const item of await items.all()) await expect(item).toBeVisible();
+      await expect(card.locator("a")).toHaveAttribute("href", pagePath(locale, id));
+      allScopes.set(id, scopes);
+    }
+    for (const id of serviceIds) {
+      await page.goto(pagePath(locale, id));
+      expect(await page.locator(".scope-list li h2").allTextContents()).toEqual(allScopes.get(id));
+    }
+  }
+});
+
+test("primary navigation and footer include all five destinations with localized labels", async ({ page }) => {
+  for (const locale of ["ar", "en"] as const) {
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.goto(pagePath(locale, "home"));
+    const names = primaryNavIds.map(id => primaryNavLabels[locale][id]);
+    for (const selector of [".desktop-nav", ".footer-primary"]) {
+      const links = page.locator(`${selector} a`);
+      await expect(links).toHaveText(names);
+      for (const [index, id] of primaryNavIds.entries()) {
+        await expect(links.nth(index)).toHaveAttribute("href", pagePath(locale, id));
+      }
+      await expect(page.locator(`${selector} a[aria-current="page"]`)).toHaveAttribute("href", pagePath(locale, "home"));
+    }
+    await expect(page.locator(".footer-phone")).toHaveAttribute("href", "tel:+966535553403");
+    await expect(page.locator(".footer-whatsapp")).toHaveAttribute("href", "https://api.whatsapp.com/send?phone=966535553403");
+    for (const width of [768, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(page.locator(".desktop-nav")).toBeHidden();
+      await page.locator(".menu-trigger").click();
+      await expect(page.locator(".menu-content nav a")).toHaveText(names);
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#main-menu")).not.toBeVisible();
+    }
   }
 });

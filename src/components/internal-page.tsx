@@ -64,7 +64,7 @@ function Services({ locale }: { locale: Locale }) {
   const t=getCopy(locale);
   return <><PageHeading locale={locale} id="services" title={pageLabels[locale].services} intro={t.servicesIntro}/>
     <section className="practice-index section-pad">
-      <div className="practice-directory">{serviceIds.map((id,i)=><article id={`practice-${id}`} className={`practice-entry practice-entry-${i+1}`} key={id}><div className="practice-entry-art" aria-hidden="true"><i data-internal-plane/><i data-internal-plane/></div><h2>{t.serviceCopy[id].title}</h2><p>{t.serviceCopy[id].summary}</p><a className="text-link" href={pagePath(locale,id)}>{locale==="ar"?"تفاصيل الخدمة":"Explore this service"}<Arrow diagonal/></a></article>)}</div>
+      <div className="practice-directory">{serviceIds.map((id,i)=><article id={`practice-${id}`} className={`practice-entry practice-entry-${i+1}`} key={id}><div className="practice-entry-art" aria-hidden="true"><i data-internal-plane/><i data-internal-plane/></div><h2>{t.serviceCopy[id].title}</h2><p>{t.serviceCopy[id].summary}</p><ul className="practice-card-scopes" role="list">{practice[locale][id].scopes.map(scope => <li key={scope}>{scope}</li>)}</ul><a className="text-link" href={pagePath(locale,id)}>{locale==="ar"?"تفاصيل الخدمة":"Explore this service"}<Arrow diagonal/></a></article>)}</div>
     </section><section className="practice-contact section-pad"><h2>{locale==="ar"?"الاستشارات القانونية":"Legal consultations"}</h2><ContactLink locale={locale}/></section>
   </>;
 }

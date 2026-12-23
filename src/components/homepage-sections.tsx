@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { pagePath, type PageId } from "@/lib/pages";
+import { pagePath, pageLabels, primaryNavIds, primaryNavLabels, type PageId } from "@/lib/pages";
 import { homepage } from "@/content/homepage";
 import { getCopy } from "@/content/site";
 import { contact, oppositeLocale, prototypePath, type Locale, type HeroVariant } from "@/lib/routes";
@@ -20,12 +20,42 @@ export function EditorialSections({ locale }: { locale: Locale }) {
 }
 export function SiteFooter({ locale, variant, pageId = "home" }: { locale: Locale; variant?: HeroVariant; pageId?: PageId }) {
   const t = homepage[locale], c = getCopy(locale);
-  return <footer className="site-footer section-pad">
-    <div className="footer-grid"><a className="footer-identity" href="#main"><Image src="/brand/ruba-monogram.png" alt="" width={52} height={52} unoptimized/><span>{t.footerIdentity}</span></a>
-      <nav aria-label={locale === "ar" ? "روابط التذييل" : "Footer navigation"}><a href={pagePath(locale,"firm")}>{c.nav.about}</a><a href={pagePath(locale,"services")}>{c.nav.services}</a><a href={pagePath(locale,"team")}>{t.peopleLabel}</a><a href={pagePath(locale,"contact")}>{c.nav.contact}</a></nav>
-      <div className="footer-direct"><a href={`tel:${contact.phone}`} dir="ltr">{contact.displayPhone}</a><a href={pageId === "home" ? prototypePath(oppositeLocale(locale), variant) : pagePath(oppositeLocale(locale),pageId)} lang={oppositeLocale(locale)}>{locale === "ar" ? "English" : "العربية"}</a></div>
-    </div>
-    <div className="footer-meta"><small>{t.copyright}</small><nav aria-label={t.legal}><a href={pagePath(locale,"privacy")}>{t.privacy}</a><a href={pagePath(locale,"terms")}>{t.terms}</a><a href="#main">{c.backTop} ↑</a></nav></div>
-
-  </footer>;
+  const languagePath = pageId === "home"
+    ? prototypePath(oppositeLocale(locale), variant)
+    : pagePath(oppositeLocale(locale), pageId);
+  return (
+    <footer className="site-footer section-pad">
+      <div className="footer-main">
+        <a className="footer-identity" href={pagePath(locale, "home")}>
+          <Image src="/brand/ruba-symbol.webp" alt="" width={78} height={72} unoptimized />
+          <span>{t.footerIdentity}</span>
+        </a>
+        <div className="footer-contact">
+          <a className="footer-phone" href={`tel:${contact.phone}`} dir="ltr">{contact.displayPhone}</a>
+          <p>{c.address}</p>
+          <a className="footer-whatsapp" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+            {c.whatsapp}<Arrow diagonal />
+          </a>
+        </div>
+      </div>
+      <nav className="footer-primary" aria-label={locale === "ar" ? "روابط التذييل" : "Footer navigation"}>
+        {primaryNavIds.map(id => (
+          <a key={id} href={pagePath(locale, id)} aria-current={pageId === id ? "page" : undefined}>
+            {primaryNavLabels[locale][id]}
+          </a>
+        ))}
+      </nav>
+      <div className="footer-meta">
+        <small>{t.copyright}</small>
+        <nav aria-label={t.legal}>
+          <a href={pagePath(locale, "privacy")}>{pageLabels[locale].privacy}</a>
+          <a href={pagePath(locale, "terms")}>{pageLabels[locale].terms}</a>
+          <a href={languagePath} hrefLang={oppositeLocale(locale)} lang={oppositeLocale(locale)} aria-label={c.switchLanguage}>
+            {locale === "ar" ? "English" : "العربية"}
+          </a>
+          <a href="#main">{c.backTop} ↑</a>
+        </nav>
+      </div>
+    </footer>
+  );
 }

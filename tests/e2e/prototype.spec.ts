@@ -89,7 +89,7 @@ test("menu keyboard focus is trapped, Escape restores trigger, anchor closes", a
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await dialog.getByRole("link", { name: /Our practice/ }).click();
+  await dialog.getByRole("link", { name: /Practice Areas/ }).click();
   await expect(dialog).not.toBeVisible();
   await expect(page).toHaveURL("/en/practice-area");
   expect(

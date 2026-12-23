@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
-import { pagePath, pageLabels, type PageId } from "@/lib/pages";
+import { pagePath, pageLabels, primaryNavIds, primaryNavLabels, type PageId } from "@/lib/pages";
 import { getCopy } from "@/content/site";
 import {
   contact,
@@ -132,9 +132,7 @@ export function Header({
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, [cinematic]);
-  const navIds = ["firm", "services", "team", "contact"] as const;
-  const links = navIds.map(id => [id, pageLabels[locale][id]] as const);
-  const menuLinks = [["home", pageLabels[locale].home], ...links] as const;
+  const links = primaryNavIds.map(id => [id, primaryNavLabels[locale][id]] as const);
   const active = pageId in pageLabels[locale] ? pageId : "services";
   return (
     <>
@@ -150,8 +148,8 @@ export function Header({
         >
           <Image
             src="/brand/ruba-symbol.webp"
-            width={60}
-            height={55}
+            width={64}
+            height={59}
             alt=""
             priority
             unoptimized
@@ -172,7 +170,7 @@ export function Header({
             lang={oppositeLocale(locale)}
             aria-label={t.switchLanguage}
           >
-            {locale === "ar" ? "EN" : "عربي"}
+            {locale === "ar" ? "English" : "العربية"}
           </a>
           <a
             className="mobile-contact"
@@ -210,7 +208,7 @@ export function Header({
         </div>
       </header>
       <noscript>
-        <style>{`.cinematic-header { background: #F4F0E7; color: #171715; }.cinematic-header .header-contact {background: #171715; color: #F4F0E7;}`}</style>
+        <style>{`.cinematic-header { background: #F4F0E7; color: #171715; }.cinematic-header .header-contact {color: #171715;}`}</style>
         <nav className="fallback-nav" aria-label={t.menuLabel}>
           {links.map(([id, label]) => (
             <a key={id} href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}>
@@ -239,14 +237,13 @@ export function Header({
         </div>
         <div className="menu-content">
           <nav aria-label={t.menuLabel}>
-            {menuLinks.map(([id, label]) => (
+            {links.map(([id, label]) => (
               <a
                 data-menu-item
                 key={id}
                 href={pagePath(locale, id)} aria-current={active === id ? "page" : undefined}
                 onClick={() => close(false)}
               >
-
                 <span>{label}</span>
                 <Arrow diagonal />
               </a>
