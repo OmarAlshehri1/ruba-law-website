@@ -20,11 +20,11 @@ export function OfficialAuthorities({ locale }: { locale: Locale }) {
           <li key={authority.href}>
             {authority.permissionRequired ? (
               <div className="authority-card">
-                <span>{authority[locale]}<small dir="ltr">{new URL(authority.href).hostname}</small></span>
+                <span className="authority-name">{authority[locale]}</span><small dir="ltr">{new URL(authority.href).hostname}</small>
               </div>
             ) : (
               <a className="authority-card" href={authority.href} target="_blank" rel="noopener noreferrer">
-                <span>{authority[locale]}<small dir="ltr">{new URL(authority.href).hostname}</small></span><Arrow diagonal />
+                <span className="authority-name">{authority[locale]}</span><small dir="ltr">{new URL(authority.href).hostname}</small><Arrow diagonal />
               </a>
             )}
           </li>

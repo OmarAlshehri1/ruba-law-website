@@ -3273,9 +3273,10 @@
   .firm-purpose, .firm-objectives { grid-template-columns: 1fr; }
   .official-authorities { background: var(--ruba-surface); }
   .authorities-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; margin: 22px 0 0; padding: 0; }
-  .authorities-grid .authority-card { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 92px; height: 100%; background: var(--ruba-paper); border: 1px solid #d7cfc0; border-radius: 10px; padding: 18px; font-size: 17px; line-height: 1.55; }
+  .authorities-grid .authority-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; min-height: 142px; height: 100%; position: relative; background: #fff; border: 1px solid #d7cfc0; border-radius: 10px; padding: 20px; font-size: 17px; line-height: 1.55; text-align: center; }
+  .authority-name { display: grid; place-items: center; width: 100%; max-width: 220px; min-height: 70px; }
   .authorities-grid a:hover { border-color: var(--brass); }
-  .authorities-grid .arrow { width: 18px; height: 18px; flex: none; color: var(--brass); }
+  .authorities-grid .arrow { width: 18px; height: 18px; flex: none; color: var(--brass); position: absolute; inset-block-start: 12px; inset-inline-end: 12px; }
 
   @media (max-width: 767px) {
     .hero.hero-b { min-height: max(600px, 75svh); padding: calc(var(--header) + 28px) 24px 40px; }
@@ -3291,8 +3292,10 @@
     .footer-mark { width: 78px; }
     .site-footer .footer-identity { gap: 10px; }
     .authorities-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-    .authorities-grid .authority-card { min-height: 100px; padding: 12px; font-size: 15px; gap: 7px; }
-    .authorities-grid .arrow { width: 15px; height: 15px; }
+    .authorities-grid .authority-card { min-height: 120px; padding: 16px 10px 14px; font-size: 15px; gap: 8px; }
+    .authority-name { max-width: 150px; min-height: 57px; }
+    .authorities-grid .arrow { width: 15px; height: 15px; inset-block-start: 6px; inset-inline-end: 6px; }
+    .authorities-grid .authority-card small { font-size: 10px; overflow-wrap: anywhere; }
   }
   @media (prefers-reduced-motion: reduce) {
     .footer-mark, .footer-mark * { animation: none !important; transform: none !important; }
@@ -3302,5 +3305,5 @@
 }
 
 @layer responsive {
-  .authority-card small { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .authority-card small { display: block; font-size: 12px; color: var(--muted); margin: 0; }
 }
