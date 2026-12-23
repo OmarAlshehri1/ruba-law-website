@@ -8,8 +8,19 @@ async function firstEntry(page: import("@playwright/test").Page,path="/") {
 }
 for(const locale of ["ar","en"] as const)test(`${locale}: actual R drawing, immediate SSR resources and normal completion under three seconds`,async({page})=>{
  const errors:string[]=[],requests:string[]=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&/hydration|did not match|server rendered/i.test(m.text()))errors.push(m.text())});page.on("request",r=>requests.push(r.url()));
+ // Record the drawing in the page so a busy test runner cannot miss the active frame.
+ await page.addInitScript(() => {
+   document.addEventListener("animationend", event => {
+     if (event.animationName === "brand-draw" &&
+         event.target instanceof Element &&
+         event.target.matches('.intro-outlines path[style*="1.25s"]') &&
+         parseFloat(getComputedStyle(event.target).strokeDashoffset) < 1) {
+       performance.mark("ruba-test-draw-complete");
+     }
+   });
+ });
  await firstEntry(page,locale==="ar"?"/":"/en");
- await expect.poll(async()=>parseFloat(await page.locator('.intro-outlines path[style*="1.25s"]').evaluate(e=>getComputedStyle(e).strokeDashoffset))).toBeLessThan(1);
+ await expect.poll(() => page.evaluate(() => performance.getEntriesByName("ruba-test-draw-complete").length)).toBeGreaterThan(0);
  await expect(page.locator("h1")).toHaveCount(1);await expect(page.locator(".intro-outlines path")).toHaveCount(8);await expect(page.locator(".intro-symbol text")).toHaveCount(0);
  await expect(page.locator(".intro-original")).toHaveAttribute("href","/brand/ruba-symbol.webp");
  await expect.poll(()=>requests.some(url=>url.includes("ruba-library-"))).toBe(true);
