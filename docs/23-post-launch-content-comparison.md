@@ -1,0 +1,27 @@
+# Post-launch content comparison and approval register
+
+23 December 2026. The production domain now serves the replacement website. The original content was compared using the Phase 00 and Phase 05 inventories, saved public discovery evidence, the owner's supplied asset folder (12 files, no WordPress backup/export present), and historical search extraction of the four original URLs. The extraction is cached public evidence of published copy. Registered identity, professional credentials and reuse rights remain subject to confirmation.
+
+| Original content | Replacement and correction | Outstanding source or approval |
+| --- | --- | --- |
+| Homepage introduction and firm identity | Firm introduction, services, location, phone and original monogram retained. Corporate Arabic naming used throughout. | Registered Arabic and English legal names differ between source lockups and contact listing. |
+| Mission and objectives | Historical homepage stated protection of client interests and pursuit of justice. Restored in the values introduction on homepage, firm and team pages, with English equivalent. | Full original wording/export if a separate mission or objectives section existed. |
+| Vision | No separately titled vision statement recovered in the four original pages. | Supply original section or confirm absence. |
+| Values | Original team page listed justice, professionalism and commitment. Restored as three substantive bilingual values with faithful paraphrases. | Approval of bilingual wording. |
+| Services and practice areas | All eight original entries represented by seven scopes on home, listing and detail pages, with overlapping court advocacy and judicial representation consolidated. Documentation includes financial/legal declarations and real estate registration; corporate includes formation, amendments, insolvency and IP. | Confirm regulated scope; supply full export for any further services. |
+| Team profiles | All three published names and criminal, commercial, labour/general scopes retained, including prosecution representation and e-commerce/IP. | Current roster, licensed status for two lawyers, professional credentials, approved biographies and portraits. |
+| Homepage reasons for choosing the firm | Historical section listed experience, professional team and individually tailored legal advice. Individual needs are addressed by the firm introduction and service descriptions; criminal, commercial and labour scopes retained. | Current licensing and experience claim require verification. |
+| Experience and achievements | Original homepage published an eight-plus-years claim. No dated substantiation or other verified metrics recovered. | Starting date, calculation basis and approved achievement evidence. |
+| Partners / clients | Original strip showed three logo images; identities and affiliations were not recoverable with adequate confidence. | Original logo assets, firm-approved names, relationship details and republication rights. |
+| Testimonials | Original customer satisfaction section used Google/Trustindex reviews; cached review snippets and reviewer names surfaced. The snippets include details of legal matters, so approved reuse requires care. | Accurate original reviews, attribution, permission and approved integration. |
+| Contact | Published telephone, WhatsApp, address and hours retained. Original map destination and social URLs not confirmed. | Original map link, official social/email URLs and current contact details. |
+| Contact form | Original fields were name, optional email, mobile and message. Existing phone/WhatsApp functionality retained. | Export of form configuration, authorized recipient, validated delivery, privacy handling and spam protection required before restoring submission. |
+| Other published content | Original four navigation URLs retained. No complete sitemap, attachments, posts or other page content recovered. | WordPress WXR XML export (pages/posts/attachments), Elementor templates/media, sitemap and redirect export or owner-provided read-only backup. |
+
+Historical sources: [home](https://ruba-law.com/), [team](https://ruba-law.com/about/), [practice](https://ruba-law.com/practice-area/), [contact](https://ruba-law.com/contact/). Earlier inventories are docs/01, docs/07, docs/10, docs/13, docs/17 and docs/18. Prior direct retrieval was blocked by Cloudflare. The saved original desktop screenshot shows the Cloudflare challenge; the available recording covers the design reference. The Wayback CDX endpoint was inaccessible via the research tool. No Bluehost or WordPress changes or authenticated access were performed.
+
+## Public copy and outstanding approvals
+
+Public developer captions and editorial notes removed at the owner's instruction. Concept image provenance and permission remain unresolved; the supplied artwork is described as an architectural scene, without presenting it as actual office photography. The privacy and terms pages retain factual website use, external-channel, session-storage and contact disclosures. Controller identity, hosting logs, retention, protection, requests, legal review and final policy approval remain outstanding. Existing launch/indexing gates are unchanged. All earlier approval-register items remain open unless explicitly confirmed by the owner. No new claim of professional licensing, results, statistics, partnerships or official English naming has been introduced.
+
+Owner approval of the corrected local version is required before pushing to main. No infrastructure changes authorized.
