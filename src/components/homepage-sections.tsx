@@ -9,12 +9,8 @@ export function EditorialSections({ locale }: { locale: Locale }) {
   const t = homepage[locale];
   return <>
     <section id="approach" className="approach section-pad" aria-labelledby="approach-title" tabIndex={-1}>
-      <div className="approach-heading"><h2 id="approach-title">{t.whyTitle.split("\n").map(line => <span className="heading-line" key={line}>{line}</span>)}</h2><p>{t.whyIntro}</p></div>
+      <div className="approach-heading"><h2 id="approach-title">{locale === "ar" ? "لماذا تختار شركتنا؟" : "Why Ruba Law?"}</h2><p>{t.whyIntro}</p></div>
       <div className="approach-body"><div className="approach-column" aria-hidden="true"><ColumnMotif /></div><ol className="principles">{t.principles.map(([title, text]) => <li key={title}><i data-editorial-rule aria-hidden="true"/><h3>{title}</h3><p>{text}</p></li>)}</ol></div>
-    </section>
-    <section id="people" className="people section-pad" aria-labelledby="people-title" tabIndex={-1}>
-      <div className="people-heading"><h2 id="people-title">{t.peopleTitle.split("\n").map(line => <span className="heading-line" key={line}>{line}</span>)}</h2><p>{t.peopleIntro}</p></div>
-      <div className="people-list">{t.people.map(([name, role, scope]) => <article className="person" key={name}><i data-editorial-rule aria-hidden="true"/><h3>{name}</h3><div><span className="person-role">{role}</span><p>{scope}</p></div><a href={pagePath(locale,"contact")} aria-label={`${t.peopleContact} — ${name}`}><Arrow diagonal /></a></article>)}</div>
     </section>
   </>;
 }

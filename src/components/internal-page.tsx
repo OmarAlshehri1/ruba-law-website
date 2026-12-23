@@ -1,3 +1,4 @@
+import { EnquiryForm } from "./enquiry-form";
 import { StructuredData } from "./structured-data";
 import Image from "next/image";
 import { getCopy, serviceIds, type ServiceId } from "@/content/site";
@@ -40,22 +41,31 @@ function FirmValues({ locale }: { locale: Locale }) {
   return <section id="approach" className="firm-principles section-pad"><h2>{h.whyTitle}</h2><p>{h.whyIntro}</p><div className="firm-principle-grid">{h.principles.map(([title,text])=><article key={title}><i data-editorial-rule aria-hidden="true"/><h3>{title}</h3><p>{text}</p></article>)}</div></section>;
 }
 function Firm({ locale }: { locale: Locale }) {
-  const t = getCopy(locale), h = homepage[locale];
+  const t = getCopy(locale);
   return <>
     <PageHeading locale={locale} id="firm" title={pageLabels[locale].firm} intro={t.introText}/>
     <section className="firm-editorial section-pad">
       <div className="firm-statement"><h2>{locale === "ar" ? "خدمات الشركة" : "Our legal services"}</h2><p>{locale === "ar" ? "تشمل مجالات عمل الشركة الاستشارات وصياغة العقود والتوثيق والتمثيل القضائي. من الطائف، تبدأ مناقشة كل طلب بفهم موضوعه والمستندات المرتبطة به." : "The firm's practice includes advice, contracts, documentation and judicial representation. Based in Taif, discussion of each request starts with its subject and supporting documents."}</p><a className="text-link" href={pagePath(locale,"services")}>{t.servicesLabel}<Arrow diagonal/></a></div>
       <Photo locale={locale}/>
     </section>
+    <section className="firm-purpose section-pad">
+      <article><h2>{locale === "ar" ? "رسالة الشركة" : "Our mission"}</h2><p>{locale === "ar" ? "حماية مصالح العملاء من خلال الخدمات القانونية والاستشارات والتمثيل القضائي." : "Protect clients’ interests through legal advice, services and representation."}</p></article>
+      <article><h2>{locale === "ar" ? "أهداف الشركة" : "Our objectives"}</h2><p>{locale === "ar" ? "السعي لتحقيق العدالة وصون حقوق العملاء وتقديم الحلول القانونية المناسبة لهم." : "Pursue justice, protect clients’ rights and provide appropriate legal solutions."}</p></article>
+    </section>
     <FirmValues locale={locale}/>
-    <section className="internal-next section-pad"><div><h2>{h.peopleLabel}</h2><p>{h.peopleIntro}</p><a className="text-link" href={pagePath(locale,"team")}>{locale === "ar" ? "تعرّف على الفريق" : "Meet our people"}<Arrow diagonal/></a></div></section>
+    <section className="firm-working section-pad"><h2>{locale === "ar" ? "نهج العمل" : "Our approach"}</h2><p>{locale === "ar" ? "تبدأ مناقشة الطلب بفهم موضوعه والمستندات المرتبطة به، وتحديد نطاق الخدمة المناسبة وفق طبيعة المسألة." : "Discussion begins with the subject and relevant documents, followed by identifying the appropriate scope of legal support for the matter."}</p><ContactLink locale={locale}/></section>
+    <TeamProfiles locale={locale}/>
+    <section className="internal-next section-pad"><div><a className="text-link" href={pagePath(locale,"team")}>{locale === "ar" ? "صفحة فريق العمل" : "Team profiles"}<Arrow diagonal/></a></div></section>
   </>;
 }
-function Team({ locale }: { locale: Locale }) {
+function TeamProfiles({ locale }: { locale: Locale }) {
   const h=homepage[locale];
   const bios=locale==="ar" ? ["تهتم بالقضايا الجنائية، من إعداد المذكرات والمرافعات إلى التمثيل أمام المحاكم والنيابات وجهات التحقيق.","يشمل عملها القانون التجاري وتأسيس الشركات والعقود والمنازعات، إضافة إلى مسائل التجارة الإلكترونية والملكية الفكرية.","تهتم بالقضايا العمالية والعامة والتمثيل أمام المحاكم واللجان العمالية وإعداد المذكرات."] : ["Her work focuses on criminal matters, advocacy and preparation of submissions before courts, prosecution offices and investigative authorities.","Her work covers commercial law, company formation, contracts and disputes, alongside e-commerce and intellectual property matters.","Her work focuses on labour and general matters, representation before courts and labour committees, and preparation of submissions."];
-  return <><PageHeading locale={locale} id="team" title={pageLabels[locale].team} intro={h.peopleIntro}/>
-    <section className="team-roster section-pad" aria-label={h.peopleLabel}>{h.people.map(([name,role,scope],i)=><article className={`team-profile profile-${i+1}`} key={name}><i data-editorial-rule aria-hidden="true"/><div><span className="eyebrow">{role}</span><h2>{name}</h2><p className="profile-scope">{scope}</p></div><div className="profile-bio"><p>{bios[i]}</p><ContactLink locale={locale} label={h.peopleContact}/></div></article>)}</section>
+  return <section id="people" className="team-roster section-pad" aria-label={h.peopleLabel}><h2>{h.peopleLabel}</h2><p>{h.peopleIntro}</p>{h.people.map(([name,role,scope],i)=><article className={`team-profile profile-${i+1}`} key={name}><i data-editorial-rule aria-hidden="true"/><div><span className="eyebrow">{role}</span><h2>{name}</h2><p className="profile-scope">{scope}</p></div><div className="profile-bio"><p>{bios[i]}</p><ContactLink locale={locale} label={h.peopleContact}/></div></article>)}</section>;
+}
+function Team({ locale }: { locale: Locale }) {
+  return <><PageHeading locale={locale} id="team" title={pageLabels[locale].team} intro={homepage[locale].peopleIntro}/>
+    <TeamProfiles locale={locale}/>
     <FirmValues locale={locale}/>
     <section className="team-closing section-pad"><h2>{locale==="ar"?"تواصل مع فريق العمل":"Contact our team"}</h2><ContactLink locale={locale}/></section>
   </>;
@@ -80,6 +90,7 @@ function Contact({ locale }: { locale: Locale }) {
   const t=getCopy(locale);
   return <><PageHeading locale={locale} id="contact" title={pageLabels[locale].contact} intro={locale==="ar"?"حدثنا عن موضوعك، لنناقش ما تحتاجه والخطوة التالية.":"Tell us about your matter, so we can discuss what you need and the next step."}/>
     <section className="contact-direct section-pad"><div><Label>{t.call}</Label><a className="direct-phone" href={`tel:${contact.phone}`}><bdi>{contact.displayPhone}</bdi><Arrow diagonal/></a><a className="text-link" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{t.whatsapp}<Arrow diagonal/></a></div><div className="contact-address"><ColumnMotif/><h2>{t.addressLabel}</h2><p>{t.address}</p></div></section>
+    <EnquiryForm locale={locale}/>
     <section className="office-visit section-pad"><div><h2>{locale==="ar"?"أوقات زيارة المكتب":"Office visits"}</h2><p>{locale==="ar"?"يرجى التواصل لتأكيد الموعد وتحديد طريقة الاجتماع المناسبة قبل زيارة المكتب.":"Please contact the firm to confirm a time and agree the appropriate meeting arrangement before visiting."}</p></div><ul className="office-hours">{t.hours.map(hours=><li key={hours}>{hours}</li>)}</ul></section>
     <section className="contact-guidance section-pad"><h2>{locale==="ar"?"عند التواصل لأول مرة":"When contacting us for the first time"}</h2><p>{locale==="ar"?"اذكر طبيعة المسألة ووسيلة التواصل المناسبة وأي مواعيد مرتبطة بها. نوصي بعدم إرسال مستندات أو بيانات حساسة عبر قناة لم تتفق عليها مع الفريق. ":"Describe the matter, your preferred contact method and any relevant dates. Avoid sending sensitive documents or personal information through a channel not yet agreed with the team. "}</p></section>
   </>;

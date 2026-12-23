@@ -24,8 +24,8 @@ export const pageLabels: Record<Locale, Record<MainPage | "home", string>> = {
   en: { home: "Home", firm: "The firm", team: "Our people", services: "Our practice", contact: "Get in touch", privacy: "Privacy policy", terms: "Terms and conditions" },
 };
 
-export const primaryNavIds = ["home", "firm", "services", "team", "contact"] as const;
+export const primaryNavIds = ["home", "firm", "services", "contact"] as const;
 export const primaryNavLabels: Record<Locale, Record<(typeof primaryNavIds)[number], string>> = {
   ar: pageLabels.ar,
-  en: { home: "Home", firm: "About Us", services: "Practice Areas", team: "Our Team", contact: "Contact Us" },
+  en: { home: "Home", firm: "About Us", services: "Practice Areas", contact: "Contact Us" },
 };

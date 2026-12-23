@@ -77,7 +77,7 @@ export function Hero({
                         `/concepts/cinematic-library/ruba-library-${width}.avif ${width}w`,
                     )
                     .join(", ")}
-                  sizes="(max-width: 767px) 1160px, (max-width: 1100px) 1320px, (max-width: 1675px) 1675px, 100vw"
+                  sizes="(max-width: 767px) 640px, (max-width: 1100px) 800px, (max-width: 1600px) 1100px, 55vw"
                 />
                 <source
                   type="image/webp"
@@ -87,7 +87,7 @@ export function Hero({
                         `/concepts/cinematic-library/ruba-library-${width}.webp ${width}w`,
                     )
                     .join(", ")}
-                  sizes="(max-width: 767px) 1160px, (max-width: 1100px) 1320px, (max-width: 1675px) 1675px, 100vw"
+                  sizes="(max-width: 767px) 640px, (max-width: 1100px) 800px, (max-width: 1600px) 1100px, 55vw"
                 />
                 <Image
                   src="/concepts/cinematic-library/ruba-library-1440.webp"

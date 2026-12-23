@@ -136,3 +136,24 @@ test("primary navigation and footer include all five destinations with localized
     }
   }
 });
+
+test("team moves into the firm page and enquiry opens a WhatsApp draft", async ({ page }) => {
+  for (const locale of ["ar", "en"] as const) {
+    await page.goto(pagePath(locale, "home"));
+    await expect(page.locator("#people")).toHaveCount(0);
+    await page.goto(pagePath(locale, "firm"));
+    await expect(page.locator("#people .team-profile")).toHaveCount(3);
+    await page.goto(pagePath(locale, "team"));
+    await expect(page.locator("#people .team-profile")).toHaveCount(3);
+    await page.goto(pagePath(locale, "contact"));
+    await page.locator('[name="name"]').fill("Test enquiry");
+    await page.locator('[name="phone"]').fill("0500000000");
+    await page.locator('[name="message"]').fill("Test message");
+    await page.route("https://api.whatsapp.com/**", route => route.fulfill({ status: 200, body: "draft intercepted" }));
+    const request = page.waitForRequest(req => req.url().startsWith("https://api.whatsapp.com/send"));
+    await page.locator(".contact-enquiry button").click();
+    const url = new URL((await request).url());
+    expect(url.searchParams.get("phone")).toBe("966535553403");
+    expect(url.searchParams.get("text")).toContain("Test message");
+  }
+});

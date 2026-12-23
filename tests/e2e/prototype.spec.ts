@@ -170,7 +170,7 @@ test("viewport matrix has no horizontal overflow or clipped text", async ({
         `${path} at ${width}`,
       ).toBe(true);
       for (const heading of await page
-        .locator("h1,.service-content h3")
+        .locator("h1,h2,h3")
         .all()) {
         expect(
           await heading.evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
@@ -329,19 +329,18 @@ test("owner-selected Hero B is the bilingual default with responsive client imag
       const frame = element.getBoundingClientRect();
       const hero = element.closest("[data-hero]")!.getBoundingClientRect();
       const img = element.querySelector("img")!;
-      return { width: Math.abs(frame.width - hero.width), height: Math.abs(frame.height - hero.height), x: Math.abs(frame.x - hero.x), y: Math.abs(frame.y - hero.y), ratio: img.naturalWidth / img.naturalHeight, fit: getComputedStyle(img).objectFit };
+      return { inside: frame.left >= hero.left && frame.right <= hero.right && frame.top >= hero.top && frame.bottom <= hero.bottom, width: frame.width, height: frame.height, heroWidth: hero.width, fit: getComputedStyle(img).objectFit };
     });
-    expect(coverage.width).toBeLessThanOrEqual(1);
-    expect(coverage.height).toBeLessThanOrEqual(1);
-    expect(coverage.x).toBeLessThanOrEqual(1);
-    expect(coverage.y).toBeLessThanOrEqual(1);
+    expect(coverage.inside).toBe(true);
+    expect(coverage.width).toBeLessThan(coverage.heroWidth);
+    expect(coverage.height).toBeGreaterThan(180);
     const encoded = await image.evaluate(async (element) => {
       // A standalone decode avoids density-corrected natural dimension rounding.
       const source = new Image(); source.src = (element as HTMLImageElement).currentSrc;
       await source.decode(); return { ratio: source.naturalWidth / source.naturalHeight, width: source.naturalWidth };
     });
     expect(encoded.ratio).toBeCloseTo(7288 / 4088, 2);
-    const coverWidth = await page.locator("[data-hero]").evaluate((element) => {
+    const coverWidth = await page.locator(".cinematic-frame").evaluate((element) => {
       const box = element.getBoundingClientRect(); return Math.max(box.width, box.height * 7288 / 4088);
     });
     expect(encoded.width).toBeGreaterThanOrEqual(Math.min(2560, coverWidth));
@@ -378,9 +377,9 @@ test("owner-selected Hero B is the bilingual default with responsive client imag
 test("complete homepage: people, approach, footer and future firm route", async ({ page }) => {
   for (const locale of ["ar", "en"]) {
     await page.goto(locale === "ar" ? "/" : "/en");
-    await expect(page.locator(".person")).toHaveCount(3);
+    await expect(page.locator(".person")).toHaveCount(0);
     await expect(page.locator(".principles li")).toHaveCount(3);
-    for (const section of ["#about", "#services", "#approach", "#people", "#contact", ".site-footer"]) {
+    for (const section of ["#about", "#services", "#approach", "#contact", ".site-footer"]) {
       await page.locator(section).scrollIntoViewIfNeeded();
       await expect(page.locator(section)).toBeVisible();
     }
@@ -392,6 +391,7 @@ test("complete homepage: people, approach, footer and future firm route", async 
     await page.locator(".intro-copy a").click();
     await expect(page).toHaveURL(locale === "ar" ? "/the-firm" : "/en/the-firm");
     await expect(page.locator("#approach")).toBeVisible();
+    await expect(page.locator("#people .team-profile")).toHaveCount(3);
   }
 });
 
@@ -399,7 +399,7 @@ test("cinematic header, reverse scrolling and resize preserve readable geometry"
   await page.goto("/en");
   const header = page.locator(".site-header");
   await expect(header).toHaveAttribute("data-scrolled", "false");
-  await page.locator("#people").scrollIntoViewIfNeeded();
+  await page.locator("#approach").scrollIntoViewIfNeeded();
   await expect(header).toHaveAttribute("data-scrolled", "true");
   await page.evaluate(() => window.scrollTo({top:0,behavior:"instant"}));
   await expect(header).toHaveAttribute("data-scrolled", "false");
@@ -419,16 +419,16 @@ test("new menu destinations fit short screens and close after navigation", async
   for (const locale of ["ar", "en"]) {
     await page.goto(locale === "ar" ? "/" : "/en");
     await page.locator(".menu-trigger").click();
-    await expect(page.locator(".menu-content nav > a")).toHaveCount(5);
+    await expect(page.locator(".menu-content nav > a")).toHaveCount(4);
     await page.waitForTimeout(750);
     for (const link of await page.locator(".menu-content nav > a").all()) {
       const bounds = await link.boundingBox();
       expect(bounds!.x).toBeGreaterThanOrEqual(0);
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640);
     }
-    await page.locator(`.menu-content a[href="${locale === 'ar' ? '/about' : '/en/about'}"]`).click();
+    await page.locator(`.menu-content a[href="${locale === 'ar' ? '/the-firm' : '/en/the-firm'}"]`).click();
     await expect(page.locator("#main-menu")).not.toBeVisible();
-    await expect(page).toHaveURL(/\/about$/);
+    await expect(page).toHaveURL(/\/the-firm$/);
     expect(await page.evaluate(()=>document.documentElement.style.overflow)).not.toBe("hidden");
   }
 });

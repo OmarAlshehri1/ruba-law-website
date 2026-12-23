@@ -2,6 +2,8 @@ import { StructuredData } from "./structured-data";
 import { getCopy, serviceIds } from "@/content/site";
 import { contact, type Locale, type HeroVariant } from "@/lib/routes";
 import { pagePath } from "@/lib/pages";
+import { practice } from "@/content/practice";
+import { SuccessPartners } from "./success-partners";
 import { homepage } from "@/content/homepage";
 import { EditorialSections, SiteFooter } from "./homepage-sections";
 import { Header } from "./header";
@@ -101,6 +103,7 @@ export function Prototype({
                     <div className="service-content">
                       <h3 id={`service-${id}`}>{service.title}</h3>
                       <p>{service.summary}</p>
+                      <ul className="home-service-scopes">{practice[locale][id].scopes.slice(0, 2).map(scope => <li key={scope}>{scope}</li>)}</ul>
                       <a href={pagePath(locale,id)} className="service-contact">
                         {locale === "ar" ? "تفاصيل الخدمة" : "Explore this service"}
                         <Arrow />
@@ -112,6 +115,7 @@ export function Prototype({
             </div>
           </section>
           <EditorialSections locale={locale} />
+          <SuccessPartners locale={locale} />
           <section
             id="contact"
             className="contact section-pad"

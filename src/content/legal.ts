@@ -6,7 +6,7 @@ export const legal: Record<Locale, { privacy: LegalSection[]; terms: LegalSectio
   ar: {
     privacy: [
       { title: "نطاق الإشعار", text: "يوضح هذا الإشعار كيفية استخدام الموقع وقنوات التواصل المتاحة فيه. لا يتطلب تصفح الموقع إنشاء حساب أو تعبئة نموذج إلكتروني." },
-      { title: "المعلومات وقنوات التواصل", text: "يمكن الاتصال بالشركة عبر الهاتف أو واتساب. تعالج المعلومات التي تشاركها عبر هذه القنوات والخدمات. يرجى الاتفاق مع الشركة على وسيلة مناسبة قبل إرسال المستندات الحساسة." },
+      { title: "المعلومات وقنوات التواصل", text: "يمكن الاتصال بالشركة عبر الهاتف أو واتساب. تعالج المعلومات التي تشاركها عبر هذه القنوات والخدمات. يمكن إعداد رسالة واتساب في نموذج التواصل ثم مراجعتها وإرسالها من التطبيق. لا يرسل النموذج البيانات إلى خادم الموقع. يرجى الاتفاق مع الشركة على وسيلة مناسبة قبل إرسال المستندات الحساسة." },
       { title: "التخزين والخدمات الخارجية", text: "تستضاف الخطوط والصور ضمن الموقع، ولا يستخدم الموقع أدوات تحليلات خارجية مضافة. يستخدم الموقع علامة مؤقتة في تخزين جلسة التبويب لمنع تكرار المقدمة، ولا تحتوي على بيانات تعريف شخصية. عند فتح واتساب تسري شروط الخدمة وإشعارات الخصوصية الخاصة بها." },
       { title: "استفسارات الخصوصية", text: "للاستفسار عن معالجة معلوماتك أو الاحتفاظ بها أو تقديم طلب متعلق بالخصوصية، يمكنك التواصل مع الشركة عبر الرقم المنشور في صفحة التواصل." },
     ],
@@ -20,7 +20,7 @@ export const legal: Record<Locale, { privacy: LegalSection[]; terms: LegalSectio
   en: {
     privacy: [
       { title: "Scope of this notice", text: "This notice describes the website and its contact channels. Browsing the site does not require an account or submission form." },
-      { title: "Information and contact channels", text: "You can contact the firm by telephone or WhatsApp. Information you share is handled through those channels and services. Agree a suitable channel with the firm before sending sensitive documents." },
+      { title: "Information and contact channels", text: "You can contact the firm by telephone or WhatsApp. Information you share is handled through those channels and services. The enquiry form prepares a WhatsApp message for review and sending in the app. The form does not submit information to this website’s server. Agree a suitable channel with the firm before sending sensitive documents." },
       { title: "Storage and external services", text: "Fonts and images are served by the website. No external analytics tools have been added. The introduction uses a temporary tab-session storage flag to avoid replay, containing no personal identifiers. WhatsApp is an external service with its own terms and privacy notices." },
       { title: "Privacy enquiries", text: "For enquiries about the handling or retention of your information, or to make a privacy request, contact the firm through the number published on the contact page." },
     ],
