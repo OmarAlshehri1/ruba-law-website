@@ -164,6 +164,15 @@ test("final bilingual refinement: team ordering, official destinations, full her
     await page.goto(pagePath(locale, "home"));
     await expect(page.locator(".hero-b a")).toHaveCount(0);
     await expect(page.locator(".hero-topline")).toHaveCount(0);
+    await expect(page.locator("#approach-title")).toHaveText(locale === "ar" ? "قيم الشركة" : "Our values");
+    await expect(page.locator(".authorities-grid li")).toHaveCount(6);
+    const logos = page.locator(".authorities-grid img");
+    await expect(logos).toHaveCount(6);
+    for (const logo of await logos.all()) {
+      await logo.scrollIntoViewIfNeeded();
+      await expect.poll(() => logo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(logo).toHaveAttribute("alt", /.+/);
+    }
     await expect(page.locator(".footer-mark")).toBeVisible();
     await page.locator(".footer-mark").scrollIntoViewIfNeeded();
     await expect(page.locator(".footer-mark")).toHaveAttribute("data-revealed", "true");
@@ -173,7 +182,7 @@ test("final bilingual refinement: team ordering, official destinations, full her
     await page.goto(pagePath(locale, "firm"));
     await expect(page.locator(".firm-editorial + #people")).toBeVisible();
     await expect(page.locator("#people .team-profile")).toHaveCount(3);
-    await expect(page.locator(".authorities-grid li")).toHaveCount(6);
+    await expect(page.locator(".official-authorities, .firm-principles, .firm-purpose, .firm-working")).toHaveCount(0);
     await expect(page.locator(".internal-image-hero img")).toBeVisible();
     await expect(page.locator('a[href="/about"],a[href="/en/about"]')).toHaveCount(0);
   }

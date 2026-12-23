@@ -1,5 +1,4 @@
 import { HeroBackground } from "./hero";
-import { OfficialAuthorities } from "./official-authorities";
 import { EnquiryForm } from "./enquiry-form";
 import { StructuredData } from "./structured-data";
 import Image from "next/image";
@@ -40,10 +39,6 @@ function PageHeading({ locale, id, title, intro }: { locale: Locale; id: PageId;
     <div className="internal-heading-art" aria-hidden="true"><i data-internal-plane/><i data-internal-plane/><i data-internal-plane/></div>
   </section>;
 }
-function FirmValues({ locale }: { locale: Locale }) {
-  const h = homepage[locale];
-  return <section id="approach" className="firm-principles section-pad"><h2>{h.whyTitle}</h2><p>{h.whyIntro}</p><div className="firm-principle-grid">{h.principles.map(([title,text])=><article key={title}><i data-editorial-rule aria-hidden="true"/><h3>{title}</h3><p>{text}</p></article>)}</div></section>;
-}
 function Firm({ locale }: { locale: Locale }) {
   const t = getCopy(locale);
   return <>
@@ -53,15 +48,6 @@ function Firm({ locale }: { locale: Locale }) {
       <Photo locale={locale}/>
     </section>
     <TeamProfiles locale={locale}/>
-    <section className="firm-purpose section-pad">
-      <article><h2>{locale === "ar" ? "رسالة الشركة" : "Our mission"}</h2><p>{locale === "ar" ? "حماية مصالح العملاء من خلال الخدمات القانونية والاستشارات والتمثيل القضائي." : "Protect clients’ interests through legal advice, services and representation."}</p></article>
-    </section>
-    <FirmValues locale={locale}/>
-    <section className="firm-purpose firm-objectives section-pad">
-      <article><h2>{locale === "ar" ? "أهداف الشركة" : "Our objectives"}</h2><p>{locale === "ar" ? "السعي لتحقيق العدالة وصون حقوق العملاء وتقديم الحلول القانونية المناسبة لهم." : "Pursue justice, protect clients’ rights and provide appropriate legal solutions."}</p></article>
-    </section>
-    <section className="firm-working section-pad"><h2>{locale === "ar" ? "نهج العمل" : "Our approach"}</h2><p>{locale === "ar" ? "تبدأ مناقشة الطلب بفهم موضوعه والمستندات المرتبطة به، وتحديد نطاق الخدمة المناسبة وفق طبيعة المسألة." : "Discussion begins with the subject and relevant documents, followed by identifying the appropriate scope of legal support for the matter."}</p><ContactLink locale={locale}/></section>
-    <OfficialAuthorities locale={locale}/>
     <section className="team-closing section-pad"><h2>{locale==="ar"?"تواصل مع فريق العمل":"Contact our team"}</h2><ContactLink locale={locale}/></section>
   </>;
 }

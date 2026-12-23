@@ -9,7 +9,7 @@ export function EditorialSections({ locale }: { locale: Locale }) {
   const t = homepage[locale];
   return <>
     <section id="approach" className="approach section-pad" aria-labelledby="approach-title" tabIndex={-1}>
-      <div className="approach-heading"><h2 id="approach-title">{locale === "ar" ? "لماذا تختار شركتنا؟" : "Why Ruba Law?"}</h2><p>{t.whyIntro}</p></div>
+      <div className="approach-heading"><h2 id="approach-title">{t.whyTitle}</h2><p>{t.whyIntro}</p></div>
       <div className="approach-body"><div className="approach-column" aria-hidden="true"><ColumnMotif /></div><ol className="principles">{t.principles.map(([title, text]) => <li key={title}><i data-editorial-rule aria-hidden="true"/><h3>{title}</h3><p>{text}</p></li>)}</ol></div>
     </section>
   </>;

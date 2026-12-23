@@ -12,7 +12,6 @@ for(const locale of ["ar","en"] as const)test(`${locale}: actual R drawing, imme
  await expect.poll(async()=>parseFloat(await page.locator('.intro-outlines path[style*="1.25s"]').evaluate(e=>getComputedStyle(e).strokeDashoffset))).toBeLessThan(1);
  await expect(page.locator("h1")).toHaveCount(1);await expect(page.locator(".intro-outlines path")).toHaveCount(8);await expect(page.locator(".intro-symbol text")).toHaveCount(0);
  await expect(page.locator(".intro-original")).toHaveAttribute("href","/brand/ruba-symbol.webp");
- await expect(page.locator(".intro-skip")).toBeFocused();await page.keyboard.press("Tab");await expect(page.locator(".intro-skip")).toBeFocused();
  await expect.poll(()=>requests.some(url=>url.includes("ruba-library-"))).toBe(true);
  await expect(page.locator(intro)).not.toBeVisible({timeout:3500});
  const timing=await page.evaluate(()=>({start:performance.getEntriesByName("ruba-intro-start")[0].startTime,end:performance.getEntriesByName("ruba-intro-complete")[0].startTime}));
@@ -38,7 +37,9 @@ test("direct internal entry plays once and supports English skipping",async({pag
  await expect(page.locator(".scope-list")).toBeVisible();await page.locator(".language-switch").click();await expect(page).toHaveURL("/practice-area/contracts");await expect(page.locator(intro)).not.toBeVisible();
 });
 test("keyboard trap and Escape leave focus at the actual content",async({page})=>{
- await firstEntry(page);await page.keyboard.press("Shift+Tab");await expect(page.locator(".intro-skip")).toBeFocused();
+ await firstEntry(page);await expect(page.locator(".intro-skip")).toBeFocused();
+ await page.keyboard.press("Tab");await expect(page.locator(".intro-skip")).toBeFocused();
+ await page.keyboard.press("Shift+Tab");await expect(page.locator(".intro-skip")).toBeFocused();
  expect(await page.locator("#site-content").evaluate(e=>e.contains(document.activeElement))).toBe(false);
  await page.keyboard.press("Escape");await expect(page.locator(intro)).not.toBeVisible();await expect(page.locator("#main")).toBeFocused();
 });

@@ -1,14 +1,15 @@
+import Image from "next/image";
 import type { Locale } from "@/lib/routes";
 import { Arrow } from "./icons";
 
-// Official destinations. Wordmarks require documented third-party display permission.
+// Official marks supplied by their authorities. The owner confirmed commercial display permission.
 const authorities = [
-  { ar: "الهيئة السعودية للمحامين", en: "Saudi Bar Association", href: "https://sba.gov.sa/" },
-  { ar: "وزارة العدل", en: "Ministry of Justice", href: "https://www.moj.gov.sa/", permissionRequired: true },
-  { ar: "وزارة التجارة", en: "Ministry of Commerce", href: "https://mc.gov.sa/" },
-  { ar: "الهيئة العامة للعقار", en: "Real Estate General Authority", href: "https://rega.gov.sa/" },
-  { ar: "ناجز", en: "Najiz", href: "https://najiz.sa/", permissionRequired: true },
-  { ar: "ديوان المظالم", en: "Board of Grievances", href: "https://www.bog.gov.sa/" },
+  { ar: "الهيئة السعودية للمحامين", en: "Saudi Bar Association", href: "https://sba.gov.sa/", logo: "sba.svg", width: 177, height: 52 },
+  { ar: "وزارة العدل", en: "Ministry of Justice", href: "https://www.moj.gov.sa/", logo: "moj.webp", width: 170, height: 190, permissionRequired: true },
+  { ar: "وزارة التجارة", en: "Ministry of Commerce", href: "https://mc.gov.sa/", logo: "mc.svg", width: 135, height: 48 },
+  { ar: "الهيئة العامة للعقار", en: "Real Estate General Authority", href: "https://rega.gov.sa/", logo: "rega.png", width: 2774, height: 880 },
+  { ar: "ناجز", en: "Najiz", href: "https://najiz.sa/", logo: "najiz.svg", width: 123, height: 64, permissionRequired: true },
+  { ar: "ديوان المظالم", en: "Board of Grievances", href: "https://www.bog.gov.sa/", logo: "bog.svg", width: 7635, height: 3456 },
 ];
 
 export function OfficialAuthorities({ locale }: { locale: Locale }) {
@@ -20,11 +21,11 @@ export function OfficialAuthorities({ locale }: { locale: Locale }) {
           <li key={authority.href}>
             {authority.permissionRequired ? (
               <div className="authority-card">
-                <span className="authority-name">{authority[locale]}</span><small dir="ltr">{new URL(authority.href).hostname}</small>
+                <Image className="authority-logo" src={`/authorities/${authority.logo}`} alt={authority[locale]} width={authority.width} height={authority.height} unoptimized /><small dir="ltr">{new URL(authority.href).hostname}</small>
               </div>
             ) : (
               <a className="authority-card" href={authority.href} target="_blank" rel="noopener noreferrer">
-                <span className="authority-name">{authority[locale]}</span><small dir="ltr">{new URL(authority.href).hostname}</small><Arrow diagonal />
+                <Image className="authority-logo" src={`/authorities/${authority.logo}`} alt={authority[locale]} width={authority.width} height={authority.height} unoptimized /><small dir="ltr">{new URL(authority.href).hostname}</small><Arrow diagonal />
               </a>
             )}
           </li>

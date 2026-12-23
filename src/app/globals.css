@@ -3271,10 +3271,12 @@
   @keyframes footer-depth-turn { from { transform: rotateY(-14deg) rotateX(6deg); } to { transform: rotateY(0) rotateX(0); } }
 
   .firm-purpose, .firm-objectives { grid-template-columns: 1fr; }
-  .official-authorities { background: var(--ruba-surface); }
+  .official-authorities { background: var(--ruba-surface); margin: clamp(24px, 3vw, 46px) var(--gutter); padding: clamp(28px, 4vw, 58px); border-radius: var(--ruba-radius); }
+  .official-authorities h2 { font-size: clamp(32px, 3.7vw, 52px); line-height: 1.25; overflow-wrap: anywhere; }
+  html[lang="ar"] .official-authorities h2 { font-size: clamp(30px, 2.9vw, 43px); line-height: 1.6; font-weight: 700; }
   .authorities-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; margin: 22px 0 0; padding: 0; }
   .authorities-grid .authority-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; min-height: 142px; height: 100%; position: relative; background: #fff; border: 1px solid #d7cfc0; border-radius: 10px; padding: 20px; font-size: 17px; line-height: 1.55; text-align: center; }
-  .authority-name { display: grid; place-items: center; width: 100%; max-width: 220px; min-height: 70px; }
+  .authority-logo { display: block; width: 100%; max-width: 220px; height: 70px; object-fit: contain; }
   .authorities-grid a:hover { border-color: var(--brass); }
   .authorities-grid .arrow { width: 18px; height: 18px; flex: none; color: var(--brass); position: absolute; inset-block-start: 12px; inset-inline-end: 12px; }
 
@@ -3288,14 +3290,23 @@
     html[lang="ar"] .hero-b h1 { line-height: 1.6; }
     .hero-b .hero-intro p { font-size: 17px; }
     .internal-page .internal-image-hero { min-height: 260px; }
+    .internal-page :is(h1,h2,h3) { overflow-wrap: anywhere; }
     .internal-hero-image img { object-position: 46% 50%; }
     .footer-mark { width: 78px; }
     .site-footer .footer-identity { gap: 10px; }
+    .official-authorities { margin: 20px 16px; padding: 24px; }
+    .official-authorities h2 { font-size: 30px; }
     .authorities-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
     .authorities-grid .authority-card { min-height: 120px; padding: 16px 10px 14px; font-size: 15px; gap: 8px; }
-    .authority-name { max-width: 150px; min-height: 57px; }
+    .authority-logo { max-width: 150px; height: 57px; }
     .authorities-grid .arrow { width: 15px; height: 15px; inset-block-start: 6px; inset-inline-end: 6px; }
     .authorities-grid .authority-card small { font-size: 10px; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 359px) {
+    .contact-heading { grid-template-columns: minmax(0, 1fr); }
+    .contact-phone { grid-template-columns: minmax(0, 1fr) 24px; gap: 8px; padding-inline: 12px; }
+    .contact-phone > bdi { font-size: clamp(20px, 7vw, 25px); }
+    .contact-phone > .arrow { width: 24px; height: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .footer-mark, .footer-mark * { animation: none !important; transform: none !important; }

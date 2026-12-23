@@ -3,6 +3,7 @@ import { getCopy, serviceIds } from "@/content/site";
 import { contact, type Locale, type HeroVariant } from "@/lib/routes";
 import { pagePath } from "@/lib/pages";
 import { practice } from "@/content/practice";
+import { OfficialAuthorities } from "./official-authorities";
 import { SuccessPartners } from "./success-partners";
 import { homepage } from "@/content/homepage";
 import { EditorialSections, SiteFooter } from "./homepage-sections";
@@ -115,6 +116,7 @@ export function Prototype({
             </div>
           </section>
           <EditorialSections locale={locale} />
+          <OfficialAuthorities locale={locale} />
           <SuccessPartners locale={locale} />
           <section
             id="contact"

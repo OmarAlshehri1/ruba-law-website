@@ -379,7 +379,7 @@ test("complete homepage: people, approach, footer and future firm route", async 
     await page.goto(locale === "ar" ? "/" : "/en");
     await expect(page.locator(".person")).toHaveCount(0);
     await expect(page.locator(".principles li")).toHaveCount(3);
-    for (const section of ["#about", "#services", "#approach", "#contact", ".site-footer"]) {
+    for (const section of ["#about", "#services", "#approach", ".official-authorities", "#contact", ".site-footer"]) {
       await page.locator(section).scrollIntoViewIfNeeded();
       await expect(page.locator(section)).toBeVisible();
     }
@@ -390,7 +390,7 @@ test("complete homepage: people, approach, footer and future firm route", async 
     await page.goto(locale === "ar" ? "/" : "/en");
     await page.locator(".intro-copy a").click();
     await expect(page).toHaveURL(locale === "ar" ? "/the-firm" : "/en/the-firm");
-    await expect(page.locator("#approach")).toBeVisible();
+    await expect(page.locator("#approach, .official-authorities")).toHaveCount(0);
     await expect(page.locator("#people .team-profile")).toHaveCount(3);
   }
 });
