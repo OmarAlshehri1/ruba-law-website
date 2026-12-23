@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FooterBrandMark } from "./footer-brand-mark";
 import { pagePath, pageLabels, primaryNavIds, primaryNavLabels, type PageId } from "@/lib/pages";
 import { homepage } from "@/content/homepage";
 import { getCopy } from "@/content/site";
@@ -23,7 +23,7 @@ export function SiteFooter({ locale, variant, pageId = "home" }: { locale: Local
     <footer className="site-footer section-pad">
       <div className="footer-identity-panel">
         <a className="footer-identity" href={pagePath(locale, "home")}>
-          <Image src="/brand/ruba-symbol.webp" alt="" width={78} height={72} unoptimized />
+          <FooterBrandMark />
           <span>{t.footerIdentity}</span>
         </a>
       </div>

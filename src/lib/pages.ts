@@ -1,6 +1,6 @@
 import { type Locale } from "./routes";
 import { serviceIds, type ServiceId } from "@/content/site";
-export const pageSlugs = { firm: "the-firm", team: "about", services: "practice-area", contact: "contact", privacy: "privacy", terms: "terms" } as const;
+export const pageSlugs = { firm: "the-firm", services: "practice-area", contact: "contact", privacy: "privacy", terms: "terms" } as const;
 export type MainPage = keyof typeof pageSlugs;
 export const serviceSlugs: Record<ServiceId, string> = {
   corporate: "corporate", advice: "legal-advice", contracts: "contracts", litigation: "litigation",
@@ -20,8 +20,8 @@ export function resolvePage(segments: string[]): Exclude<PageId, "home"> | undef
   return internalPageIds.find(id => pagePath("ar", id).slice(1) === slug);
 }
 export const pageLabels: Record<Locale, Record<MainPage | "home", string>> = {
-  ar: { home: "الرئيسية", firm: "عن الشركة", team: "فريق العمل", services: "مجالات الممارسة", contact: "تواصل معنا", privacy: "سياسة الخصوصية", terms: "الشروط والأحكام" },
-  en: { home: "Home", firm: "The firm", team: "Our people", services: "Our practice", contact: "Get in touch", privacy: "Privacy policy", terms: "Terms and conditions" },
+  ar: { home: "الرئيسية", firm: "عن الشركة", services: "مجالات الممارسة", contact: "تواصل معنا", privacy: "سياسة الخصوصية", terms: "الشروط والأحكام" },
+  en: { home: "Home", firm: "The firm", services: "Our practice", contact: "Get in touch", privacy: "Privacy policy", terms: "Terms and conditions" },
 };
 
 export const primaryNavIds = ["home", "firm", "services", "contact"] as const;

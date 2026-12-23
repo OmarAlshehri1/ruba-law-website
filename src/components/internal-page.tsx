@@ -1,3 +1,5 @@
+import { HeroBackground } from "./hero";
+import { OfficialAuthorities } from "./official-authorities";
 import { EnquiryForm } from "./enquiry-form";
 import { StructuredData } from "./structured-data";
 import Image from "next/image";
@@ -26,7 +28,9 @@ function Label({ children }: { children: string }) {
   return <div className="section-label"><span className="tiny-square" aria-hidden="true" />{children}</div>;
 }
 function PageHeading({ locale, id, title, intro }: { locale: Locale; id: PageId; title: string; intro: string }) {
-  return <section className={`internal-heading heading-${id}`}>
+  const imageHero = id !== "privacy" && id !== "terms";
+  return <section className={`internal-heading heading-${id}${imageHero ? " internal-image-hero" : ""}`}>
+    {imageHero && <div className="internal-hero-image" aria-hidden="true"><HeroBackground /></div>}
     <nav className="breadcrumbs" aria-label={locale === "ar" ? "مسار الصفحة" : "Breadcrumb"}>
       <a href={pagePath(locale, "home")}>{pageLabels[locale].home}</a><span aria-hidden="true">/</span>
       {serviceIds.includes(id as ServiceId) && <><a href={pagePath(locale, "services")}>{pageLabels[locale].services}</a><span aria-hidden="true">/</span></>}
@@ -48,27 +52,23 @@ function Firm({ locale }: { locale: Locale }) {
       <div className="firm-statement"><h2>{locale === "ar" ? "خدمات الشركة" : "Our legal services"}</h2><p>{locale === "ar" ? "تشمل مجالات عمل الشركة الاستشارات وصياغة العقود والتوثيق والتمثيل القضائي. من الطائف، تبدأ مناقشة كل طلب بفهم موضوعه والمستندات المرتبطة به." : "The firm's practice includes advice, contracts, documentation and judicial representation. Based in Taif, discussion of each request starts with its subject and supporting documents."}</p><a className="text-link" href={pagePath(locale,"services")}>{t.servicesLabel}<Arrow diagonal/></a></div>
       <Photo locale={locale}/>
     </section>
+    <TeamProfiles locale={locale}/>
     <section className="firm-purpose section-pad">
       <article><h2>{locale === "ar" ? "رسالة الشركة" : "Our mission"}</h2><p>{locale === "ar" ? "حماية مصالح العملاء من خلال الخدمات القانونية والاستشارات والتمثيل القضائي." : "Protect clients’ interests through legal advice, services and representation."}</p></article>
-      <article><h2>{locale === "ar" ? "أهداف الشركة" : "Our objectives"}</h2><p>{locale === "ar" ? "السعي لتحقيق العدالة وصون حقوق العملاء وتقديم الحلول القانونية المناسبة لهم." : "Pursue justice, protect clients’ rights and provide appropriate legal solutions."}</p></article>
     </section>
     <FirmValues locale={locale}/>
+    <section className="firm-purpose firm-objectives section-pad">
+      <article><h2>{locale === "ar" ? "أهداف الشركة" : "Our objectives"}</h2><p>{locale === "ar" ? "السعي لتحقيق العدالة وصون حقوق العملاء وتقديم الحلول القانونية المناسبة لهم." : "Pursue justice, protect clients’ rights and provide appropriate legal solutions."}</p></article>
+    </section>
     <section className="firm-working section-pad"><h2>{locale === "ar" ? "نهج العمل" : "Our approach"}</h2><p>{locale === "ar" ? "تبدأ مناقشة الطلب بفهم موضوعه والمستندات المرتبطة به، وتحديد نطاق الخدمة المناسبة وفق طبيعة المسألة." : "Discussion begins with the subject and relevant documents, followed by identifying the appropriate scope of legal support for the matter."}</p><ContactLink locale={locale}/></section>
-    <TeamProfiles locale={locale}/>
-    <section className="internal-next section-pad"><div><a className="text-link" href={pagePath(locale,"team")}>{locale === "ar" ? "صفحة فريق العمل" : "Team profiles"}<Arrow diagonal/></a></div></section>
+    <OfficialAuthorities locale={locale}/>
+    <section className="team-closing section-pad"><h2>{locale==="ar"?"تواصل مع فريق العمل":"Contact our team"}</h2><ContactLink locale={locale}/></section>
   </>;
 }
 function TeamProfiles({ locale }: { locale: Locale }) {
   const h=homepage[locale];
   const bios=locale==="ar" ? ["تهتم بالقضايا الجنائية، من إعداد المذكرات والمرافعات إلى التمثيل أمام المحاكم والنيابات وجهات التحقيق.","يشمل عملها القانون التجاري وتأسيس الشركات والعقود والمنازعات، إضافة إلى مسائل التجارة الإلكترونية والملكية الفكرية.","تهتم بالقضايا العمالية والعامة والتمثيل أمام المحاكم واللجان العمالية وإعداد المذكرات."] : ["Her work focuses on criminal matters, advocacy and preparation of submissions before courts, prosecution offices and investigative authorities.","Her work covers commercial law, company formation, contracts and disputes, alongside e-commerce and intellectual property matters.","Her work focuses on labour and general matters, representation before courts and labour committees, and preparation of submissions."];
   return <section id="people" className="team-roster section-pad" aria-label={h.peopleLabel}><h2>{h.peopleLabel}</h2><p>{h.peopleIntro}</p>{h.people.map(([name,role,scope],i)=><article className={`team-profile profile-${i+1}`} key={name}><i data-editorial-rule aria-hidden="true"/><div><span className="eyebrow">{role}</span><h2>{name}</h2><p className="profile-scope">{scope}</p></div><div className="profile-bio"><p>{bios[i]}</p><ContactLink locale={locale} label={h.peopleContact}/></div></article>)}</section>;
-}
-function Team({ locale }: { locale: Locale }) {
-  return <><PageHeading locale={locale} id="team" title={pageLabels[locale].team} intro={homepage[locale].peopleIntro}/>
-    <TeamProfiles locale={locale}/>
-    <FirmValues locale={locale}/>
-    <section className="team-closing section-pad"><h2>{locale==="ar"?"تواصل مع فريق العمل":"Contact our team"}</h2><ContactLink locale={locale}/></section>
-  </>;
 }
 function Services({ locale }: { locale: Locale }) {
   const t=getCopy(locale);
@@ -103,6 +103,6 @@ function LegalPage({ locale, id }: { locale: Locale; id: "privacy"|"terms" }) {
 }
 export function InternalPage({ locale, id }: { locale: Locale; id: Exclude<PageId,"home"> }) {
   return <><StructuredData locale={locale} id={id}/><Header locale={locale} pageId={id}/><MotionScene key={`${locale}-${id}`}><main id="main" className={`internal-page page-${id}`} tabIndex={-1}>
-    {id==="firm"?<Firm locale={locale}/>:id==="team"?<Team locale={locale}/>:id==="services"?<Services locale={locale}/>:id==="contact"?<Contact locale={locale}/>:id==="privacy"||id==="terms"?<LegalPage locale={locale} id={id}/>:<Service locale={locale} id={id}/>}
+    {id==="firm"?<Firm locale={locale}/>:id==="services"?<Services locale={locale}/>:id==="contact"?<Contact locale={locale}/>:id==="privacy"||id==="terms"?<LegalPage locale={locale} id={id}/>:<Service locale={locale} id={id}/>}
   </main></MotionScene><SiteFooter locale={locale} pageId={id}/></>;
 }

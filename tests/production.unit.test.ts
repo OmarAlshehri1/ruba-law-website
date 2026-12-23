@@ -14,15 +14,15 @@ describe("launch protection",()=>{
  });
  it("requires separate legal approval and emits only canonical production pairs",()=>{
   expect(launchIndexingEnabled(approved)).toBe(true);expect(pageIndexable("privacy",approved)).toBe(false);
-  const pending=sitemapEntries(approved);expect(pending).toHaveLength(24);
-  const all=sitemapEntries({...approved,RUBA_LEGAL_APPROVED:"true"});expect(all).toHaveLength(28);expect(new Set(all.map(e=>e.url)).size).toBe(28);
+  const pending=sitemapEntries(approved);expect(pending).toHaveLength(22);
+  const all=sitemapEntries({...approved,RUBA_LEGAL_APPROVED:"true"});expect(all).toHaveLength(26);expect(new Set(all.map(e=>e.url)).size).toBe(26);
   for(const entry of all){expect(entry.url).toMatch(/^https:\/\/ruba-law.com\//);expect(entry.url).not.toMatch(/preview|localhost/);expect(entry.lastModified).toBeUndefined();expect(entry.alternates?.languages).toHaveProperty('x-default');}
  });
  it("never enables internal comparisons on Vercel production",()=>{expect(internalPreviewsEnabled({...approved,RUBA_INTERNAL_PREVIEWS:"true"})).toBe(false);expect(internalPreviewsEnabled({RUBA_INTERNAL_PREVIEWS:"true"})).toBe(true);});
 });
 describe("localized search data",()=>{
  it("has unique titles, descriptions and supported schema without unsupported identities",()=>{
-  const titles=new Set(),descriptions=new Set();for(const locale of ["ar","en"] as const)for(const id of ["home",...internalPageIds] as const){const meta=localizedMetadata(locale,id);expect(titles.has(meta.title)).toBe(false);titles.add(meta.title);expect(descriptions.has(meta.description)).toBe(false);descriptions.add(meta.description);const data=structuredData(locale,id);expect(data['@graph'].some(n=>n['@type']==='WebPage')).toBe(true);expect(JSON.stringify(data)).not.toMatch(/aggregateRating|reviewCount|LegalService|Person|openingHours|sameAs/);expect(meta.openGraph).toBeDefined();expect(meta.twitter).toBeDefined();}expect(titles.size).toBe(28);
+  const titles=new Set(),descriptions=new Set();for(const locale of ["ar","en"] as const)for(const id of ["home",...internalPageIds] as const){const meta=localizedMetadata(locale,id);expect(titles.has(meta.title)).toBe(false);titles.add(meta.title);expect(descriptions.has(meta.description)).toBe(false);descriptions.add(meta.description);const data=structuredData(locale,id);expect(data['@graph'].some(n=>n['@type']==='WebPage')).toBe(true);expect(JSON.stringify(data)).not.toMatch(/aggregateRating|reviewCount|LegalService|Person|openingHours|sameAs/);expect(meta.openGraph).toBeDefined();expect(meta.twitter).toBeDefined();}expect(titles.size).toBe(26);
  });
  it("escapes script delimiters in JSON-LD",()=>{expect(serializeJsonLd({text:'</script><script>alert(1)</script>'})).not.toContain('<');});
  it("enforces nonce scripts, rejects executable attributes and restricts browser capabilities",()=>{const csp=contentSecurityPolicy('test-nonce',false,true);expect(csp).toContain("'nonce-test-nonce'");expect(csp).not.toContain('unsafe-eval');expect(csp.split(';')[1]).not.toContain('unsafe-inline');expect(csp).toContain("frame-ancestors 'none'");expect(csp).toContain("form-action 'none'");expect(csp).toContain('upgrade-insecure-requests');expect(contentSecurityPolicy('x',true)).toContain('unsafe-eval');});
@@ -37,7 +37,7 @@ describe("environment consistency",()=>{
  });
  it("simulates approved sitemap/robots/metadata consistency without enabling a server",async()=>{
   try{for(const [key,value] of Object.entries({...approved,RUBA_LEGAL_APPROVED:"true"}))vi.stubEnv(key,value);
-   expect(sitemapEntries()).toHaveLength(28);expect(JSON.stringify(robots())).toContain('"allow":"/"');expect(localizedMetadata("ar","home").robots).toMatchObject({index:true,follow:true});expect((await nextConfig.headers!()).find(h=>h.source==="/:path*")!.headers.some(h=>h.key==="X-Robots-Tag")).toBe(false);
+   expect(sitemapEntries()).toHaveLength(26);expect(JSON.stringify(robots())).toContain('"allow":"/"');expect(localizedMetadata("ar","home").robots).toMatchObject({index:true,follow:true});expect((await nextConfig.headers!()).find(h=>h.source==="/:path*")!.headers.some(h=>h.key==="X-Robots-Tag")).toBe(false);
   }finally{vi.unstubAllEnvs();}
  });
 });

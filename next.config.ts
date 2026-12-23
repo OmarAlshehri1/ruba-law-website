@@ -6,8 +6,8 @@ const config: NextConfig = {
   skipTrailingSlashRedirect: true,
   turbopack: { root: process.cwd() },
   async redirects() {
-    // Verified domain normalization only. Never trust arbitrary forwarded hosts.
-    return [{source:"/:path+/",has:[{type:"host",value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com/:path+",permanent:true},{source:"/:path*",has:[{type:"host",value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com/:path*",permanent:true}];
+    // Verified legacy team redirects and domain normalization. Never trust arbitrary forwarded hosts.
+    return [...["/about", "/about/", "/en/about", "/en/about/"].map(source => ({source,has:[{type:"host" as const,value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com"+(source.startsWith("/en/")?"/en/the-firm":"/the-firm")+"#people",permanent:true})),{source:"/:path+/",has:[{type:"host",value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com/:path+",permanent:true},{source:"/:path*",has:[{type:"host",value:"www\\.ruba-law\\.com"}],destination:"https://ruba-law.com/:path*",permanent:true}];
   },
   async headers() {
     return [{source:"/:path*",headers:[

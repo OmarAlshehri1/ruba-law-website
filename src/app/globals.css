@@ -50,7 +50,7 @@
     --line: #cbc3b2;
     --surface: #25251f;
     --gutter: clamp(24px, 4.15vw, 80px);
-    --arabic: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+    --arabic: "Almarai", Tahoma, sans-serif;
     --serif: "Source Serif 4", Georgia, serif;
     --sans: Arial, Helvetica, sans-serif;
     --header: 96px;
@@ -2366,7 +2366,7 @@
 
 /* Phase 03: restrained corporate Arabic hierarchy. Official logo artwork unchanged. */
 @layer responsive {
-  :root { --arabic: "Noto Sans Arabic", Tahoma, sans-serif; }
+
   html[lang="ar"] { font-synthesis: none; }
   html[lang="ar"] body { font-family: var(--arabic); font-size: 17px; line-height: 1.85; }
   html[lang="ar"] :is(h1,h2,h3,p,a,button,span,small,summary) { letter-spacing: normal; }
@@ -2505,7 +2505,7 @@
 
 /* Phase 04: owner-selected Almarai, exact standalone symbol, first-entry brand drawing. */
 @layer responsive {
-  :root {--arabic:"Almarai",Tahoma,sans-serif;}
+
   html[lang="ar"] body {font-size:18px;line-height:1.85;}
   html[lang="ar"] :is(.hero,.internal-page,.introduction,.services,.approach,.people,.contact) :is(h1,h2,h3) {font-weight:700;}
   html[lang="ar"] .hero-b h1 {font:700 clamp(42px,3.9vw,58px)/1.55 var(--arabic);}
@@ -3155,4 +3155,152 @@
   @media (prefers-reduced-motion: reduce) {
     [data-cinematic-image] { transform: none !important; }
   }
+}
+
+/* Final refinements: preserve the corporate design while restoring cinematic heroes. */
+@layer responsive {
+  html[lang="ar"] {
+    --serif: var(--arabic);
+    --sans: var(--arabic);
+  }
+  html[lang="ar"] :is(button,input,textarea,select) { font-family: var(--arabic); }
+  html[lang="ar"] :is(.service-content h3,.principles h3,.firm-principle-grid h3,.footer-identity) { font-weight: 700; }
+
+  .hero.hero-b {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    min-height: clamp(620px, 83svh, 900px);
+    padding: calc(var(--header) + 40px) var(--gutter) 56px;
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .hero-b .hero-b-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 22px;
+    padding: 0;
+    min-height: 0;
+    position: static;
+    flex: 1;
+  }
+  .hero-b .cinematic-frame {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .hero-b .cinematic-frame::after {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(12 12 11 / 58%);
+  }
+  .hero-b .cinematic-image img { object-fit: cover; object-position: 50% 55%; }
+  .hero-b h1, html[lang="ar"] .hero-b h1 {
+    position: relative;
+    margin: 0;
+    max-width: min(100%, 850px);
+    font-size: clamp(48px, 5.2vw, 78px);
+    line-height: 1.18;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 35%);
+  }
+  html[lang="ar"] .hero-b h1 { font-size: clamp(38px,4.1vw,62px); line-height: 1.55; }
+  .hero-b .hero-line-second { color: var(--ivory); }
+  .hero-b .hero-intro, html[lang="ar"] .hero-b .hero-intro { width: 100%; max-width: 580px; }
+  .hero-b .hero-intro p { margin: 0; font-size: 19px; line-height: 1.85; }
+
+  .internal-page .internal-image-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(275px, 27vw, 400px);
+    overflow: hidden;
+    color: var(--ivory);
+    background: var(--ink);
+  }
+  .internal-hero-image { position: absolute; inset: 0; z-index: -1; }
+  .internal-hero-image::after { content: ""; position: absolute; inset: 0; background: rgb(12 12 11 / 68%); }
+  .internal-hero-image img { object-fit: cover; object-position: center 52%; }
+  .internal-image-hero .internal-title-layout h1,
+  .internal-image-hero .internal-title-layout p { text-shadow: 0 2px 12px rgb(0 0 0 / 30%); }
+  .internal-image-hero .internal-heading-art { display: none; }
+  .internal-image-hero .breadcrumbs { color: var(--ivory); }
+
+  .site-footer .footer-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 370px;
+  }
+  .footer-identity-panel { justify-content: center; align-items:center; }
+  .footer-mark {
+    display: block;
+    position: relative;
+    width: 100px;
+    aspect-ratio: 700 / 636;
+    flex: none;
+    color: var(--gold);
+    perspective: 500px;
+    transform-style: preserve-3d;
+  }
+  .footer-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .footer-mark-depth { color: #795b27; transform: translate(-3px, 4px); }
+  .footer-mark-face { filter: drop-shadow(-1px 2px 0 #795b27) drop-shadow(-2px 3px 0 #45351c) drop-shadow(0 5px 5px rgb(0 0 0 / 35%)); }
+  .footer-mark-outline { opacity: 0; }
+  .footer-mark[data-revealed="true"] .footer-mark-outline { animation: footer-outline-reveal 1.25s ease both; }
+  .footer-mark[data-revealed="true"] .footer-mark-outline path { stroke-dasharray: 1; animation: footer-draw 1s ease both; }
+  .footer-mark[data-revealed="true"] :is(.footer-mark-face,.footer-mark-depth) { animation: footer-face-reveal 1.35s ease both; }
+  .footer-mark[data-revealed="true"] { animation: footer-depth-turn 1.35s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes footer-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes footer-outline-reveal { 0%,70% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes footer-face-reveal { 0%,35% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes footer-depth-turn { from { transform: rotateY(-14deg) rotateX(6deg); } to { transform: rotateY(0) rotateX(0); } }
+
+  .firm-purpose, .firm-objectives { grid-template-columns: 1fr; }
+  .official-authorities { background: var(--ruba-surface); }
+  .authorities-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; margin: 22px 0 0; padding: 0; }
+  .authorities-grid .authority-card { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 92px; height: 100%; background: var(--ruba-paper); border: 1px solid #d7cfc0; border-radius: 10px; padding: 18px; font-size: 17px; line-height: 1.55; }
+  .authorities-grid a:hover { border-color: var(--brass); }
+  .authorities-grid .arrow { width: 18px; height: 18px; flex: none; color: var(--brass); }
+
+  @media (max-width: 767px) {
+    .hero.hero-b { min-height: max(600px, 75svh); padding: calc(var(--header) + 28px) 24px 40px; }
+    .hero-b .hero-b-stage, html[lang="ar"] .hero-b .hero-b-stage { position: static; display: flex; align-items: flex-start; justify-content: flex-end; gap: 18px; padding: 0; }
+    .hero-b .cinematic-frame { height: 100%; }
+    .hero-b .cinematic-frame::after { background: rgb(12 12 11 / 60%); }
+    .hero-b .cinematic-image img { object-position: 46% 55%; }
+    .hero-b h1, html[lang="ar"] .hero-b h1 { font-size: clamp(32px,8vw,44px); }
+    html[lang="ar"] .hero-b h1 { line-height: 1.6; }
+    .hero-b .hero-intro p { font-size: 17px; }
+    .internal-page .internal-image-hero { min-height: 260px; }
+    .internal-hero-image img { object-position: 46% 50%; }
+    .footer-mark { width: 78px; }
+    .site-footer .footer-identity { gap: 10px; }
+    .authorities-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .authorities-grid .authority-card { min-height: 100px; padding: 12px; font-size: 15px; gap: 7px; }
+    .authorities-grid .arrow { width: 15px; height: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-mark, .footer-mark * { animation: none !important; transform: none !important; }
+    .footer-mark-outline { opacity: 0 !important; }
+    .footer-mark-face, .footer-mark-depth { opacity: 1 !important; }
+  }
+}
+
+@layer responsive {
+  .authority-card small { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
 }

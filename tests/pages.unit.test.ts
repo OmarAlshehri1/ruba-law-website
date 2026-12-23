@@ -7,7 +7,7 @@ describe("stable bilingual page identities",()=>{
     expect(resolvePage(ar.slice(1).split("/"))).toBe(id);
   });
   it("preserves recovered WordPress paths",()=>{
-    expect(pagePath("ar","team")).toBe("/about");expect(pagePath("ar","services")).toBe("/practice-area");expect(pagePath("ar","contact")).toBe("/contact");
+    expect(resolvePage(["about"])).toBeUndefined();expect(pagePath("ar","services")).toBe("/practice-area");expect(pagePath("ar","contact")).toBe("/contact");
   });
   it("rejects unknown and nested lookalike routes",()=>{
     expect(resolvePage(["unknown"])).toBeUndefined();expect(resolvePage(["the-firm","extra"])).toBeUndefined();expect(resolvePage(["practice-area","missing"])).toBeUndefined();

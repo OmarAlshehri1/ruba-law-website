@@ -143,7 +143,8 @@ test("team moves into the firm page and enquiry opens a WhatsApp draft", async (
     await expect(page.locator("#people")).toHaveCount(0);
     await page.goto(pagePath(locale, "firm"));
     await expect(page.locator("#people .team-profile")).toHaveCount(3);
-    await page.goto(pagePath(locale, "team"));
+    await page.goto(locale === "ar" ? "/about" : "/en/about");
+    await expect(page).toHaveURL(pagePath(locale, "firm") + "#people");
     await expect(page.locator("#people .team-profile")).toHaveCount(3);
     await page.goto(pagePath(locale, "contact"));
     await page.locator('[name="name"]').fill("Test enquiry");
@@ -155,5 +156,25 @@ test("team moves into the firm page and enquiry opens a WhatsApp draft", async (
     const url = new URL((await request).url());
     expect(url.searchParams.get("phone")).toBe("966535553403");
     expect(url.searchParams.get("text")).toContain("Test message");
+  }
+});
+
+test("final bilingual refinement: team ordering, official destinations, full heroes and footer mark", async ({ page }) => {
+  for (const locale of ["ar", "en"] as const) {
+    await page.goto(pagePath(locale, "home"));
+    await expect(page.locator(".hero-b a")).toHaveCount(0);
+    await expect(page.locator(".hero-topline")).toHaveCount(0);
+    await expect(page.locator(".footer-mark")).toBeVisible();
+    await page.locator(".footer-mark").scrollIntoViewIfNeeded();
+    await expect(page.locator(".footer-mark")).toHaveAttribute("data-revealed", "true");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(() => page.locator(".footer-mark-face").evaluate(el => getComputedStyle(el).opacity)).toBe("1");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(pagePath(locale, "firm"));
+    await expect(page.locator(".firm-editorial + #people")).toBeVisible();
+    await expect(page.locator("#people .team-profile")).toHaveCount(3);
+    await expect(page.locator(".authorities-grid li")).toHaveCount(6);
+    await expect(page.locator(".internal-image-hero img")).toBeVisible();
+    await expect(page.locator('a[href="/about"],a[href="/en/about"]')).toHaveCount(0);
   }
 });

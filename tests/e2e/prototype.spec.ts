@@ -332,8 +332,8 @@ test("owner-selected Hero B is the bilingual default with responsive client imag
       return { inside: frame.left >= hero.left && frame.right <= hero.right && frame.top >= hero.top && frame.bottom <= hero.bottom, width: frame.width, height: frame.height, heroWidth: hero.width, fit: getComputedStyle(img).objectFit };
     });
     expect(coverage.inside).toBe(true);
-    expect(coverage.width).toBeLessThan(coverage.heroWidth);
-    expect(coverage.height).toBeGreaterThan(180);
+    expect(Math.abs(coverage.width-coverage.heroWidth)).toBeLessThanOrEqual(1);
+    expect(coverage.height).toBeGreaterThan(500);
     const encoded = await image.evaluate(async (element) => {
       // A standalone decode avoids density-corrected natural dimension rounding.
       const source = new Image(); source.src = (element as HTMLImageElement).currentSrc;

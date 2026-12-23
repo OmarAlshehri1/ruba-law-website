@@ -17,10 +17,16 @@ test('nonce is unique per response; caller cannot choose it',async({request})=>{
 });
 test('robots and sitemap fail closed; verified domain/slash redirects preserve query',async({request})=>{
  const robots=await request.get('/robots.txt');expect(await robots.text()).toContain('Disallow: /');const sitemap=await request.get('/sitemap.xml');expect(sitemap.status()).toBe(200);expect(await sitemap.text()).not.toContain('<loc>');
- for(const slug of ['about','practice-area','contact']){const response=await request.get('/'+slug+'/?utm_source=legacy&ref=test',{maxRedirects:0});expect(response.status()).toBe(308);expect(new URL(response.headers().location,'http://127.0.0.1:3000').pathname+new URL(response.headers().location,'http://127.0.0.1:3000').search).toBe('/'+slug+'?utm_source=legacy&ref=test');const target=await request.get(response.headers().location,{maxRedirects:0});expect(target.status()).toBe(200);}
+ for(const slug of ['practice-area','contact']){const response=await request.get('/'+slug+'/?utm_source=legacy&ref=test',{maxRedirects:0});expect(response.status()).toBe(308);expect(new URL(response.headers().location,'http://127.0.0.1:3000').pathname+new URL(response.headers().location,'http://127.0.0.1:3000').search).toBe('/'+slug+'?utm_source=legacy&ref=test');const target=await request.get(response.headers().location,{maxRedirects:0});expect(target.status()).toBe(200);}
  const www=await request.get('/contact?ref=legacy',{headers:{host:'www.ruba-law.com'},maxRedirects:0});expect(www.status()).toBe(308);expect(www.headers().location).toBe('https://ruba-law.com/contact?ref=legacy');
  const unrelated=await request.get('/contact',{headers:{host:'wwwxruba-lawycom'},maxRedirects:0});expect(unrelated.status()).toBe(200);
- const combined=await request.get('/about/?ref=legacy',{headers:{host:'www.ruba-law.com'},maxRedirects:0});expect(combined.status()).toBe(308);expect(combined.headers().location).toBe('https://ruba-law.com/about?ref=legacy');
+ const combined=await request.get('/about/?ref=legacy',{headers:{host:'www.ruba-law.com'},maxRedirects:0});expect(combined.status()).toBe(308);expect(combined.headers().location).toBe('https://ruba-law.com/the-firm?ref=legacy#people');
+ for(const [legacy,targetPath] of [['/about','/the-firm'],['/en/about','/en/the-firm'],['/about/','/the-firm'],['/en/about/','/en/the-firm']]) {
+  const response=await request.get(legacy+'?ref=legacy',{maxRedirects:0});
+  expect(response.status()).toBe(308);
+  const location = new URL(response.headers().location,'http://127.0.0.1:3000');
+  expect(location.pathname+location.search+location.hash).toBe(targetPath+'?ref=legacy#people');
+ }
  for(const path of ['/wp-admin','/wp-login.php','/nonexistent-legacy-post']){expect((await request.get(path)).status()).toBe(404);}
 });
 for(const locale of ['ar','en'] as const)test(`${locale}: actual homepage WCAG automated checks`,async({page})=>{

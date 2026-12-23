@@ -1,7 +1,7 @@
 import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 const out=process.env.RUBA_REVIEW_OUTPUT||'../ruba-law-phase-05-production-readiness/evidence';await mkdir(out,{recursive:true});
-const slugs=['','the-firm','about','practice-area','practice-area/corporate','practice-area/legal-advice','practice-area/contracts','practice-area/litigation','practice-area/documentation-registration','practice-area/enforcement','practice-area/committees','contact','privacy','terms'];
+const slugs=['','the-firm','practice-area','practice-area/corporate','practice-area/legal-advice','practice-area/contracts','practice-area/litigation','practice-area/documentation-registration','practice-area/enforcement','practice-area/committees','contact','privacy','terms'];
 const paths=['ar','en'].flatMap(l=>slugs.map(s=>(l==='en'?'/en':'')+(s?'/'+s:'')||'/'));
 const browser=await chromium.launch({channel:'chrome'}),page=await browser.newPage({viewport:{width:1440,height:1000}});await page.addInitScript(()=>sessionStorage.setItem('ruba:intro:seen','1'));
 const rows=[],issues=[],assets=new Set(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|Refused to/.test(m.text()))errors.push(m.text())});
@@ -18,7 +18,7 @@ for(const path of paths){
  for(const node of graph){if(!node['@id']?.startsWith('https://ruba-law.com/'))issues.push({path,reason:'schema-id'});if(node['@type']==='BreadcrumbList'&&node.itemListElement.length<2)issues.push({path,reason:'breadcrumb-length'});}
  rows.push({path,status:raw.status(),headers:{csp:raw.headers()['content-security-policy']?.replace(/nonce-[^']+/g,'nonce-[per-response]'),robots:raw.headers()['x-robots-tag'],cacheControl:raw.headers()['cache-control']},...data,...rendered});
 }
-for(const key of ['title','description'])if(new Set(rows.map(r=>r[key])).size!==28)issues.push({reason:'duplicate-'+key});
+for(const key of ['title','description'])if(new Set(rows.map(r=>r[key])).size!==paths.length)issues.push({reason:'duplicate-'+key});
 const checkedLinks=new Set();for(const row of rows)for(const href of row.links){if(!href||/^(https?:|tel:|mailto:)/.test(href))continue;const u=new URL(href,'http://127.0.0.1:3000'+row.path),target=rows.find(r=>r.path===u.pathname);if(!target){issues.push({path:row.path,reason:'broken-internal-link',href});continue;}if(u.hash&&!target.ids.includes(decodeURIComponent(u.hash.slice(1))))issues.push({path:row.path,reason:'missing-anchor',href});checkedLinks.add(u.pathname+u.hash);}
 const orphans=paths.filter(path=>path!=='/'&&!rows.some(r=>r.path!==path&&r.links.some(h=>h&&new URL(h,'http://127.0.0.1:3000'+r.path).pathname===path)));if(orphans.length)issues.push({reason:'orphans',paths:orphans});
 const assetChecks=[];for(const url of assets){const r=await page.request.get(url);assetChecks.push({path:new URL(url).pathname,status:r.status()});if(r.status()!==200)issues.push({reason:'asset',url,status:r.status()});}

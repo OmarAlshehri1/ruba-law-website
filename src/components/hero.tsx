@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { HeroVariant, Locale } from "@/lib/routes";
 import { getCopy } from "@/content/site";
-import { Arrow, ColumnMotif } from "./icons";
+import { ColumnMotif } from "./icons";
 
 export function Hero({
   locale,
@@ -18,10 +18,6 @@ export function Hero({
       data-hero
       data-variant={variant}
     >
-      <div className="hero-topline">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <span className="hero-location">{t.location}</span>
-      </div>
       {variant === "a" ? (
         <>
           <div className="hero-a-stage">
@@ -57,10 +53,7 @@ export function Hero({
             </h1>
             <div className="hero-intro">
               <p>{t.heroIntro}</p>
-              <a className="text-link" href="#services">
-                {t.discover}
-                <Arrow diagonal />
-              </a>
+
             </div>
           </div>
         </>
@@ -68,36 +61,7 @@ export function Hero({
         <div className="hero-b-stage">
           <figure className="cinematic-frame">
             <div className="cinematic-image" data-cinematic-image>
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet={[640, 960, 1440, 1920, 2560]
-                    .map(
-                      (width) =>
-                        `/concepts/cinematic-library/ruba-library-${width}.avif ${width}w`,
-                    )
-                    .join(", ")}
-                  sizes="(max-width: 767px) 640px, (max-width: 1100px) 800px, (max-width: 1600px) 1100px, 55vw"
-                />
-                <source
-                  type="image/webp"
-                  srcSet={[640, 960, 1440, 1920, 2560]
-                    .map(
-                      (width) =>
-                        `/concepts/cinematic-library/ruba-library-${width}.webp ${width}w`,
-                    )
-                    .join(", ")}
-                  sizes="(max-width: 767px) 640px, (max-width: 1100px) 800px, (max-width: 1600px) 1100px, 55vw"
-                />
-                <Image
-                  src="/concepts/cinematic-library/ruba-library-1440.webp"
-                  alt=""
-                  fill
-                  unoptimized
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </picture>
+              <HeroBackground priority />
             </div>
 
           </figure>
@@ -107,22 +71,28 @@ export function Hero({
           </h1>
           <div className="hero-intro">
             <p>{t.heroIntro}</p>
-            <a className="text-link" href="#contact">
-              {t.consultation}
-              <Arrow diagonal />
-            </a>
+
           </div>
         </div>
       )}
-      <div className="hero-bottom">
-
-        <a href="#about">
-          {t.scroll}
-          <span className="scroll-line" aria-hidden="true" />
-        </a>
-
-      </div>
       {variant === "b" && <div className="hero-bridge" aria-hidden="true"><i data-bridge-plane/><i data-bridge-plane/><i data-bridge-plane/></div>}
     </section>
+  );
+}
+
+/** Optimized derivatives of the owner-approved original library image. */
+export function HeroBackground({ priority = false }: { priority?: boolean }) {
+  const sizes = priority
+    ? "(max-width: 767px) 1160px, (max-width: 1100px) 1320px, (max-width: 1600px) 1675px, 100vw"
+    : "(max-width: 767px) 640px, 100vw";
+  return (
+    <picture>
+      {["avif", "webp"].map(format => (
+        <source key={format} type={`image/${format}`}
+          srcSet={[640, 960, 1440, 1920, 2560].map(width => `/concepts/cinematic-library/ruba-library-${width}.${format} ${width}w`).join(", ")}
+          sizes={sizes} />
+      ))}
+      <Image src="/concepts/cinematic-library/ruba-library-1440.webp" alt="" fill unoptimized loading="eager" fetchPriority={priority ? "high" : "auto"} />
+    </picture>
   );
 }

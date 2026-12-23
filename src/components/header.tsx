@@ -133,7 +133,7 @@ export function Header({
     return () => window.removeEventListener("scroll", update);
   }, [cinematic]);
   const links = primaryNavIds.map(id => [id, primaryNavLabels[locale][id]] as const);
-  const active = pageId === "team" ? "firm" : pageId in pageLabels[locale] ? pageId : "services";
+  const active = pageId in pageLabels[locale] ? pageId : "services";
   return (
     <>
       <a className="skip-link" href="#main">
